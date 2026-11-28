@@ -900,7 +900,7 @@ button:not(:disabled):active{scale:.96}
 .asnb{width:100%;margin:.4rem 0 0;padding:.35rem .7rem;font-size:.85rem;border-radius:.7rem;border:.1rem dashed var(--bd);background:transparent}.asnb.on{border-style:solid;border-color:#ff9b8a;color:#ff9b8a}
 .pschips .chip:disabled{opacity:.35;cursor:not-allowed}
 .sv .vtot{font-family:var(--fs);font-size:4.2rem;line-height:1;color:var(--gold);margin-left:-1rem;margin-right:.3rem}.sv .vtot .vsl{color:var(--t);margin-right:.35rem}
-.tvp{font-weight:600;color:var(--gold);font-size:.85em}
+.tvp{font-weight:600;color:var(--gold);font-size:.85em}.tvp b{font-weight:900}
 .vbk .psbx{color:#8de0a0}
 /* ---- Political Secret ---- */
 .psb{width:100%;margin:.5rem 0 0;padding:.35rem .7rem;font-size:.85rem;border-radius:.7rem;border:.1rem dashed var(--bd);background:transparent}
@@ -965,6 +965,23 @@ button:not(:disabled):active{scale:.96}
 .rr.rr2{flex-direction:column;align-items:stretch;gap:.4rem;padding:.4rem .45rem .4rem .55rem}
 .rr2 .rrh{display:flex;align-items:center;gap:.5rem}
 .rr2 input,.rr2 select{width:100%}
+.stw .scb{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .65rem}.stw .scb .scn{height:1.45em;width:auto;display:block;pointer-events:none}
+.stw .str{grid-template-columns:15rem 3.2rem 1fr;padding:.45rem .9rem}.stw .stg{gap:.45rem}.stw .stb{gap:.35rem}
+/* Strategy phase window: smaller window, compact objective cards so 10 objectives fit in the list */
+.mb.sw.stw{height:calc(84vh / var(--zm,1))}
+.stw .stwrap{grid-template-columns:minmax(0,1fr) 33rem}
+.stw .stobj{gap:.6rem;padding:.7rem .8rem}
+.stw .sto{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n f" "x x";gap:.2rem .7rem;align-items:center;padding:.6rem .85rem}
+.stw .ston{grid-area:n;font-size:1.6rem;line-height:1.15}
+.stw .stot{grid-area:t;justify-self:end;align-self:end;display:flex;gap:.5rem;font-size:.8rem}
+.stw .stox{grid-area:x;font-size:1.1rem;line-height:1.3}
+.stw .stof{grid-area:f;justify-self:end;align-self:center;display:flex;gap:.15rem}
+.stw .stof .flg{height:1.4rem;width:1.4rem}.stw .stof span{display:inline-flex}.stw .stof .dm{opacity:.28;filter:grayscale(1)}
+.ttwrap .ttar{cursor:pointer;user-select:none;-webkit-user-select:none;padding:.3rem .9rem;border-radius:.8rem;transition:transform .15s,background .15s}
+.ttwrap .ttar:hover{background:rgba(255,255,255,.08);transform:scale(1.15)}.ttwrap .ttar:active{transform:scale(.95)}
+.ttwrap .ttar:focus-visible{outline:.15rem solid var(--gold)}
+/* Agenda step, left column: every box uses the agenda card text size */
+.vote>div:first-child .sum,.vote>div:first-child .sum *,.vote .rider-info,.vote .rider-info *{font-size:1.3rem!important}
 /* turn panels: label top-left, strategy card text left-middle */
 .ttpn .ttpa{display:grid!important;grid-template-rows:1fr auto 1fr;align-self:stretch!important;justify-self:start!important;text-align:left!important}
 .ttpn .ttpa .ttpat{align-self:start}
@@ -1187,7 +1204,8 @@ const nmv=v=>v.c===null||v.c===undefined?'':String(v.c).trim().toLowerCase();
 function topOf(pred,ex=-1){let best=0,L=[];S.v.forEach((v,i)=>{if(NOV(v,i)||!voted(v)||v.c===ABS||i===ex||!pred(v,i))return;const ev=effV(i);if(ev>best){best=ev;L=[i]}else if(ev==best&&best>0)L.push(i)});return{L,n:best}}
 const fn=i=>esc(fvKey(S.f[i],F[S.f[i]][1]));
 const tl=k=>{const t=topOf(v=>nmv(v)==k);return t.n?`<div class="tvl">Most: ${t.L.map(fn).join(' / ')} (${t.n})</div>`:''};
-const tpv=k=>{const t=topOf(v=>nmv(v)==k);return t.n?` <small class="tvp">(${t.L.map(i=>fn(i)+' '+t.n).join(' / ')})</small>`:''};
+const tpv=k=>{const A=[];S.v.forEach((v,i)=>{if(NOV(v,i)||!voted(v)||v.c===ABS||nmv(v)!=k)return;const ev=effV(i);if(ev>0)A.push({i,ev})});if(!A.length)return '';A.sort((x,y)=>y.ev-x.ev);const top=A[0].ev;
+ return ` <small class="tvp">(${A.map(x=>fn(x.i)+' '+(x.ev===top?'<b>'+x.ev+'</b>':x.ev)).join(', ')})</small>`};
 const tv=()=>{const t=topOf(()=>true);return `<div class="tvb"><span>Faction with the most votes</span><b>${t.n?t.L.map(fn).join(' / ')+' · '+t.n+' votes':'—'}</b></div>`};
 function rbtn(){const b=$('rb');if(b)b.disabled=!(S.v.every((v,i)=>NOV(v,i)||voted(v))&&S.v.some((v,i)=>!NOV(v,i)))}
 
@@ -1685,7 +1703,7 @@ function openStrat(){let m=$('stm');if(!m){m=document.createElement('div');m.id=
  m.innerHTML=`<div class="mb sw stw"><div class="mh"><h3>Strategy Phase</h3>${live?`<span class="timer">⏱ <b id="sttm">${fmtH(stMs())}</b></span><button onclick="stTog()">${t.run?'⏸ Pause':'▶ Resume'}</button>`:'<button onclick="closeStrat()">✕ Close</button>'}</div>
  <div class="stwrap"><div class="stmain"><div class="stsp"><label>Speaker <select onchange="setSpk(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>`<option value="${i}" ${sp===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`).join('')}</select></label><span class="tag">${custom?'Custom order (Nucleum)':sp>=0?'Speaker, then clockwise':'Seat order – choose the speaker'}</span></div>
  ${banner}
- <div class="stg">${o.map((i,k)=>{const x=S.f[i],L=S.sc[i]||[],g=tg(L);return `<div class="str ${i===cur?'cur':''}" style="--fc:${pcol(i)}"><b>${k+1}. ${esc(F[x][0])}</b><span class="stc">${L.length}/${need}</span><div class="stb">${STRATEGY_CARDS.map(([nm,col],c)=>{const mine=L.includes(c);return `<span class="scw"><button class="scb ${mine?'on':''}" style="--sc:${col}" ${tk(c)&&!mine?'disabled':''} onclick="pickSC(${i},${c},this)">${c+1} ${nm}</button></span>`}).join('')}</div></div>`}).join('')}</div></div><aside class="stobj">${stObj()}</aside></div>
+ <div class="stg">${o.map((i,k)=>{const x=S.f[i],L=S.sc[i]||[],g=tg(L);return `<div class="str ${i===cur?'cur':''}" style="--fc:${pcol(i)}"><b>${k+1}. ${esc(F[x][0])}</b><span class="stc">${L.length}/${need}</span><div class="stb">${STRATEGY_CARDS.map(([nm,col],c)=>{const mine=L.includes(c);return `<span class="scw"><button class="scb ${mine?'on':''}" style="--sc:${col}" ${tk(c)&&!mine?'disabled':''} onclick="pickSC(${i},${c},this)"><img class="scn" src="${SC_SM[c]}" alt="${c+1}" draggable="false"> ${nm}</button></span>`}).join('')}</div></div>`}).join('')}</div></div><aside class="stobj">${stObj()}</aside></div>
  <div class="act">${live?`${rdN()>1?'<button onclick="stCancel()">← Back to Agenda</button>':''}<button class="go" ${done?'':'disabled'} onclick="stStart()">Start Action Phase</button>`:''}</div></div>`;
  m.style.display='flex'}
 /* ===== MANIPULATE INVESTMENTS ===== */
@@ -2786,7 +2804,7 @@ function ttPanel(){if(!S||!S.trk||S.stat||S.view!=='action'||(S.sco&&!S.stat))re
  const cur='<div class="ttpn ttcur" id="ttPn" title="Click to pause / resume this player\'s clock" onclick="tmToggle()" style="cursor:pointer;--fc:'+pcol(i)+'"><div class="ttpa"><div class="ttpat"><small class="ttpl">Current turn · '+tnN()+'</small>'+(nm?'<span class="ttpp">'+esc(nm)+'</span>':'')+'</div><div class="ttpsc">'+ttpSc(i)+'</div><div></div></div><div class="ttpm"><div class="ttpf">'+flgP(i,'')+'<span>'+esc(fvName(i))+'</span></div></div><div class="ttpt"><b id="ttPT" class="clkc'+(S.tmp?' gpz':'')+'">'+clkH(tcFmt(curTurnMs()))+'</b></div></div>';
  const ok=nx>=0&&S.f[nx]>=0;
  const nxt='<div class="ttpn ttnx"'+(ok?' style="--fc:'+pcol(nx)+'"':'')+'><div class="ttpa"><div class="ttpat"><small class="ttpl">Next turn</small></div><div class="ttpsc">'+(ok?ttpSc(nx):'')+'</div><div></div></div><div class="ttpm"><div class="ttpf">'+(ok?flgP(nx,'')+'<span>'+esc(fvName(nx))+'</span>':'<span>–</span>')+'</div></div><div></div></div>';
- return '<div class="ttwrap">'+cur+'<div class="ttar">→</div>'+nxt+'</div>'}
+ return '<div class="ttwrap">'+cur+'<div class="ttar" role="button" tabindex="0" title="Next turn" onclick="ttNextBtn()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();ttNextBtn()}">→</div>'+nxt+'</div>'}
 function curTurnMs(){if(!S)return 0;tmArr();const i=S.ta;if(!(i>=0))return 0;const k=i+':'+tnN();if(S.tbk!==k){S.tbk=k;S.tb=S.tm[i]||0}return Math.max(0,tmNow(i)-(S.tb||0))}
 function tcFmt(ms){const t=Math.max(0,Math.floor(ms/1000)),m=Math.floor(t/60),q=t%60;return String(m).padStart(2,'0')+':'+String(q).padStart(2,'0')}
 function ttTick(){try{if(S&&S.trk)document.querySelectorAll('.tct[data-tmi]').forEach(e=>clkSet(e,fmtH(tmNow(+e.dataset.tmi))))}catch(e){}const q=document.getElementById('ttPT');if(q&&S&&S.trk&&S.ta>=0)clkSet(q,tcFmt(curTurnMs()));const t=document.getElementById('ttT');if(t&&S&&S.trk&&S.ta>=0){t.classList.add('clkc');clkSet(t,fmtH(tmNow(S.ta)))}}
@@ -2966,6 +2984,6 @@ function covSet(e){if(!S.ag||S.ag.n!=='Covert Legislation')return;const base=S.a
 
 /* Strategy window: current public objectives */
 function stObj(){const O=(S.obj||[]).filter(o=>poG(o.k));
- return '<div class="stoh">Public objectives</div>'+(O.length?O.map(o=>{const q=poG(o.k);return `<div class="sto s${q[1]}"><div class="stot"><span>${esc(q[3]||('Stage '+(q[1]==1?'I':'II')))}</span><b>${q[1]} VP</b></div><div class="ston">${esc(q[0])}</div><div class="stox">${esc(q[2]||'')}</div>${o.s&&o.s.length?`<div class="stof">${o.s.map(i=>S.f[i]>=0?flgP(i,'fl-sm'):'').join('')}</div>`:''}</div>`}).join(''):'<div class="stox">No public objectives yet.</div>')}
+ return '<div class="stoh">Public objectives</div>'+(O.length?O.map(o=>{const q=poG(o.k);return `<div class="sto s${q[1]}"><div class="ston">${esc(q[0])}</div><div class="stox">${esc(q[2]||'')}</div><div class="stof">${S.f.map((x,i)=>x>=0?`<span class="${o.s&&o.s.includes(i)?'on':'dm'}" title="${esc(fvName(i))}${o.s&&o.s.includes(i)?' – scored':''}">${flgP(i,'fl-sm')}</span>`:'').join('')}</div></div>`}).join(''):'<div class="stox">No public objectives yet.</div>')}
 </script>
 </body></html>
