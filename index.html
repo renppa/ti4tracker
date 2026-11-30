@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.37</title>
+<title>TIT 1.38</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3003,4 +3003,9 @@ function covSet(e){if(!S.ag||S.ag.n!=='Covert Legislation')return;const base=S.a
 function stObj(){const O=(S.obj||[]).filter(o=>poG(o.k));
  return '<div class="stoh">Public objectives</div>'+(O.length?O.map(o=>{const q=poG(o.k);return `<div class="sto s${q[1]}"><div class="ston">${esc(q[0])}</div><div class="stox">${esc(q[2]||'')}</div><div class="stof">${S.f.map((x,i)=>x>=0?`<span class="${o.s&&o.s.includes(i)?'on':'dm'}" title="${esc(fvName(i))}${o.s&&o.s.includes(i)?' – scored':''}">${flgP(i,'fl-sm')}</span>`:'').join('')}</div></div>`}).join(''):'<div class="stox">No public objectives yet.</div>')}
 </script>
+<style>
+/* ---- Action phase tech panel: 2 columns per faction, 2 tech colours in each column ---- */
+.tpanel .tc2{grid-template-columns:1fr 1fr!important;gap:.5rem!important}
+.tpanel .tc2 .tk span,.tpanel .tcs.dense .tk span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
+</style>
 </body></html>
