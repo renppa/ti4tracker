@@ -3007,5 +3007,15 @@ function stObj(){const O=(S.obj||[]).filter(o=>poG(o.k));
 /* ---- Action phase tech panel: 2 columns per faction, 2 tech colours in each column ---- */
 .tpanel .tc2{grid-template-columns:1fr 1fr!important;gap:.5rem!important}
 .tpanel .tc2 .tk span,.tpanel .tcs.dense .tk span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
+/* ---- VP track (Action Phase): box width follows the longest faction name, names never truncated ---- */
+@media(min-width:901px){
+.tvm{grid-template-columns:max-content minmax(0,1fr)!important}
+.sbcol{min-width:min-content}
+.sbcol>.lwo{contain:inline-size}
+.sbn b{overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important}
+.sbn small{overflow:visible!important;text-overflow:clip!important}
+.sbn .scl{width:0;min-width:100%}
+}
+@media(max-width:900px){.sbn b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}}
 </style>
 </body></html>
