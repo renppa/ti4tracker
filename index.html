@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.36</title>
+<title>TIT 1.37</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -758,7 +758,7 @@ button:not(:disabled):active{scale:.96}
 @media(max-width:900px){.ttpn{grid-template-columns:1fr;text-align:center}.ttpn .ttpa,.ttpn .ttpt{text-align:center}}
 .ttpn .ttpm{flex-direction:column;gap:.35rem}
 .ttpn .ttpf{display:flex;align-items:center;justify-content:center;gap:.8rem;font-size:2.6rem;font-weight:700;line-height:1.1}
-.ttpn .ttps{font-size:1.4rem;font-weight:600}.ttpn .ttpx{text-decoration:line-through;opacity:.55}
+.ttpn .ttps{font-size:1.4rem;font-weight:600}.ttpn .ttps .ttpi{height:1.3em;width:auto;vertical-align:middle;margin:-.2em .25em 0 0}.ttpn .ttpx .ttpi{filter:grayscale(1)}.ttpn .ttpx{text-decoration:line-through;opacity:.55}
 .toc .tct{font-size:.85rem;font-weight:600;color:var(--m);border:0;background:none;padding:0}.toc.tcur .tct{color:var(--gold)}
 .ttpn{border:0!important}
 .toc.tcur{background:none!important;outline:0!important;box-shadow:none!important}
@@ -965,6 +965,20 @@ button:not(:disabled):active{scale:.96}
 .rr.rr2{flex-direction:column;align-items:stretch;gap:.4rem;padding:.4rem .45rem .4rem .55rem}
 .rr2 .rrh{display:flex;align-items:center;gap:.5rem}
 .rr2 input,.rr2 select{width:100%}
+/* round total time: right edge of the panel, on the same level as the turn time */
+.ttpn{position:relative}
+.ttpn .ttpt{display:flex;align-items:center;justify-content:center}
+.ttpn .ttph{visibility:hidden}
+.ttpn .ttrt{position:absolute;right:1.1rem;display:inline-flex;align-items:baseline}
+.ttpn .ttrt b{font-size:1.9rem;color:var(--gold);font-weight:800;line-height:1}
+/* Action phase tech panel: no outer frame, only the faction boxes; one tech per line */
+.tpanel{background:none!important;border:0!important;padding:0!important;border-radius:0!important;margin-top:1rem}
+.tpanel .tcs{gap:.5rem}
+.tpanel .tcs .tc{padding:.5rem .6rem}
+.tpanel .tc2{grid-template-columns:1fr!important;gap:.1rem}
+.tpanel .tc2 .tk span,.tpanel .tcs.dense .tk span{white-space:nowrap!important;overflow-wrap:normal!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tpanel .tk{min-width:0}
+.tpanel .tcs.dense .tcl .tk,.tpanel.tpclk .tcs.dense .tcl .tk{font-size:.86rem}.tpanel .tcs.dense .tkl{height:1.1em}.tpanel .tcs.dense .tk.ti{padding-left:.1rem}.tpanel .tcs.dense .tc{padding:.5rem .4rem}
 .stw .scb{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .65rem}.stw .scb .scn{height:1.45em;width:auto;display:block;pointer-events:none}
 .stw .str{grid-template-columns:15rem 3.2rem 1fr;padding:.45rem .9rem}.stw .stg{gap:.45rem}.stw .stb{gap:.35rem}
 /* Strategy phase window: smaller window, compact objective cards so 10 objectives fit in the list */
@@ -1407,7 +1421,7 @@ const clockShouldRun=()=>S.view==='action'?(S.gp?false:!!S.ap.run||!!(S.sT&&S.sT
 function syncClock(){if(typeof tmSync==='function')tmSync();const now=Date.now(),r=clockShouldRun();if(r&&S.gts==null)S.gts=now;else if(!r&&S.gts!=null){S.gt+=now-S.gts;S.gts=null}}
 const gtNow=()=>S.gt+(S.gts!=null?Date.now()-S.gts:0);
 const apMs=()=>S.ap.acc+(S.ap.run?Date.now()-S.ap.t0:0);
-function apBegin(){const a=S.ap;if(a.state==='idle'||a.state==='ended'){a.acc=0;S.cs={};S.ta=-1}if(!a.run){a.t0=Date.now();a.run=true;a.state='running'}}
+function apBegin(){const a=S.ap;if(a.state==='idle'||a.state==='ended'){a.acc=0;S.cs={};S.ta=-1;try{if(S.tmt0!=null)tmBank();S.tmr0=tmArr().slice()}catch(e){}}if(!a.run){a.t0=Date.now();a.run=true;a.state='running'}}
 function apFinish(){const a=S.ap;if(a.run)a.acc+=Date.now()-a.t0;a.run=false;a.state='ended'}
 function apStart(){S.gp=false;S.gpap=false;S.gpst=false;S.stat=false;if(S.sT.open)stClose();apBegin();syncClock();renderAction()}
 function gpToggle(){
@@ -2790,7 +2804,8 @@ function tmToggle(){if(!S||!S.trk||S.view!=='action'||S.ta<0)return;S.tmp=!S.tmp
 function ttNext(){if(!S||!S.trk||S.view!=='action'||S.stat||!S.ap||(S.ap.state!=='running'&&S.ap.state!=='paused'))return;tmEnsure();const o=tmOrder();if(!o.length)return;const k=o.indexOf(S.ta);let nx=-1;for(let j=1;j<=o.length;j++){const q=o[(k+j+o.length)%o.length];if(!tmPassed(q)){nx=q;break}}if(nx<0||nx===S.ta)return;pushUndo();tmBank();S.tmp=false;S.ta=nx;S.tn=tnN()+1;tmArr();S.tb=S.tm[nx]||0;S.tbk=nx+':'+S.tn;tmSync();renderAction();updRd();ttSound();ttSpeak(nx)}
 function ttDraw(){const b=document.getElementById('ttBox');const on=!!(S&&S.trk);const act=on&&S.view==='action';if(b){b.hidden=!act;if(act){const i=S.ta;if(i>=0&&S.f[i]>=0){b.style.setProperty('--fc',pcol(i));b.innerHTML='<span class="ttn">'+flgP(i,'')+esc(nmGet(i)||fvShort(i))+'</span><b id="ttT" class="clkc'+(S.tmp?' gpz':'')+'">'+clkH(fmtH(tmNow(i)))+'</b>'}else b.innerHTML='<span class="ttn">–</span>'}}
  const show=on&&S.step>=3&&S.f.length&&S.f.every(x=>x>=0);['ptb','tab','ttoffb'].forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=!show})}
-function ttpSc(i){const L=((S.sc&&S.sc[i])||[]).slice().sort((a,b)=>a-b),cs=S.cs||{};if(!L.length)return'';return '<div class="ttps">'+L.map(c=>'<span class="'+(cs[c]?'ttpx':'')+'" style="color:'+STRATEGY_CARDS[c][1]+'">'+(c+1)+' '+esc(STRATEGY_CARDS[c][0])+'</span>').join(' / ')+'</div>'}
+function ttpIc(c){const u=(typeof SC_SM!=='undefined'&&SC_SM[c])||(typeof SC_IMG!=='undefined'&&SC_IMG[c]);return u?'<img class="ttpi" src="'+u+'" alt="'+(c+1)+'" draggable="false"> ':(c+1)+' '}
+function ttpSc(i){const L=((S.sc&&S.sc[i])||[]).slice().sort((a,b)=>a-b),cs=S.cs||{};if(!L.length)return'';return '<div class="ttps">'+L.map(c=>'<span class="'+(cs[c]?'ttpx':'')+'" style="color:'+STRATEGY_CARDS[c][1]+'">'+ttpIc(c)+esc(STRATEGY_CARDS[c][0])+'</span>').join(' / ')+'</div>'}
 function dsToggle(){return '<button type="button" class="trk dsb'+(S.ds?' on':'')+'" aria-pressed="'+(S.ds?'true':'false')+'" onclick="S.ds=!S.ds;go()"><span class="trkt"><b>Include DS factions</b><small>Discordant Stars factions are listed below the normal ones</small></span><span class="trks"><i></i></span></button>'}
 function techPanelClick(e){if(S.techEdit||(e&&e.target&&e.target.closest&&e.target.closest('.tph,button,select')))return;S.techEdit=true;renderAction()}
 function scoSpk(){return `<label class="scospk" title="Change the Speaker"><span>Speaker</span><select onchange="setScoSpk(this.value)"><option value="">–</option>${S.f.map((x,i)=>x>=0?`<option value="${i}" ${spIdx()===i?'selected':''}>${esc(fvShort(i))}</option>`:'').join('')}</select></label>`}
@@ -2801,13 +2816,15 @@ const STGI={s:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA4CAYAAACohjs
 function ocCard(o,n){const q=poG(o.k);return `<div class="oc s${q[1]}${o.lk?' lk':''}"><div class="och"><span class="stg">${q[3]?(/^Secret/i.test(q[3])?`<img class="stgi" src="${STGI.s}" alt="Secret" title="Secret objective" draggable="false"> ${esc(q[3].replace(/^Secret\s*/i,'').replace(/\s*objective\s*$/i,''))}`:esc(q[3])):`<img class="stgi" src="${STGI[q[1]==1?1:2]}" alt="Stage ${q[1]==1?'I':'II'}" title="Stage ${q[1]==1?'I':'II'}" draggable="false">`}</span><span class="cnt">${q[1]} VP · ${o.s.length}/${n}</span>${S.sco?'<button class="rm" title="Remove objective" onclick="rmObj('+o.k+')">✕</button>':''}</div>${o.lk?`<button class="lkb" title="Locked (red tape) – click to unlock" aria-label="Locked – click to unlock" onclick="rtUnlock(${o.k})"></button>`:''}<div class="ocn">${esc(q[0])}</div><div class="ocr">${esc(q[2])}</div>${`<div class="ocs">${S.f.map((x,i)=>{const on=o.s.includes(i);return `<button class="pch ${on?'on':''}" style="--fc:${pcol(i)};--ik:${inkOn(pcol(i))}" title="${esc(fvName(i))}" aria-label="${esc(fvName(i))}" onclick="togScore(${o.k},${i})">${flgX(x,'fl-chip')}</button>`}).join('')}</div>`}</div>`}
 function ttNextId(){if(!S||S.ta<0)return -1;const o=tmOrder();if(!o.length)return -1;const k=o.indexOf(S.ta);for(let j=1;j<=o.length;j++){const q=o[(k+j+o.length)%o.length];if(q!==S.ta&&!tmPassed(q))return q}return -1}
 function ttPanel(){if(!S||!S.trk||S.stat||S.view!=='action'||(S.sco&&!S.stat))return'';const i=S.ta;if(!(i>=0&&S.f[i]>=0))return'';const nm=nmGet(i),nx=ttNextId();
- const cur='<div class="ttpn ttcur" id="ttPn" title="Click to pause / resume this player\'s clock" onclick="tmToggle()" style="cursor:pointer;--fc:'+pcol(i)+'"><div class="ttpa"><div class="ttpat"><small class="ttpl">Current turn · '+tnN()+'</small>'+(nm?'<span class="ttpp">'+esc(nm)+'</span>':'')+'</div><div class="ttpsc">'+ttpSc(i)+'</div><div></div></div><div class="ttpm"><div class="ttpf">'+flgP(i,'')+'<span>'+esc(fvName(i))+'</span></div></div><div class="ttpt"><b id="ttPT" class="clkc'+(S.tmp?' gpz':'')+'">'+clkH(tcFmt(curTurnMs()))+'</b></div></div>';
+ const cur='<div class="ttpn ttcur" id="ttPn" title="Click to pause / resume this player\'s clock" onclick="tmToggle()" style="cursor:pointer;--fc:'+pcol(i)+'"><div class="ttpa"><div class="ttpat"><small class="ttpl">Current turn · '+tnN()+'</small>'+(nm?'<span class="ttpp">'+esc(nm)+'</span>':'')+'</div><div class="ttpsc">'+ttpSc(i)+'</div><div></div></div><div class="ttpm"><div class="ttpf">'+flgP(i,'')+'<span>'+esc(fvName(i))+'</span></div></div><div class="ttpt"><b id="ttPT" class="clkc'+(S.tmp?' gpz':'')+'">'+clkH(tcFmt(curTurnMs()))+'</b>'+rdTotHtml(i)+'</div></div>';
  const ok=nx>=0&&S.f[nx]>=0;
- const nxt='<div class="ttpn ttnx"'+(ok?' style="--fc:'+pcol(nx)+'"':'')+'><div class="ttpa"><div class="ttpat"><small class="ttpl">Next turn</small></div><div class="ttpsc">'+(ok?ttpSc(nx):'')+'</div><div></div></div><div class="ttpm"><div class="ttpf">'+(ok?flgP(nx,'')+'<span>'+esc(fvName(nx))+'</span>':'<span>–</span>')+'</div></div><div></div></div>';
+ const nxt='<div class="ttpn ttnx"'+(ok?' style="--fc:'+pcol(nx)+'"':'')+'><div class="ttpa"><div class="ttpat"><small class="ttpl">Next turn</small></div><div class="ttpsc">'+(ok?ttpSc(nx):'')+'</div><div></div></div><div class="ttpm"><div class="ttpf">'+(ok?flgP(nx,'')+'<span>'+esc(fvName(nx))+'</span>':'<span>–</span>')+'</div></div><div class="ttpt"><b class="ttph" aria-hidden="true">00:00</b>'+(ok?rdTotHtml(nx):'')+'</div></div>';
  return '<div class="ttwrap">'+cur+'<div class="ttar" role="button" tabindex="0" title="Next turn" onclick="ttNextBtn()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();ttNextBtn()}">→</div>'+nxt+'</div>'}
+function rdTotMs(i){tmArr();return Math.max(0,tmNow(i)-((S.tmr0&&S.tmr0[i])||0))}
+function rdTotHtml(i){return '<span class="ttrt" title="Time used this round"><b class="clkc" data-tmr="'+i+'">'+clkH(fmtH(rdTotMs(i)))+'</b></span>'}
 function curTurnMs(){if(!S)return 0;tmArr();const i=S.ta;if(!(i>=0))return 0;const k=i+':'+tnN();if(S.tbk!==k){S.tbk=k;S.tb=S.tm[i]||0}return Math.max(0,tmNow(i)-(S.tb||0))}
 function tcFmt(ms){const t=Math.max(0,Math.floor(ms/1000)),m=Math.floor(t/60),q=t%60;return String(m).padStart(2,'0')+':'+String(q).padStart(2,'0')}
-function ttTick(){try{if(S&&S.trk)document.querySelectorAll('.tct[data-tmi]').forEach(e=>clkSet(e,fmtH(tmNow(+e.dataset.tmi))))}catch(e){}const q=document.getElementById('ttPT');if(q&&S&&S.trk&&S.ta>=0)clkSet(q,tcFmt(curTurnMs()));const t=document.getElementById('ttT');if(t&&S&&S.trk&&S.ta>=0){t.classList.add('clkc');clkSet(t,fmtH(tmNow(S.ta)))}}
+function ttTick(){try{if(S&&S.trk)document.querySelectorAll('.tct[data-tmi]').forEach(e=>clkSet(e,fmtH(tmNow(+e.dataset.tmi))))}catch(e){}try{document.querySelectorAll('[data-tmr]').forEach(e=>clkSet(e,fmtH(rdTotMs(+e.dataset.tmr))))}catch(e){}const q=document.getElementById('ttPT');if(q&&S&&S.trk&&S.ta>=0)clkSet(q,tcFmt(curTurnMs()));const t=document.getElementById('ttT');if(t&&S&&S.trk&&S.ta>=0){t.classList.add('clkc');clkSet(t,fmtH(tmNow(S.ta)))}}
 function ttOff(){if(!S||!S.trk)return;pushUndo();tmBank();S.tmp=false;S.trk=false;S.tmt0=null;S.ta=-1;ptClose(true);logAction('Turn tracker turned off');chrome();if(S.view==='action'){renderAction()}else{updDots()}}
 function ptOpen(){if(!S||!S.trk)return;tmBank();let m=document.getElementById('ptm');if(!m){m=document.createElement('div');m.id='ptm';m.className='mo';m.onclick=e=>{if(e.target===m)ptClose()};document.body.appendChild(m)}m.style.display='flex';tmSync();ptDraw()}
 function ptDraw(){const m=document.getElementById('ptm');if(!m)return;tmArr();let tot=0;const rows=S.f.map((x,i)=>{if(!(x>=0))return'';const t=tmNow(i);tot+=t;const nm=nmGet(i);return `<div class="ptrow${S.ta===i?' pcur':''}">${flgP(i,'')}<span class="ptn">${esc(fvName(i))}${nm?` <small>${esc(nm)}</small>`:''}</span>${S.ta===i?'<span class="pta">active</span>':''}<span class="ptt">${fmtH(t)}</span></div>`}).join('');
