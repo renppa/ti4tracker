@@ -1171,7 +1171,7 @@ function go(){try{if(S&&S.rt&&typeof S.rt==='object'){S.rtn=Object.assign(S.rtn|
   startTimer();if(m!='res'){S.ps={};S.psl=[];S.asn={};S.v=S.f.map(()=>({votes:0,c:null,riders:[]}));rv();updateRiderInfo();renderFV();}}
 }
 function simpleStart(){if(!S.f.every(x=>x>=0))return;pushUndo();if(spIdx()<0)S.sp='0';S.step=3;S.sc=S.f.map(()=>[]);S.cs={};S.stat=false;S.sco=false;S.view='action';apBegin();syncClock();go()}
-function pf(j){const i=S.cur;S.f[i]=j;S.pa=S.pa||[];if(!S.pc[i]||S.pa[i]!==false){S.pc[i]=autoCol(j,i);S.pa[i]=true}S.cp=i;const e=S.f.findIndex(x=>x<0);S.cur=e>=0?e:i;if(e<0&&spIdx()<0)S.sp='0';go()}
+function pf(j){const i=S.cur;S.f[i]=j;if(F[j]&&F[j][1]==='Keleres')setTimeout(()=>kelPick(i),0);S.pa=S.pa||[];if(!S.pc[i]||S.pa[i]!==false){S.pc[i]=autoCol(j,i);S.pa[i]=true}S.cp=i;const e=S.f.findIndex(x=>x<0);S.cur=e>=0?e:i;if(e<0&&spIdx()<0)S.sp='0';go()}
 function fl(){const q=S.q.toLowerCase(),nosp=spIdx()<0;$('list').innerHTML=(nosp?'<div class="spkhint">Choose the speaker first to select an agenda.</div>':'')+D.map((a,i)=>[a,i]).filter(([a])=>a.n!=='Emergency Session'&&(a.n+' '+a.t+' '+(a.e||'')).toLowerCase().includes(q)).map(([a,i])=>`<button class="ac ${S.used.has(a.n)?'u':''}" ${nosp?'disabled':''} style="--tc:${TC[a.t]||'#9d98bd'}" onclick="if(spIdx()<0)return;S.hack=false;S.ag=D[${i}];S.step=4;go()">${esc(a.n)}${S.used.has(a.n)?' ✓':''}<small>${esc(a.t)}${a.e?' · Elect: '+esc(a.e):''}</small></button>`).join('')||'<div style="color:var(--m)">No results</div>';}
 function rv(){const a=S.ag,m=mode(a);$('vb').style.gridTemplateColumns=S.f.length<=2?'1fr':'';
  $('vb').innerHTML=voteOrder().map(i=>{const x=S.f[i],v=S.v[i],ab=v.c===ABS;let ctl='';
@@ -2698,9 +2698,10 @@ function mapParse(s){const t=String(s||'').replace(/[{}\[\]()]/g,' ').split(/[\s
 function mapImg(n){let o=MAPIMG[n];if(o)return o;o=MAPIMG[n]=new Image();o.decoding='async';
  o.onload=()=>{o._ok=1;mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)};o.onerror=()=>{o._bad=1;mapStat()};
  o.src=MAPDIR+'tile-'+String(n).padStart(3,'0')+'.png';return o}
-function mapSet(){const p=mapParse(TH.ms);MAPL=[MAPC].concat(p.a);for(let i=1;i<37;i++)if(MAPL[i]==null)MAPL[i]=0;MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
+function mapSet(){const p=mapParse(TH.ms);MAPL=[MAPC].concat(p.a);for(let i=1;i<37;i++)if(MAPL[i]==null)MAPL[i]=0;
+ MAPSLOT=[];try{if(typeof S!=='undefined'&&S&&S.f){let pl=0;for(let i=1;i<37&&pl<S.f.length;i++){if(MAPL[i]===0&&i<=p.n){const h=mapHomeOf(pl);if(h){MAPL[i]=h;MAPSLOT[pl]=i}pl++}}}}catch(e){}MAPSIG=mapSig();MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
 function mapStat(){const e=document.getElementById('mapst');if(!e)return;const p=mapParse(TH.ms);let bad=0;MAPL.forEach(n=>{const o=n>0&&MAPIMG[n];if(o&&o._bad)bad++});
- let h='<b>'+p.n+'</b> / 36 numbers'+(p.extra?' (+'+p.extra+' extra ignored)':'');if(p.note)h+=' · '+esc(p.note);
+ let h='<b>'+p.n+'</b> / 36 numbers · 0 = home system (filled automatically from the factions, in player order)'+(p.extra?' (+'+p.extra+' extra ignored)':'');if(p.note)h+=' · '+esc(p.note);
  if(bad)h+=' · <span style="color:#ff9d92">'+bad+' image'+(bad>1?'s':'')+' not found in '+esc(MAPDIR)+'</span>';e.innerHTML=h}
 function mapShowBg(){const k=THBG.findIndex(b=>b[4]==='map');if(k<0||TH.bg===k)return;TH.bg=k;thApply();const g=document.querySelector('#thm .thg');if(g)g.querySelectorAll('.tho').forEach((b,i)=>b.classList.toggle('on',i===k))}
 var MAPT=0;
@@ -2708,13 +2709,30 @@ function mapType(v){TH.ms=String(v).slice(0,600);thSave();mapSet();if(TH.ms.trim
 function mapClear(){TH.ms='';thSave();const t=document.getElementById('mapin');if(t){t.value='';t.focus()}mapSet()}
 /* Home system tile of each faction (verified from the emblem in the tile's bottom-left corner) */
 const MAPHOME={'Sol':[1],'Mentak':[2],'Yin':[3],'Muaat':[4,81],'Arborec':[5],'L1Z1X':[6],'Winnu':[7],'Nekro':[8],'Naalu':[9],'Letnev':[10],'Saar':[11],'Jol-Nar':[12],'Sardakk':[13],'Xxcha':[14],'Yssaril':[15],'Hacan':[16],'Creuss':[17,51],'Mahact':[52],'Nomad':[53],'Cabal':[54],'Ul':[55],'Empyrean':[56],'Naaz-Rokha':[57],'Argent':[58],'Last Bastion':[92],'Ral Nel':[93],'Crimson':[94,118],'Deepwrought':[95],'Firmament':[96],'Obsidian':[96]};
+
+/* ===== AUTO HOME SYSTEMS (map string zeros are filled from the chosen factions) ===== */
+const MAPHOME1={'Sol':1,'Mentak':2,'Yin':3,'Muaat':4,'Arborec':5,'L1Z1X':6,'Winnu':7,'Nekro':8,'Naalu':9,'Letnev':10,'Saar':11,'Jol-Nar':12,'Sardakk':13,'Xxcha':14,'Yssaril':15,'Hacan':16,'Creuss':17,'Mahact':52,'Nomad':53,'Cabal':54,'Ul':55,'Empyrean':56,'Naaz-Rokha':57,'Argent':58,'Last Bastion':92,'Ral Nel':93,'Crimson':94,'Deepwrought':95,'Firmament':96,'Obsidian':96};
+const KEL_OPT=['Mentak','Xxcha','Argent'];
+function mapHomeOf(i){try{const x=S.f[i];if(!(x>=0)||!F[x])return 0;let k=F[x][1];if(k==='Keleres'){const c=S.kc&&S.kc[i];return MAPHOME1[KEL_OPT.includes(c)?c:'Mentak']||0}try{k=fvKey(x,k)}catch(e){}return MAPHOME1[k]||0}catch(e){return 0}}
+var MAPSIG='',MAPSLOT=[];
+function mapSig(){try{return typeof S==='undefined'||!S||!S.f?'':S.f.map((x,i)=>mapHomeOf(i)).join(',')+'|'+(TH?TH.ms:'')}catch(e){return ''}}
+function mapKelOpen(){return !!document.getElementById('kelm')}
+function kelPick(i){if(typeof S==='undefined'||!S||!S.f||!(S.f[i]>=0)||F[S.f[i]][1]!=='Keleres')return;
+ let m=document.getElementById('kelm');if(!m){m=document.createElement('div');m.id='kelm';m.className='mo';m.style.zIndex=100001;document.body.appendChild(m)}
+ const cur=(S.kc&&S.kc[i])||'';
+ m.innerHTML='<div class="mb" style="max-width:24rem;width:94%;text-align:center"><div class="mh"><h3>The Council Keleres</h3></div><p class="stn" style="margin:.2rem 0 .9rem">Choose your home system:</p><div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap">'
+  +KEL_OPT.map(k=>`<button type="button" class="ghost" title="${esc(k==='Argent'?'The Argent Flight':k==='Mentak'?'The Mentak Coalition':'The Xxcha Kingdom')}" style="width:5.6rem;height:5.6rem;padding:.5rem;border-radius:1rem;${cur===k?'border-color:var(--gold);background:rgba(233,196,106,.18);':''}display:flex;align-items:center;justify-content:center" onclick="kelSet(${i},'${k}')">${FLG[k]?`<img class="flg" src="${FLG[k]}" alt="${esc(k)}" draggable="false" style="width:100%;height:100%;object-fit:contain">`:esc(k)}</button>`).join('')
+  +'</div></div>';m.style.display='flex'}
+function kelSet(i,k){S.kc=S.kc||{};S.kc[i]=k;const m=document.getElementById('kelm');if(m){m.style.display='none';m.remove()}
+ try{MAPSIG='';if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}catch(e){}}
 var MAPCAM={key:0,fx:0,fy:0,tx:0,ty:0,bx:0,by:0,t0:0};
 /* Camera target: the home system of the player whose turn it is (Turn tracker, action phase), pulled a little towards the centre */
 function mapFocus(){try{if(typeof S==='undefined'||!S||!S.trk||S.view!=='action'||S.stat||!(S.ta>=0)||!S.f)return null;
   const fi=S.f[S.ta];if(!(fi>=0)||!F[fi])return null;let k=F[fi][1];try{k=fvKey(fi,k)}catch(e){}
+  const sl=MAPSLOT[S.ta];if(sl>0){const p=MAPPOS[sl-1],d=Math.hypot(p[0],p[1]),f=Math.max(0,(d-1.3)/d);return{key:MAPL[sl]+':'+sl,x:p[0]*f,y:p[1]*f}}
   const L=MAPHOME[k];if(!L)return null;
   for(const n of L){const i=MAPL.indexOf(n);if(i>0){const p=MAPPOS[i-1],d=Math.hypot(p[0],p[1]),f=Math.max(0,(d-1.3)/d);return{key:n,x:p[0]*f,y:p[1]*f}}}}catch(e){}return null}
-function bgMapDraw(t){const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d,R=Math.hypot(w,h)/2/3.9,ang=t*2.5e-6,s=1.012,C=MAPCAM;
+function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d,R=Math.hypot(w,h)/2/3.9,ang=t*2.5e-6,s=1.012,C=MAPCAM;
  if(bgStill()){C.key=0;C.bx=C.fx=C.tx=0;C.by=C.fy=C.ty=0}
  else{const fo=mapFocus(),key=fo?fo.key:0;
   if(key!==C.key){C.fx=C.bx;C.fy=C.by;C.tx=fo?fo.x:0;C.ty=fo?fo.y:0;C.t0=t;C.key=key}
