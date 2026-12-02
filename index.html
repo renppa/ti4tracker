@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.65</title>
+<title>TIT 1.66</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -2720,11 +2720,7 @@ function thPickR(){const m=$('thm');if(!m)return;loadGF();
  m.innerHTML=`<div class="mb" style="max-width:34rem"><div class="mh"><h3>Appearance</h3><button onclick="thPickClose()">✕ Close</button></div>
  <button class="ghost thst${TH.st?' on':''}" onclick="thMo(${TH.st?0:1})" aria-pressed="${TH.st?'true':'false'}"><span>🖼 Static background</span><span class="trks"><i></i></span></button>
  <button class="ghost thst${TH.an?'':' on'}" onclick="thAn(${TH.an?0:1})" aria-pressed="${TH.an?'false':'true'}" style="margin-top:.5rem"><span>✨ Interface animations</span><span class="trks"><i></i></span></button>
- <div id="mfxsec"${mapHas()?'':' hidden'}>
- <h4 class="tht">Map animations</h4>
- <div style="margin:.2rem 0 .4rem;color:var(--m);font-size:.9rem">Camera travel speed</div><div class="thg">${MAPSPD.map((q,i)=>`<button class="ghost tho${(TH.sp==null?1:TH.sp)===i?' on':''}" onclick="thSpd(${i})">${q[0]}</button>`).join('')}</div>
- ${MAPFXL.map(([k,l])=>`<button class="ghost thst${fxOn(k)?' on':''}" onclick="thFx('${k}')" aria-pressed="${fxOn(k)?'true':'false'}" style="margin-top:.4rem${k==='card'?';margin-bottom:.2rem':''}"><span>${k==='card'?'🃏 ':'🗺 '}${l}</span><span class="trks"><i></i></span></button>`).join('')}
- </div>
+ <div id="mfxsec"${mapHas()?'':' hidden'}><button class="ghost thst" onclick="mapFxOpen()" style="margin-top:.5rem"><span>🗺 Map animations</span><span>›</span></button></div>
  <h4 class="tht">Background</h4><div class="thg">${THBG.map((b,i)=>opt(i)).join('')}</div>
  <div class="mapbox"><label class="mapl" for="mapin">Map string</label><textarea id="mapin" rows="3" spellcheck="false" autocomplete="off" placeholder="Tile numbers from the inner ring to the outer ring, clockwise from the top. Tile 112 is always in the centre." oninput="mapType(this.value)">${esc(TH.ms||'')}</textarea><button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear()">✕</button><div class="maps" id="mapst"></div></div>
  <h4 class="tht" id="thBxH">Boxes</h4><div class="thg">${THBX.map((b,i)=>bopt(i)).join('')}</div>
@@ -2735,13 +2731,21 @@ function thPick(tab){THTAB=tab==='bx'?'bx':'bg';let m=$('thm');if(!m){m=document
 function thPickClose(){const m=$('thm');if(m)m.style.display='none'}
 function thSel(i){TH.bg=i;thApply();thSave();thPickR()}
 function thAn(v){TH.an=v;thApply();thSave();thPickR()}
-const MAPFXL=[['travel','Map travel: the map wanders calmly and ignores everything in the game'],['dim','Passed / eliminated players darken'],['glow','Glow on the active player'],['agenda','Agenda phase: camera at Mecatol Rex'],['status','Status phase: whole map + scoring rings'],['match','Matchpoint: gold pulse and red tint'],['cust','Custodians Token: Mecatol visit and ring'],['pause','Paused time freezes and dims the map'],['card','Strategy card played: flash']];
+const MAPFXL=[['build','Build the map tile by tile when the Action Phase starts'],['travel','Map travel: the map wanders calmly and ignores everything in the game'],['dim','Passed / eliminated players darken'],['glow','Glow on the active player'],['agenda','Agenda phase: camera at Mecatol Rex'],['status','Status phase: whole map + scoring rings'],['match','Matchpoint: gold pulse and red tint'],['cust','Custodians Token: Mecatol visit and ring'],['pause','Paused time freezes and dims the map'],['card','Strategy card played: flash']];
 const mapHas=()=>{try{return !!String(TH.ms||'').trim()}catch(e){return false}};
 function mapFxVis(){const e=document.getElementById('mfxsec');if(e)e.hidden=!mapHas()}
 const MAPSPD=[['Calm',1.35],['Normal',1],['Brisk',.62]];
-function thSpd(i){TH.sp=i;thSave();thPickR()}
+function thSpd(i){TH.sp=i;thSave();thPickR();mapFxR()}
 const fxOn=k=>k==='travel'?!!(TH.fx&&TH.fx.travel===1):!(TH.fx&&TH.fx[k]===0);
-function thFx(k){TH.fx=TH.fx||{};TH.fx[k]=fxOn(k)?0:1;thSave();thPickR()}
+function thFx(k){TH.fx=TH.fx||{};TH.fx[k]=fxOn(k)?0:1;thSave();thPickR();mapFxR()}
+/* the map animation menu (opened from Appearance): speed and every animation on/off */
+function mapFxR(){const m=document.getElementById('mfxm');if(!m||m.style.display==='none')return;const sc=(m.querySelector('.mb')||{}).scrollTop||0;
+ m.innerHTML=`<div class="mb" style="max-width:34rem"><div class="mh"><h3>Map animations</h3><button onclick="mapFxClose()">✕ Close</button></div>
+ <div style="margin:.2rem 0 .4rem;color:var(--m);font-size:.9rem">Camera travel speed</div><div class="thg">${MAPSPD.map((q,i)=>`<button class="ghost tho${(TH.sp==null?1:TH.sp)===i?' on':''}" onclick="thSpd(${i})">${q[0]}</button>`).join('')}</div>
+ ${MAPFXL.map(([k,l])=>`<button class="ghost thst${fxOn(k)?' on':''}" onclick="thFx('${k}')" aria-pressed="${fxOn(k)?'true':'false'}" style="margin-top:.4rem"><span>${k==='card'?'🃏 ':'🗺 '}${l}</span><span class="trks"><i></i></span></button>`).join('')}</div>`;
+ const b=m.querySelector('.mb');if(b)b.scrollTop=sc}
+function mapFxOpen(){let m=document.getElementById('mfxm');if(!m){m=document.createElement('div');m.id='mfxm';m.className='mo';m.style.zIndex=110;m.style.background='rgba(5,5,15,.35)';m.onclick=e=>{if(e.target===m)mapFxClose()};document.body.appendChild(m)}m.style.display='flex';mapFxR()}
+function mapFxClose(){const m=document.getElementById('mfxm');if(m)m.style.display='none'}
 function thMo(v){TH.st=v;thApply();thSave();thPickR()}
 /* ===== ANIMATED BACKGROUNDS ===== */
 var BGFX={id:null,last:0,mode:null,st:[],cv:null,cx:null,w:0,h:0,d:1};
@@ -2843,7 +2847,7 @@ function mapStat2(){const e=document.getElementById('mapst2');if(!e)return;const
  e.innerHTML='<b>'+s.length+'</b> home system'+(s.length===1?'':'s')+' found'+(s.length?': '+s.map((q,i)=>(i+1)+'. '+esc(q.key)+' <span style="opacity:.6">('+String(q.tile).padStart(2,'0')+')</span>').join(' · ')+' <span style="opacity:.65">(clockwise from the top)</span>':' – the factions are chosen by hand in the next step')+'<span class="mapk">'+p.n+' / 36 numbers</span>'}
 
 
-function mapType2(v){mapType(v);try{mapBuildCheck()}catch(e){}mapStat2();const s=mapSeats();if(s.length>=3&&s.length<=8&&window.fpSet)window.fpSet(s.length)}
+function mapType2(v){mapType(v);mapStat2();const s=mapSeats();if(s.length>=3&&s.length<=8&&window.fpSet)window.fpSet(s.length)}
 function mapClear2(){TH.ms='';thSave();try{mapFxVis()}catch(e){}const t=document.getElementById('mapin2');if(t){t.value='';t.focus()}mapSet();mapStat2()}
 function mapHomeOf(i){try{const x=S.f[i];if(!(x>=0)||!F[x])return 0;let k=F[x][1];if(k==='Keleres'){const c=S.kc&&S.kc[i];return MAPHOME1[KEL_OPT.includes(c)?c:'Mentak']||0}try{k=fvKey(x,k)}catch(e){}return MAPHOME1[k]||0}catch(e){return 0}}
 var MAPSIG='',MAPSLOT=[];
@@ -2903,7 +2907,8 @@ function mapFocus(tv){try{if(MAPB.on&&MAPB.t0!=null)return{key:'build',x:0,y:0,z
   for(const n of L){const i=MAPL.indexOf(n,1);if(i>0)return pl(i,n)}}catch(e){}return null}
 /* Build-up: after a full map string is entered on the first screen, the background map is built tile by tile (about 2 minutes) */
 var MAPB={on:false,sig:'',t0:null,dur:120000};
-function mapBuildCheck(){const p=mapParse(TH.ms||''),full=p.a.length===36,sg=String(TH.ms||'').trim();if(full&&sg!==MAPB.sig){MAPB.sig=sg;MAPB.t0=null;MAPB.on=true}else if(!full){MAPB.on=false;MAPB.sig=''}}
+function mapFull(){const k=String(TH.ms||'');if(MAPB.fk!==k){MAPB.fk=k;MAPB.fl=mapParse(k).a.length===36}return MAPB.fl}
+const mapActOn=()=>!!(S&&S.view==='action'&&S.ap&&S.ap.state&&S.ap.state!=='idle');
 /* The Fracture: seven tiles on the fourth ring, an arch at the top of the map (905 906 900 [901] 902 903 904, 901 in the middle).
    They are never part of the map string; they are added with the Fracture button under Score Points. */
 function mapFrac(){const d=-MAPPOS[0][1],a=MAPPOS[1][0],pt=(j,sg)=>[sg*a*j,-4*d+d/2*j];return[[905,...pt(3,-1)],[906,...pt(2,-1)],[900,...pt(1,-1)],[901,...pt(0,1)],[902,...pt(1,1)],[903,...pt(2,1)],[904,...pt(3,1)]]}
@@ -2959,10 +2964,11 @@ function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=B
  const T=()=>{x.translate(w/2,h/2);x.rotate(ang);x.translate(-cmx*R,-cmy*R)};
  const dimT=(still||trav)?{}:mapDimTargets();
  x.save();T();
-const bld=MAPB.on&&!still;let tb=0;if(bld){if(MAPB.t0==null)MAPB.t0=t;tb=t-MAPB.t0;if(tb>MAPB.dur+2500)MAPB.on=false}
+let hid=false;try{if(!still&&fxOn('build')&&mapFull()){if(!S.mb&&mapActOn()){S.mb=1;MAPB.on=true;MAPB.t0=null}hid=!S.mb}}catch(e){}
+ const bld=MAPB.on&&!still&&fxOn('build');let tb=0;if(bld){if(MAPB.t0==null)MAPB.t0=t;tb=t-MAPB.t0;if(tb>MAPB.dur+2500)MAPB.on=false}
  const BG=(MAPB.dur-2600)/36;
  const TL=MAPL.map((n,i)=>[n,i?MAPPOS[i-1]:[0,0],i]);if(S&&S.frac)mapFrac().forEach((q,j)=>TL.push([q[0],[q[1],q[2]],100+j]));
- for(const [n,p,i] of TL){if(!(n>0))continue;const px=p[0]*R,py=p[1]*R;if(Math.hypot(px-cmx*R,py-cmy*R)>cullR)continue;const ta=(bld&&i<100)?ixE(tb,i*BG,i*BG+2600):1;if(ta<=.002)continue;const o=mapImg(n);if(ta<1){x.save();x.globalAlpha=ta;x.translate(px,py);const sg=.9+.1*ta;x.scale(sg,sg);x.translate(-px,-py)}
+ for(const [n,p,i] of TL){if(!(n>0))continue;const px=p[0]*R,py=p[1]*R;if(Math.hypot(px-cmx*R,py-cmy*R)>cullR)continue;const ta=hid&&i<100?0:(bld&&i<100)?ixE(tb,i*BG,i*BG+2600):1;if(ta<=.002)continue;const o=mapImg(n);if(ta<1){x.save();x.globalAlpha=ta;x.translate(px,py);const sg=.9+.1*ta;x.scale(sg,sg);x.translate(-px,-py)}
   if(o._ok){x.drawImage(o,px-R*s,py-R*s,2*R*s,2*R*s)}
   else{x.beginPath();for(let q=0;q<6;q++){const a=q*Math.PI/3;x.lineTo(px+R*.96*Math.cos(a),py+R*.96*Math.sin(a))}x.closePath();x.lineWidth=d;x.strokeStyle='rgba(233,196,106,.28)';x.stroke();
    x.fillStyle='rgba(233,196,106,.45)';x.font=Math.round(R*.34)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),px,py)}
