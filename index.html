@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.55</title>
+<title>TIT 1.56</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -2882,12 +2882,12 @@ function mapVoter(){try{if(S.step!==4||!S.v||!S.ag||mode(S.ag)==='res')return -1
    - Agenda phase: pulled back to Mecatol Rex, rotating faster; the player who votes next glows
    - Action phase with the Turn tracker: the home system of the player whose turn it is */
 function mapFocus(tv){try{if(typeof S==='undefined'||!S||!S.f)return null;
-  if(fxOn('cust')&&MAPFX.visit&&tv<MAPFX.visit.until)return{key:'cust',x:0,y:0,z:.8,sp:1.6,dur:2600,mode:'cust'};
-  if(fxOn('status')&&S.view==='action'&&S.stat)return{key:'status',x:0,y:0,z:'whole',sp:1,dur:3500,mode:'status'};
+  if(fxOn('cust')&&MAPFX.visit&&tv<MAPFX.visit.until)return{key:'cust',x:0,y:0,z:.85,sp:1.2,dur:5000,mode:'cust'};
+  if(fxOn('status')&&S.view==='action'&&S.stat)return{key:'status',x:0,y:0,z:'whole',sp:1,dur:5500,mode:'status'};
   if(fxOn('agenda')&&S.view!=='action'&&S.step>=3&&S.f.length){const v=mapVoter(),tk=mapAgTarget();
-   if(tk>=0){const p=tk?MAPPOS[tk-1]:[0,0];return{key:'ag:'+tk,x:p[0],y:p[1],z:tk?1:.9,sp:2,dur:3500,mode:'agenda',gk:tk,gcol:'#ffffff',gw:1}}
-   const k=v>=0?mapSlotOf(v):-1;if(k>0){const p=MAPPOS[k-1];return{key:'av:'+k,x:p[0],y:p[1],z:1,sp:2,dur:3500,mode:'agenda',gk:k,gcol:pcol(v)}}
-   return{key:'agenda',x:0,y:0,z:.62,sp:2,dur:3500,mode:'agenda'}}
+   if(tk>=0){const p=tk?MAPPOS[tk-1]:[0,0];return{key:'ag:'+tk,x:p[0],y:p[1],z:tk?1:.9,sp:1.5,dur:5500,mode:'agenda',gk:tk,gcol:'#ffffff',gw:1}}
+   const k=v>=0?mapSlotOf(v):-1;if(k>0){const p=MAPPOS[k-1];return{key:'av:'+k,x:p[0],y:p[1],z:1,sp:1.5,dur:5500,mode:'agenda',gk:k,gcol:pcol(v)}}
+   return{key:'agenda',x:0,y:0,z:.62,sp:1.5,dur:5500,mode:'agenda'}}
   if(!S.trk||S.view!=='action'||!(S.ta>=0))return null;
   const fi=S.f[S.ta];if(!(fi>=0)||!F[fi])return null;let k=F[fi][1];try{k=fvKey(fi,k)}catch(e){}
   const sl=MAPSLOT[S.ta],pl=(sl,key)=>{const p=MAPPOS[sl-1];return{key,x:p[0],y:p[1],z:1,sp:1.7,dur:6500,mode:'player',gk:sl,gcol:pcol(S.ta)}};
@@ -2900,11 +2900,11 @@ function mapDimTargets(){const o={};if(!fxOn('dim'))return o;try{(S.elt||[]).for
   if(S.trk&&S.view==='action'&&!S.stat&&S.f)S.f.forEach((f,i)=>{if(f>=0&&tmPassed(i)){const k=MAPSLOT[i];if(k>0&&!(k in o))o[k]=.55}})}catch(e){}return o}
 function mapZWhole(w,h,R0){return Math.max(.3,Math.min(.8,Math.min(w/11.6,h/12.6)*1.5/R0))}
 function mapDrawFx(x,R,tv,fo,C){const pos=k=>k?MAPPOS[k-1]:[0,0];
-  const outline=(k,col,al,lw,bl,rr)=>{const p=pos(k);mapHexPath(x,p[0]*R,p[1]*R,R*(rr||.97));x.lineWidth=Math.max(1,R*lw);x.strokeStyle=col;x.globalAlpha=Math.max(0,Math.min(1,al));x.shadowColor=col;x.shadowBlur=bl*R;x.lineJoin='round';x.stroke();x.shadowBlur=0;x.globalAlpha=1};
+  const outline=(k,col,al,lw,bl,rr)=>{const p=pos(k),a=Math.max(0,Math.min(1,al)),w0=Math.max(1,R*lw);mapHexPath(x,p[0]*R,p[1]*R,R*(rr||.97));x.strokeStyle=col;x.lineJoin='round';[[3.2,.14],[2,.26],[1,1]].forEach(([m,q])=>{x.lineWidth=w0*m;x.globalAlpha=a*q;x.stroke()});x.globalAlpha=1};
     if(fo&&fo.gk>=0&&fo.gcol&&(fo.mode==='agenda'?fxOn('agenda'):fxOn('glow')))outline(fo.gk,fo.gcol,C.e*(.62+.28*Math.sin(tv/420)),.05,.14);
   if(fxOn('match'))MAPFX.mpK.forEach(k=>outline(k,'#ffd23f',.55+.4*Math.sin(tv/230),.055,.16));
   MAPFX.pulses=MAPFX.pulses.filter(p=>{if(p.t0==null)p.t0=tv;const f=(tv-p.t0)/p.dur;if(f>=1)return false;if(f<0)return true;const q=pos(p.k);
-    if(p.type==='ring'){const e=1-Math.pow(1-f,2);mapHexPath(x,q[0]*R,q[1]*R,R*(.97+e*1.9));x.lineWidth=R*.05*(1-.5*f);x.strokeStyle=p.col;x.globalAlpha=(1-f)*.9;x.shadowColor=p.col;x.shadowBlur=R*.12;x.stroke();x.shadowBlur=0;x.globalAlpha=1}
+    if(p.type==='ring'){const e=1-Math.pow(1-f,2);mapHexPath(x,q[0]*R,q[1]*R,R*(.97+e*1.9));x.lineWidth=R*.05*(1-.5*f);x.strokeStyle=p.col;x.globalAlpha=(1-f)*.25;x.lineWidth*=2.6;x.stroke();x.lineWidth/=2.6;x.globalAlpha=(1-f)*.9;x.stroke();x.globalAlpha=1}
     else{mapHexPath(x,q[0]*R,q[1]*R,R*.97);x.fillStyle=p.col;x.globalAlpha=(1-f)*(1-f)*.6;x.fill();x.globalAlpha=1;outline(p.k,p.col,1-f,.06,.18)}
     return true})}
 function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d,R0=Math.hypot(w,h)/2/3.9,s=1.012,C=MAPCAM,still=bgStill();
@@ -2913,7 +2913,7 @@ function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=B
  C.run+=((paused?0:1)-C.run)*Math.min(1,dtr/600);C.pd+=((paused?1:0)-C.pd)*Math.min(1,dtr/700);
  const dt=dtr*C.run;C.tv+=dt;const tv=C.tv;
  /* the Custodians Token was just taken: visit Mecatol Rex */
- try{const hc=S.hold?S.hold[2]:null;if(MAPFX.cust===undefined)MAPFX.cust=hc;else if(hc!==MAPFX.cust){if(hc>=0&&MAPFX.cust==null&&!still){MAPFX.visit={until:tv+6500};if(fxOn('cust')){const cc=pcol(hc);mapFxPush({k:0,t0:tv+2200,col:cc,type:'ring',dur:2600});mapFxPush({k:0,t0:tv+3600,col:cc,type:'ring',dur:2600})}};MAPFX.cust=hc}}catch(e){}
+ try{const hc=S.hold?S.hold[2]:null;if(MAPFX.cust===undefined)MAPFX.cust=hc;else if(hc!==MAPFX.cust){if(hc>=0&&MAPFX.cust==null&&!still){MAPFX.visit={until:tv+11000};if(fxOn('cust')){const cc=pcol(hc);mapFxPush({k:0,t0:tv+2200,col:cc,type:'ring',dur:2600});mapFxPush({k:0,t0:tv+3600,col:cc,type:'ring',dur:2600})}};MAPFX.cust=hc}}catch(e){}
  const fo=still?null:mapFocus(tv),key=fo?fo.key:0,kk=Math.min(1,dt/1500);
  /* ambient motion: rotation and drift run faster in a player's turn (3x) and in the agenda phase (2x) */
  C.sp+=((fo?fo.sp:1)-C.sp)*kk;C.da+=((fo&&fo.mode==='player'?.16:.25)-C.da)*kk;C.ph+=dt*C.sp;const ang=C.ph*2.5e-6;
@@ -2922,11 +2922,11 @@ function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=B
  else{if(key!==C.key){C.fx=C.bx;C.fy=C.by;C.fz=C.z;C.tx=fo?fo.x:0;C.ty=fo?fo.y:0;C.tz=zt;C.t0=tv;C.dur=fo&&fo.dur||5000;C.key=key}else C.tz=zt;
   const p=Math.min(1,Math.max(0,(tv-C.t0)/C.dur)),e=p*p*p*(p*(p*6-15)+10);C.e=e;C.bx=C.fx+(C.tx-C.fx)*e;C.by=C.fy+(C.ty-C.fy)*e;C.z=C.fz+(C.tz-C.fz)*e}
  const R=R0*C.z,dr=C.da,cmx=C.bx+Math.sin(C.ph*1.3e-5)*dr,cmy=C.by+Math.cos(C.ph*1e-5)*dr;
- x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality='medium';const cullR=Math.hypot(w,h)/2+R*1.2;
  const T=()=>{x.translate(w/2,h/2);x.rotate(ang);x.translate(-cmx*R,-cmy*R)};
  const dimT=still?{}:mapDimTargets();
  x.save();T();
- for(let i=0;i<MAPL.length;i++){const n=MAPL[i];if(!(n>0))continue;const p=i?MAPPOS[i-1]:[0,0],px=p[0]*R,py=p[1]*R,o=mapImg(n);
+ for(let i=0;i<MAPL.length;i++){const n=MAPL[i];if(!(n>0))continue;const p=i?MAPPOS[i-1]:[0,0],px=p[0]*R,py=p[1]*R;if(Math.hypot(px-cmx*R,py-cmy*R)>cullR)continue;const o=mapImg(n);
   if(o._ok){x.drawImage(o,px-R*s,py-R*s,2*R*s,2*R*s)}
   else{x.beginPath();for(let q=0;q<6;q++){const a=q*Math.PI/3;x.lineTo(px+R*.96*Math.cos(a),py+R*.96*Math.sin(a))}x.closePath();x.lineWidth=d;x.strokeStyle='rgba(233,196,106,.28)';x.stroke();
    x.fillStyle='rgba(233,196,106,.45)';x.font=Math.round(R*.34)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),px,py)}
