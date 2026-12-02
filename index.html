@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.61</title>
+<title>TIT 1.65</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1685,7 +1685,7 @@ function renderAction(){try{updDots()}catch(e){}
   :st==='paused'?`<button class="go" onclick="${S.gp?'gpToggle()':'apStart()'}">▶ Resume</button>`
   :`<button class="go" onclick="apStart()">▶ ${S.simple?(st==='ended'?'Next Round':'Start'):(st==='ended'?'Start New Action Phase':'Start Action Phase')}</button>`;
  $('brand').textContent=S.simple?'':(S.stat?'STATUS PHASE':'ACTION PHASE');
- let h=`<div class="tvh"><div class="tvt tvtw"><div><small>Round time</small><b id="aptm" class="clk clkc${S.gp?' gpz':''}" title="Click to pause / resume both clocks" onclick="gpToggle()">${clkH(fmtH(apMs()))}</b>${S.gp||(!S.stat&&st==='running')?'':`<span class="tst ${S.stat?'ended':st}">${stl}</span>`}</div><div class="rdbar" id="rdBar" onclick="rdEdit()" title="Round – click to change">${rdBarHtml()}</div><div class="tvhs">${holdSel()}${eoReady()&&!S.simple?'<button class="eo" title="Agenda vote while the Action Phase clock keeps running" onclick="execOrder()">Executive Order – Agenda</button>':''}</div></div><div class="tvg"><div class="tvc">${toolsHtml()}${S.stat?'':`${S.sco?scoSpk()+lwToggle():''}<button class="stsb ${S.sco?'on':''}" onclick="S.sco=!S.sco;renderAction()">${S.sco?'Done Scoring':'Score Points'}</button><button class="stsb ${S.frac?'on':''}" title="Add the Fracture tiles (900–906) to the fourth ring of the background map" onclick="fracTog()">Fracture: ${S.frac?'On':'Off'}</button>`}${S.stat?'<button class="stsb" onclick="backToAction()">← Back to Action Phase</button>':''}<button class="stsb ${S.stat?'on':''}" onclick="${S.stat?'statusNext()':'statusStart()'}">${S.stat?(S.simple?'Next Round':(custTaken()?'Start Agenda Phase':'Start Strategy Phase')):'Start Status Phase'}</button>${ctl}</div><div class="tvgt"><small>Total Time</small><b id="gtm" class="clk clkc${S.gp?' gpz':''}" title="Click to pause / resume both clocks" onclick="gpToggle()">${clkH(fmtH(gtNow()))}</b></div></div></div>`;
+ let h=`<div class="tvh"><div class="tvt tvtw"><div><small>Round time</small><b id="aptm" class="clk clkc${S.gp?' gpz':''}" title="Click to pause / resume both clocks" onclick="gpToggle()">${clkH(fmtH(apMs()))}</b>${S.gp||(!S.stat&&st==='running')?'':`<span class="tst ${S.stat?'ended':st}">${stl}</span>`}</div><div class="rdbar" id="rdBar" onclick="rdEdit()" title="Round – click to change">${rdBarHtml()}</div><div class="tvhs">${holdSel()}${eoReady()&&!S.simple?'<button class="eo" title="Agenda vote while the Action Phase clock keeps running" onclick="execOrder()">Executive Order – Agenda</button>':''}</div></div><div class="tvg"><div class="tvc">${toolsHtml()}${S.stat?'':`${S.sco?scoSpk()+lwToggle():''}<button class="stsb ${S.sco?'on':''}" onclick="S.sco=!S.sco;renderAction()">${S.sco?'Done Scoring':'Score Points'}</button>${S.sco&&mapHas()?`<button class="stsb ${S.frac?'on':''}" title="Add the Fracture tiles (900–906) to the fourth ring of the background map" onclick="fracTog()">Fracture: ${S.frac?'On':'Off'}</button>`:''}`}${S.stat?'<button class="stsb" onclick="backToAction()">← Back to Action Phase</button>':''}<button class="stsb ${S.stat?'on':''}" onclick="${S.stat?'statusNext()':'statusStart()'}">${S.stat?(S.simple?'Next Round':(custTaken()?'Start Agenda Phase':'Start Strategy Phase')):'Start Status Phase'}</button>${ctl}</div><div class="tvgt"><small>Total Time</small><b id="gtm" class="clk clkc${S.gp?' gpz':''}" title="Click to pause / resume both clocks" onclick="gpToggle()">${clkH(fmtH(gtNow()))}</b></div></div></div>`;
  h+=vdBar();
  h+=`<div class="tvm"><div class="sbcol"><aside class="sbd"><div class="sbl">`
   +rk.map(e=>{const lead=e.rk===1&&e.t>0,u=vpNum(e.i,e.t),ps=((S.sc&&S.sc[e.i])||[]).some(c=>(S.cs||{})[c]===2);return `<div class="sbr ${lead?'lead':''}${ps?' pas':''}" style="--fc:${pcol(e.i)}"><span class="rk">${e.rk}</span><div class="sbn"><b>${fvT(e.i)}</b><small><img class="vpi" src="${VPI.po}" alt="PO" title="Public objectives"> ${e.po} · <img class="vpi" src="${VPI.so}" alt="SO" title="Secret objectives"> ${S.mp.filter(m=>m.p===e.i&&m.r==='Secret Objective'&&m.pts>0).length} · <img class="vpi" src="${VPI.vp}" alt="VP" title="Extra victory points"> ${e.ex}${e.i===spIdx()?` <img class="vpsp" src="${VPI.sp}" alt="Speaker" title="Speaker" draggable="false">`:''}</small></div><span class="sbv">${scThumbs(e.i)}<em${u?` class="${u.d>0?'nup':'ndn'}" style="--ad:-${u.el}ms"`:''}>${e.t}</em></span>${(S.stat||S.sco)?`<button class="sbp" title="Add VP" onclick="openVP(${e.i})">＋</button>`:''}</div>`}).join('')
@@ -2720,9 +2720,11 @@ function thPickR(){const m=$('thm');if(!m)return;loadGF();
  m.innerHTML=`<div class="mb" style="max-width:34rem"><div class="mh"><h3>Appearance</h3><button onclick="thPickClose()">✕ Close</button></div>
  <button class="ghost thst${TH.st?' on':''}" onclick="thMo(${TH.st?0:1})" aria-pressed="${TH.st?'true':'false'}"><span>🖼 Static background</span><span class="trks"><i></i></span></button>
  <button class="ghost thst${TH.an?'':' on'}" onclick="thAn(${TH.an?0:1})" aria-pressed="${TH.an?'false':'true'}" style="margin-top:.5rem"><span>✨ Interface animations</span><span class="trks"><i></i></span></button>
+ <div id="mfxsec"${mapHas()?'':' hidden'}>
  <h4 class="tht">Map animations</h4>
  <div style="margin:.2rem 0 .4rem;color:var(--m);font-size:.9rem">Camera travel speed</div><div class="thg">${MAPSPD.map((q,i)=>`<button class="ghost tho${(TH.sp==null?1:TH.sp)===i?' on':''}" onclick="thSpd(${i})">${q[0]}</button>`).join('')}</div>
  ${MAPFXL.map(([k,l])=>`<button class="ghost thst${fxOn(k)?' on':''}" onclick="thFx('${k}')" aria-pressed="${fxOn(k)?'true':'false'}" style="margin-top:.4rem${k==='card'?';margin-bottom:.2rem':''}"><span>${k==='card'?'🃏 ':'🗺 '}${l}</span><span class="trks"><i></i></span></button>`).join('')}
+ </div>
  <h4 class="tht">Background</h4><div class="thg">${THBG.map((b,i)=>opt(i)).join('')}</div>
  <div class="mapbox"><label class="mapl" for="mapin">Map string</label><textarea id="mapin" rows="3" spellcheck="false" autocomplete="off" placeholder="Tile numbers from the inner ring to the outer ring, clockwise from the top. Tile 112 is always in the centre." oninput="mapType(this.value)">${esc(TH.ms||'')}</textarea><button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear()">✕</button><div class="maps" id="mapst"></div></div>
  <h4 class="tht" id="thBxH">Boxes</h4><div class="thg">${THBX.map((b,i)=>bopt(i)).join('')}</div>
@@ -2734,6 +2736,8 @@ function thPickClose(){const m=$('thm');if(m)m.style.display='none'}
 function thSel(i){TH.bg=i;thApply();thSave();thPickR()}
 function thAn(v){TH.an=v;thApply();thSave();thPickR()}
 const MAPFXL=[['travel','Map travel: the map wanders calmly and ignores everything in the game'],['dim','Passed / eliminated players darken'],['glow','Glow on the active player'],['agenda','Agenda phase: camera at Mecatol Rex'],['status','Status phase: whole map + scoring rings'],['match','Matchpoint: gold pulse and red tint'],['cust','Custodians Token: Mecatol visit and ring'],['pause','Paused time freezes and dims the map'],['card','Strategy card played: flash']];
+const mapHas=()=>{try{return !!String(TH.ms||'').trim()}catch(e){return false}};
+function mapFxVis(){const e=document.getElementById('mfxsec');if(e)e.hidden=!mapHas()}
 const MAPSPD=[['Calm',1.35],['Normal',1],['Brisk',.62]];
 function thSpd(i){TH.sp=i;thSave();thPickR()}
 const fxOn=k=>k==='travel'?!!(TH.fx&&TH.fx.travel===1):!(TH.fx&&TH.fx[k]===0);
@@ -2818,8 +2822,8 @@ function mapStat(){const e=document.getElementById('mapst');if(!e)return;const p
  if(bad)h+=' · <span style="color:#ff9d92">'+bad+' image'+(bad>1?'s':'')+' not found in '+esc(MAPDIR)+'</span>';e.innerHTML=h}
 function mapShowBg(){const k=THBG.findIndex(b=>b[4]==='map');if(k<0||TH.bg===k)return;TH.bg=k;thApply();const g=document.querySelector('#thm .thg');if(g)g.querySelectorAll('.tho').forEach((b,i)=>b.classList.toggle('on',i===k))}
 var MAPT=0;
-function mapType(v){TH.ms=String(v).slice(0,600);thSave();mapSet();if(TH.ms.trim()){clearTimeout(MAPT);MAPT=setTimeout(mapShowBg,350)}}
-function mapClear(){TH.ms='';thSave();const t=document.getElementById('mapin');if(t){t.value='';t.focus()}mapSet()}
+function mapType(v){TH.ms=String(v).slice(0,600);thSave();mapSet();try{mapFxVis()}catch(e){}if(TH.ms.trim()){clearTimeout(MAPT);MAPT=setTimeout(mapShowBg,350)}}
+function mapClear(){TH.ms='';thSave();try{mapFxVis()}catch(e){}const t=document.getElementById('mapin');if(t){t.value='';t.focus()}mapSet()}
 /* Home system tile of each faction (verified from the emblem in the tile's bottom-left corner) */
 const MAPHOME={'Sol':[1],'Mentak':[2],'Yin':[3],'Muaat':[4,81],'Arborec':[5],'L1Z1X':[6],'Winnu':[7],'Nekro':[8],'Naalu':[9],'Letnev':[10],'Saar':[11],'Jol-Nar':[12],'Sardakk':[13],'Xxcha':[14],'Yssaril':[15],'Hacan':[16],'Creuss':[17,51],'Mahact':[52],'Nomad':[53],'Cabal':[54],'Ul':[55],'Empyrean':[56],'Naaz-Rokha':[57],'Argent':[58],'Last Bastion':[92],'Ral Nel':[93],'Crimson':[94,118],'Deepwrought':[95],'Firmament':[96],'Obsidian':[96]};
 
@@ -2839,8 +2843,8 @@ function mapStat2(){const e=document.getElementById('mapst2');if(!e)return;const
  e.innerHTML='<b>'+s.length+'</b> home system'+(s.length===1?'':'s')+' found'+(s.length?': '+s.map((q,i)=>(i+1)+'. '+esc(q.key)+' <span style="opacity:.6">('+String(q.tile).padStart(2,'0')+')</span>').join(' · ')+' <span style="opacity:.65">(clockwise from the top)</span>':' – the factions are chosen by hand in the next step')+'<span class="mapk">'+p.n+' / 36 numbers</span>'}
 
 
-function mapType2(v){mapType(v);mapStat2();const s=mapSeats();if(s.length>=3&&s.length<=8&&window.fpSet)window.fpSet(s.length)}
-function mapClear2(){TH.ms='';thSave();const t=document.getElementById('mapin2');if(t){t.value='';t.focus()}mapSet();mapStat2()}
+function mapType2(v){mapType(v);try{mapBuildCheck()}catch(e){}mapStat2();const s=mapSeats();if(s.length>=3&&s.length<=8&&window.fpSet)window.fpSet(s.length)}
+function mapClear2(){TH.ms='';thSave();try{mapFxVis()}catch(e){}const t=document.getElementById('mapin2');if(t){t.value='';t.focus()}mapSet();mapStat2()}
 function mapHomeOf(i){try{const x=S.f[i];if(!(x>=0)||!F[x])return 0;let k=F[x][1];if(k==='Keleres'){const c=S.kc&&S.kc[i];return MAPHOME1[KEL_OPT.includes(c)?c:'Mentak']||0}try{k=fvKey(x,k)}catch(e){}return MAPHOME1[k]||0}catch(e){return 0}}
 var MAPSIG='',MAPSLOT=[];
 function mapSig(){try{return typeof S==='undefined'||!S||!S.f?'':S.f.map((x,i)=>mapHomeOf(i)).join(',')+'|'+(TH?TH.ms:'')}catch(e){return ''}}
@@ -2884,7 +2888,7 @@ function mapVoter(){try{if(S.step!==4||!S.v||!S.ag||mode(S.ag)==='res')return -1
    - Status phase: pulled back to show the whole map
    - Agenda phase: pulled back to Mecatol Rex, rotating faster; the player who votes next glows
    - Action phase with the Turn tracker: the home system of the player whose turn it is */
-function mapFocus(tv){try{if(typeof S==='undefined'||!S||!S.f)return null;
+function mapFocus(tv){try{if(MAPB.on&&MAPB.t0!=null)return{key:'build',x:0,y:0,z:.74,sp:1,dur:6000,mode:'build'};if(typeof S==='undefined'||!S||!S.f)return null;
   if(fxOn('cust')&&MAPFX.visit&&tv<MAPFX.visit.until)return{key:'cust',x:0,y:0,z:.85,sp:1.2,dur:5000,mode:'cust'};
   if(fxOn('status')&&S.view==='action'&&S.stat)return{key:'status',x:0,y:0,z:'whole',sp:1,dur:5500,mode:'status'};
   if(fxOn('agenda')&&S.view!=='action'&&S.step>=3&&S.f.length){const v=mapVoter(),tk=mapAgTarget();
@@ -2897,6 +2901,9 @@ function mapFocus(tv){try{if(typeof S==='undefined'||!S||!S.f)return null;
   if(sl>0)return pl(sl,MAPL[sl]+':'+sl);
   let L=MAPHOME[k]||[];if(k==='Keleres'){const own=new Set(S.f.map((y,j)=>j===S.ta?0:mapHomeOf(j)));L=[mapHomeOf(S.ta)].concat(KEL_OPT.map(o=>MAPHOME1[o]).filter(n=>!own.has(n)))}if(!L.length)return null;
   for(const n of L){const i=MAPL.indexOf(n,1);if(i>0)return pl(i,n)}}catch(e){}return null}
+/* Build-up: after a full map string is entered on the first screen, the background map is built tile by tile (about 2 minutes) */
+var MAPB={on:false,sig:'',t0:null,dur:120000};
+function mapBuildCheck(){const p=mapParse(TH.ms||''),full=p.a.length===36,sg=String(TH.ms||'').trim();if(full&&sg!==MAPB.sig){MAPB.sig=sg;MAPB.t0=null;MAPB.on=true}else if(!full){MAPB.on=false;MAPB.sig=''}}
 /* The Fracture: seven tiles on the fourth ring, an arch at the top of the map (905 906 900 [901] 902 903 904, 901 in the middle).
    They are never part of the map string; they are added with the Fracture button under Score Points. */
 function mapFrac(){const d=-MAPPOS[0][1],a=MAPPOS[1][0],pt=(j,sg)=>[sg*a*j,-4*d+d/2*j];return[[905,...pt(3,-1)],[906,...pt(2,-1)],[900,...pt(1,-1)],[901,...pt(0,1)],[902,...pt(1,1)],[903,...pt(2,1)],[904,...pt(3,1)]]}
@@ -2952,13 +2959,16 @@ function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=B
  const T=()=>{x.translate(w/2,h/2);x.rotate(ang);x.translate(-cmx*R,-cmy*R)};
  const dimT=(still||trav)?{}:mapDimTargets();
  x.save();T();
+const bld=MAPB.on&&!still;let tb=0;if(bld){if(MAPB.t0==null)MAPB.t0=t;tb=t-MAPB.t0;if(tb>MAPB.dur+2500)MAPB.on=false}
+ const BG=(MAPB.dur-2600)/36;
  const TL=MAPL.map((n,i)=>[n,i?MAPPOS[i-1]:[0,0],i]);if(S&&S.frac)mapFrac().forEach((q,j)=>TL.push([q[0],[q[1],q[2]],100+j]));
- for(const [n,p,i] of TL){if(!(n>0))continue;const px=p[0]*R,py=p[1]*R;if(Math.hypot(px-cmx*R,py-cmy*R)>cullR)continue;const o=mapImg(n);
+ for(const [n,p,i] of TL){if(!(n>0))continue;const px=p[0]*R,py=p[1]*R;if(Math.hypot(px-cmx*R,py-cmy*R)>cullR)continue;const ta=(bld&&i<100)?ixE(tb,i*BG,i*BG+2600):1;if(ta<=.002)continue;const o=mapImg(n);if(ta<1){x.save();x.globalAlpha=ta;x.translate(px,py);const sg=.9+.1*ta;x.scale(sg,sg);x.translate(-px,-py)}
   if(o._ok){x.drawImage(o,px-R*s,py-R*s,2*R*s,2*R*s)}
   else{x.beginPath();for(let q=0;q<6;q++){const a=q*Math.PI/3;x.lineTo(px+R*.96*Math.cos(a),py+R*.96*Math.sin(a))}x.closePath();x.lineWidth=d;x.strokeStyle='rgba(233,196,106,.28)';x.stroke();
    x.fillStyle='rgba(233,196,106,.45)';x.font=Math.round(R*.34)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),px,py)}
   let v=C.dimv[i]||0;v+=((dimT[i]||0)-v)*Math.min(1,dt/700);if(Math.abs((dimT[i]||0)-v)<.005)v=dimT[i]||0;C.dimv[i]=v;
-  if(v>.01){mapHexPath(x,px,py,R*.985);x.fillStyle='rgba(2,3,10,'+v.toFixed(3)+')';x.fill()}}
+  if(v>.01){mapHexPath(x,px,py,R*.985);x.fillStyle='rgba(2,3,10,'+v.toFixed(3)+')';x.fill()}
+  if(ta<1)x.restore()}
  x.restore();
  x.globalCompositeOperation='source-atop';x.fillStyle='rgba(3,4,12,'+Math.min(.9,1-MAPDIM+.3*C.pd).toFixed(3)+')';x.fillRect(0,0,w,h);
  x.globalCompositeOperation='source-over';
