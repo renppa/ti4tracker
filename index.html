@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.43</title>
+<title>TIT 1.44</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -392,6 +392,7 @@ button.elgo{background:#c62828;border-color:#ff6b6b;color:#fff;font-weight:700}b
 .mapbox .mapx:hover{background:rgba(255,120,110,.22)!important;border-color:#ff9d92!important;color:#ffb3aa}
 .mapbox .maps{margin:.35rem 0 0;font-size:.78rem;color:var(--m);min-height:1.1em}
 .mapbox .maps b{color:var(--gold);font-weight:600}
+.mapbox.ms2{max-width:46rem;margin:1.4rem auto 0}.mapbox.ms2 .mapx{top:.45rem}.mapbox.ms2 .maps{font-size:.85rem;margin-top:.5rem;line-height:1.45;background:rgba(10,8,28,.85);padding:.45rem .7rem;border-radius:.6rem}.mapbox.ms2 .mapl{display:inline-block;background:rgba(10,8,28,.85);padding:.3rem .7rem;border-radius:.6rem}.mapbox.ms2 .mapk{opacity:.7;display:block;margin-top:.25rem}
 </style><style>
 
 
@@ -1171,7 +1172,7 @@ function go(){try{if(S&&S.rt&&typeof S.rt==='object'){S.rtn=Object.assign(S.rtn|
   startTimer();if(m!='res'){S.ps={};S.psl=[];S.asn={};S.v=S.f.map(()=>({votes:0,c:null,riders:[]}));rv();updateRiderInfo();renderFV();}}
 }
 function simpleStart(){if(!S.f.every(x=>x>=0))return;pushUndo();if(spIdx()<0)S.sp='0';S.step=3;S.sc=S.f.map(()=>[]);S.cs={};S.stat=false;S.sco=false;S.view='action';apBegin();syncClock();go()}
-function pf(j){const i=S.cur;S.f[i]=j;if(F[j]&&F[j][1]==='Keleres')setTimeout(()=>kelPick(i),0);S.pa=S.pa||[];if(!S.pc[i]||S.pa[i]!==false){S.pc[i]=autoCol(j,i);S.pa[i]=true}S.cp=i;const e=S.f.findIndex(x=>x<0);S.cur=e>=0?e:i;if(e<0&&spIdx()<0)S.sp='0';go()}
+function pf(j){const i=S.cur;S.f[i]=j;if(F[j]&&F[j][1]==='Keleres'){const t={2:'Mentak',14:'Xxcha',58:'Argent'}[S.mt&&S.mt[i]];if(t){S.kc=S.kc||{};if(!S.kc[i])S.kc[i]=t}setTimeout(()=>kelPick(i),0)}S.pa=S.pa||[];if(!S.pc[i]||S.pa[i]!==false){S.pc[i]=autoCol(j,i);S.pa[i]=true}S.cp=i;const e=S.f.findIndex(x=>x<0);S.cur=e>=0?e:i;if(e<0&&spIdx()<0)S.sp='0';go()}
 function fl(){const q=S.q.toLowerCase(),nosp=spIdx()<0;$('list').innerHTML=(nosp?'<div class="spkhint">Choose the speaker first to select an agenda.</div>':'')+D.map((a,i)=>[a,i]).filter(([a])=>a.n!=='Emergency Session'&&(a.n+' '+a.t+' '+(a.e||'')).toLowerCase().includes(q)).map(([a,i])=>`<button class="ac ${S.used.has(a.n)?'u':''}" ${nosp?'disabled':''} style="--tc:${TC[a.t]||'#9d98bd'}" onclick="if(spIdx()<0)return;S.hack=false;S.ag=D[${i}];S.step=4;go()">${esc(a.n)}${S.used.has(a.n)?' ✓':''}<small>${esc(a.t)}${a.e?' · Elect: '+esc(a.e):''}</small></button>`).join('')||'<div style="color:var(--m)">No results</div>';}
 function rv(){const a=S.ag,m=mode(a);$('vb').style.gridTemplateColumns=S.f.length<=2?'1fr':'';
  $('vb').innerHTML=voteOrder().map(i=>{const x=S.f[i],v=S.v[i],ab=v.c===ABS;let ctl='';
@@ -1744,10 +1745,10 @@ function miDraw(){let m=$('mim');if(!m){m=document.createElement('div');m.id='mi
  <p class="stn">Max 3 per card. Placed ${miSum()}/5 on ${miCards()} card${miCards()===1?'':'s'}${miSum()===5&&miCards()<3?' – spread them over at least 3 different cards':''}</p>
  <div class="act"><button onclick="miClose()">Cancel</button><button class="go" ${miOk()?'':'disabled'} onclick="miConfirm()">Place trade goods</button></div></div>`;
  m.style.display='flex'}
-function setSetupSpeaker(v){if(v===undefined||v===null||v==='')return;const k=+v,n=S.f.length;if(k<0||k>=n)return;if(k!==0){const rot=a=>Array.isArray(a)&&a.length===n?a.slice(k).concat(a.slice(0,k)):a;S.f=rot(S.f);S.pc=rot(S.pc);S.tech=rot(S.tech);S.xa=rot(S.xa);S.pa=rot(S.pa);S.cur=0;S.cp=null}S.sp='0';go()}
-function setPlayers(n){if(S.n&&S.n!==n){S.obj=[];S.mp=[];S.hold=[null,null,null,null,null,null,null];S.hist=[];S.won=null;S.nm={}}S.n=n;S.xa=Array(n).fill(false);S.tech=Array(n).fill(0).map(()=>[]);S.f=Array(n).fill(-1);S.pc=Array(n).fill('');S.pa=[];S.cp=null;S.cur=0;S.step=2;go()}
+function setSetupSpeaker(v){if(v===undefined||v===null||v==='')return;const k=+v,n=S.f.length;if(k<0||k>=n)return;if(k!==0){const rot=a=>Array.isArray(a)&&a.length===n?a.slice(k).concat(a.slice(0,k)):a;S.f=rot(S.f);S.pc=rot(S.pc);S.tech=rot(S.tech);S.xa=rot(S.xa);S.pa=rot(S.pa);S.mt=rot(S.mt);if(S.kc){const o={};Object.keys(S.kc).forEach(q=>{o[((+q)-k+n)%n]=S.kc[q]});S.kc=o}S.cur=0;S.cp=null}S.sp='0';go()}
+function setPlayers(n){if(S.n&&S.n!==n){S.obj=[];S.mp=[];S.hold=[null,null,null,null,null,null,null];S.hist=[];S.won=null;S.nm={}}S.n=n;S.xa=Array(n).fill(false);S.tech=Array(n).fill(0).map(()=>[]);S.f=Array(n).fill(-1);S.pc=Array(n).fill('');S.pa=[];S.cp=null;S.cur=0;try{mapAuto(n)}catch(e){}S.step=2;go()}
 function flagPicker(A){let c=S.n>=3&&S.n<=8?S.n:4;
- A.innerHTML=`<h2>How many players?</h2><div class="fpick" id="fpick" tabindex="0" role="slider" aria-label="Number of players" aria-valuemin="3" aria-valuemax="8" aria-valuenow="${c}"><div class="fpcount"><b id="fpn">${c}</b><span>players</span></div><div class="fprow">${[1,2,3,4,5,6,7,8].map(k=>`<i class="fl${k<=c?' on':''}" style="--i:${k}"></i>`).join('')}</div></div><div class="simplerow"><button type="button" id="trkS" class="trk${S.simple?' on':''}" aria-pressed="${S.simple?'true':'false'}" onclick="setMode('simple')"><span class="trkt"><b>Simple mode</b><small>Skips Strategy &amp; Agenda phases</small></span><span class="trks"><i></i></span></button><button type="button" id="trkT" class="trk${S.trk?' on':''}" aria-pressed="${S.trk?'true':'false'}" onclick="setTrk()"><span class="trkt"><b>Turn tracker</b><small>(can be turned off later during the game)</small></span><span class="trks"><i></i></span></button></div>`;
+ A.innerHTML=`<h2>How many players?</h2><div class="fpick" id="fpick" tabindex="0" role="slider" aria-label="Number of players" aria-valuemin="3" aria-valuemax="8" aria-valuenow="${c}"><div class="fpcount"><b id="fpn">${c}</b><span>players</span></div><div class="fprow">${[1,2,3,4,5,6,7,8].map(k=>`<i class="fl${k<=c?' on':''}" style="--i:${k}"></i>`).join('')}</div></div><div class="simplerow"><button type="button" id="trkS" class="trk${S.simple?' on':''}" aria-pressed="${S.simple?'true':'false'}" onclick="setMode('simple')"><span class="trkt"><b>Simple mode</b><small>Skips Strategy &amp; Agenda phases</small></span><span class="trks"><i></i></span></button><button type="button" id="trkT" class="trk${S.trk?' on':''}" aria-pressed="${S.trk?'true':'false'}" onclick="setTrk()"><span class="trkt"><b>Turn tracker</b><small>(can be turned off later during the game)</small></span><span class="trks"><i></i></span></button></div><div class="mapbox ms2"><label class="mapl" for="mapin2">Map string <small style="opacity:.7;font-weight:400">(optional · paste it first, then choose the number of players)</small></label><div style="position:relative"><textarea id="mapin2" rows="3" spellcheck="false" autocomplete="off" placeholder="Tile numbers from the inner ring to the outer ring, clockwise from the top. The home systems in the map choose the factions automatically." oninput="mapType2(this.value)">${esc(TH.ms||'')}</textarea><button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear2()">✕</button></div><div class="maps" id="mapst2"></div></div>`;
  const el=$('fpick'),fl=[...el.querySelectorAll('.fl')];
  const set=n=>{n=Math.max(3,Math.min(8,n));if(n===c)return;c=n;fl.forEach((f,k)=>f.classList.toggle('on',k<c));$('fpn').textContent=c;el.setAttribute('aria-valuenow',c);const b=$('fpn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
  const at=e=>{const r=el.getBoundingClientRect();set(3+Math.floor(Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width))*6))};
@@ -1755,6 +1756,7 @@ function flagPicker(A){let c=S.n>=3&&S.n<=8?S.n:4;
  el.addEventListener('pointerdown',e=>{try{el.setPointerCapture(e.pointerId)}catch(x){}at(e)});
  el.addEventListener('pointerup',e=>{at(e);setPlayers(c)});
  el.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){set(c+1);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){set(c-1);e.preventDefault()}else if(e.key==='Enter'||e.key===' '){setPlayers(c);e.preventDefault()}else if(/^[3-8]$/.test(e.key))set(+e.key)});
+ window.fpSet=n=>set(n);mapStat2();
  el.focus({preventScroll:true})}
 function spk2Row(){if(!S.f.length||!S.f.every(x=>x>=0))return '';return '<div class="spkrow"><label for="spk2">Speaker (Player 1)</label><select id="spk2" onchange="setSetupSpeaker(this.value)"><option value="">Choose speaker…</option>'+S.f.map((x,i)=>x>=0?`<option value="${i}" ${spIdx()===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`:'').join('')+'</select>'+(spIdx()<0?'<span class="spkhint" style="grid-column:auto;margin-left:.8rem">Choose the Speaker to set Player 1 and the seating order</span>':'<span class="spkhint" style="grid-column:auto;margin-left:.8rem">Player order updated: Speaker → left / clockwise</span>')+'</div>'+namesBtn()}
 function openDraft(){S.dd=stOrder(S.dord);drawDraft()}
@@ -2699,7 +2701,7 @@ function mapImg(n){let o=MAPIMG[n];if(o)return o;o=MAPIMG[n]=new Image();o.decod
  o.onload=()=>{o._ok=1;mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)};o.onerror=()=>{if(n===96&&!o._alt){o._alt=1;o.src=MAPDIR+'tile-096A.png';return}o._bad=1;mapStat()};
  o.src=MAPDIR+'tile-'+String(n).padStart(3,'0')+'.png';return o}
 /* Players whose own home tile is not on the map still get a seat: the free map corners (ring 3), in player order */
-function mapFB(){const used=new Set(MAPSLOT.filter(k=>k>0)),cs=[19,22,25,28,31,34].filter(k=>!used.has(k)&&MAPL[k]>0);S.f.forEach((x,i)=>{if(x>=0&&!(MAPSLOT[i]>0)&&cs.length)MAPSLOT[i]=cs.shift()})}
+function mapFB(){const used=new Set(MAPSLOT.filter(k=>k>0));S.f.forEach((x,i)=>{if(x>=0&&!(MAPSLOT[i]>0)&&S.mt&&S.mt[i]){const k=MAPL.indexOf(S.mt[i],1);if(k>0&&!used.has(k)){MAPSLOT[i]=k;used.add(k)}}});const cs=[19,22,25,28,31,34].filter(k=>!used.has(k)&&MAPL[k]>0);S.f.forEach((x,i)=>{if(x>=0&&!(MAPSLOT[i]>0)&&cs.length)MAPSLOT[i]=cs.shift()})}
 function mapSet(){const p=mapParse(TH.ms);MAPL=[MAPC].concat(p.a);for(let i=1;i<37;i++)if(MAPL[i]==null)MAPL[i]=0;
  MAPSLOT=[];try{if(typeof S!=='undefined'&&S&&S.f){const ex=S.f.some((x,i)=>{const h=mapHomeOf(i);return h&&MAPL.indexOf(h,1)>0});if(ex){S.f.forEach((x,i)=>{let h=mapHomeOf(i),k=h?MAPL.indexOf(h,1):-1;if(k<0&&x>=0&&F[x]&&F[x][1]==='Keleres'){const own=new Set(S.f.map((y,j)=>j===i?0:mapHomeOf(j)));for(const o of KEL_OPT){const n=MAPHOME1[o];if(!own.has(n)&&MAPL.indexOf(n,1)>0){k=MAPL.indexOf(n,1);break}}}if(k>0)MAPSLOT[i]=k})}else{let pl=0;for(let i=1;i<37&&pl<S.f.length;i++){if(MAPL[i]===0&&i<=p.n){const h=mapHomeOf(pl);if(h){MAPL[i]=h;MAPSLOT[pl]=i}pl++}}}mapFB()}}catch(e){}MAPSIG=mapSig();MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
 function mapStat(){const e=document.getElementById('mapst');if(!e)return;const p=mapParse(TH.ms);let bad=0;MAPL.forEach(n=>{const o=n>0&&MAPIMG[n];if(o&&o._bad)bad++});
@@ -2716,6 +2718,19 @@ const MAPHOME={'Sol':[1],'Mentak':[2],'Yin':[3],'Muaat':[4,81],'Arborec':[5],'L1
 /* ===== AUTO HOME SYSTEMS (map string zeros are filled from the chosen factions) ===== */
 const MAPHOME1={'Sol':1,'Mentak':2,'Yin':3,'Muaat':4,'Arborec':5,'L1Z1X':6,'Winnu':7,'Nekro':8,'Naalu':9,'Letnev':10,'Saar':11,'Jol-Nar':12,'Sardakk':13,'Xxcha':14,'Yssaril':15,'Hacan':16,'Creuss':17,'Mahact':52,'Nomad':53,'Cabal':54,'Ul':55,'Empyrean':56,'Naaz-Rokha':57,'Argent':58,'Last Bastion':92,'Ral Nel':93,'Crimson':94,'Deepwrought':95,'Firmament':96,'Obsidian':96};
 const KEL_OPT=['Mentak','Xxcha','Argent'];
+/* ===== MAP STRING -> FACTIONS (TIT 1.44) ===== */
+const MAPFAC=(()=>{const o={};for(const k in MAPHOME1)if(k!=='Obsidian')o[MAPHOME1[k]]=k;return o})();
+/* Home systems found in the map string, in clockwise order starting from the top */
+function mapSeats(){const a=mapParse(TH.ms).a,out=[],seen=new Set();a.forEach((n,k)=>{const key=MAPFAC[n];if(!key||!MAPPOS[k]||seen.has(n))return;seen.add(n);const p=MAPPOS[k];let ang=Math.atan2(p[0],-p[1]);if(ang<-1e-6)ang+=2*Math.PI;else if(ang<0)ang=0;out.push({tile:n,key,ang,r:Math.hypot(p[0],p[1])})});out.sort((x,y)=>x.ang-y.ang||x.r-y.r);return out}
+/* Called when the player count is chosen: seat i gets the faction whose home system is the i-th home in the map */
+function mapAuto(n){S.mt=[];const seats=mapSeats();if(!seats.length)return;
+ for(let i=0;i<Math.min(n,seats.length);i++){const j=F.findIndex(f=>f[1]===seats[i].key);if(j<0)continue;S.f[i]=j;S.pc[i]=autoCol(j,i);S.pa=S.pa||[];S.pa[i]=true;S.mt[i]=seats[i].tile}
+ S.cp=null;const e=S.f.findIndex(x=>x<0);S.cur=e>=0?e:0;if(e<0&&spIdx()<0)S.sp='0'}
+function mapStat2(){const e=document.getElementById('mapst2');if(!e)return;const s=mapSeats(),p=mapParse(TH.ms);
+ if(!p.n){e.innerHTML='<span class="mapk">The home systems found in the map are selected as factions in the next step. Tiles 02 / 14 / 58 count as Mentak / Xxcha / Argent; if one of them is a Keleres seat, choose Keleres for that seat and you are asked which of the 3 home systems they play.</span>';return}
+ e.innerHTML='<b>'+s.length+'</b> home system'+(s.length===1?'':'s')+' found'+(s.length?': '+s.map((q,i)=>(i+1)+'. '+esc(q.key)+' <span style="opacity:.6">('+String(q.tile).padStart(2,'0')+')</span>').join(' · ')+' <span style="opacity:.65">(clockwise from the top)</span>':' – the factions are chosen by hand in the next step')+'<span class="mapk">'+p.n+' / 36 numbers</span>'}
+function mapType2(v){mapType(v);mapStat2();const s=mapSeats();if(s.length>=3&&s.length<=8&&window.fpSet)window.fpSet(s.length)}
+function mapClear2(){TH.ms='';thSave();const t=document.getElementById('mapin2');if(t){t.value='';t.focus()}mapSet();mapStat2()}
 function mapHomeOf(i){try{const x=S.f[i];if(!(x>=0)||!F[x])return 0;let k=F[x][1];if(k==='Keleres'){const c=S.kc&&S.kc[i];return MAPHOME1[KEL_OPT.includes(c)?c:'Mentak']||0}try{k=fvKey(x,k)}catch(e){}return MAPHOME1[k]||0}catch(e){return 0}}
 var MAPSIG='',MAPSLOT=[];
 function mapSig(){try{return typeof S==='undefined'||!S||!S.f?'':S.f.map((x,i)=>mapHomeOf(i)).join(',')+'|'+(TH?TH.ms:'')}catch(e){return ''}}
