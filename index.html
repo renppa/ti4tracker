@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.42</title>
+<title>TIT 1.43</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -2698,8 +2698,10 @@ function mapParse(s){const t=String(s||'').replace(/[{}\[\]()]/g,' ').split(/[\s
 function mapImg(n){let o=MAPIMG[n];if(o)return o;o=MAPIMG[n]=new Image();o.decoding='async';
  o.onload=()=>{o._ok=1;mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)};o.onerror=()=>{if(n===96&&!o._alt){o._alt=1;o.src=MAPDIR+'tile-096A.png';return}o._bad=1;mapStat()};
  o.src=MAPDIR+'tile-'+String(n).padStart(3,'0')+'.png';return o}
+/* Players whose own home tile is not on the map still get a seat: the free map corners (ring 3), in player order */
+function mapFB(){const used=new Set(MAPSLOT.filter(k=>k>0)),cs=[19,22,25,28,31,34].filter(k=>!used.has(k)&&MAPL[k]>0);S.f.forEach((x,i)=>{if(x>=0&&!(MAPSLOT[i]>0)&&cs.length)MAPSLOT[i]=cs.shift()})}
 function mapSet(){const p=mapParse(TH.ms);MAPL=[MAPC].concat(p.a);for(let i=1;i<37;i++)if(MAPL[i]==null)MAPL[i]=0;
- MAPSLOT=[];try{if(typeof S!=='undefined'&&S&&S.f){const ex=S.f.some((x,i)=>{const h=mapHomeOf(i);return h&&MAPL.indexOf(h,1)>0});if(ex){S.f.forEach((x,i)=>{let h=mapHomeOf(i),k=h?MAPL.indexOf(h,1):-1;if(k<0&&x>=0&&F[x]&&F[x][1]==='Keleres'){const own=new Set(S.f.map((y,j)=>j===i?0:mapHomeOf(j)));for(const o of KEL_OPT){const n=MAPHOME1[o];if(!own.has(n)&&MAPL.indexOf(n,1)>0){k=MAPL.indexOf(n,1);break}}}if(k>0)MAPSLOT[i]=k})}else{let pl=0;for(let i=1;i<37&&pl<S.f.length;i++){if(MAPL[i]===0&&i<=p.n){const h=mapHomeOf(pl);if(h){MAPL[i]=h;MAPSLOT[pl]=i}pl++}}}}}catch(e){}MAPSIG=mapSig();MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
+ MAPSLOT=[];try{if(typeof S!=='undefined'&&S&&S.f){const ex=S.f.some((x,i)=>{const h=mapHomeOf(i);return h&&MAPL.indexOf(h,1)>0});if(ex){S.f.forEach((x,i)=>{let h=mapHomeOf(i),k=h?MAPL.indexOf(h,1):-1;if(k<0&&x>=0&&F[x]&&F[x][1]==='Keleres'){const own=new Set(S.f.map((y,j)=>j===i?0:mapHomeOf(j)));for(const o of KEL_OPT){const n=MAPHOME1[o];if(!own.has(n)&&MAPL.indexOf(n,1)>0){k=MAPL.indexOf(n,1);break}}}if(k>0)MAPSLOT[i]=k})}else{let pl=0;for(let i=1;i<37&&pl<S.f.length;i++){if(MAPL[i]===0&&i<=p.n){const h=mapHomeOf(pl);if(h){MAPL[i]=h;MAPSLOT[pl]=i}pl++}}}mapFB()}}catch(e){}MAPSIG=mapSig();MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
 function mapStat(){const e=document.getElementById('mapst');if(!e)return;const p=mapParse(TH.ms);let bad=0;MAPL.forEach(n=>{const o=n>0&&MAPIMG[n];if(o&&o._bad)bad++});
  let hm='';try{if(typeof S!=='undefined'&&S&&S.f&&S.f.length){const z=MAPL.slice(1).filter((n,i)=>n===0&&i<p.n).length;hm=' · homes: '+S.f.map((x,i)=>'P'+(i+1)+(MAPSLOT[i]?'→'+MAPL[MAPSLOT[i]]:'→–')).join(' ')+(MAPSLOT.length?'':' (no 0 slots in the string – camera uses tile numbers if found)')}}catch(e){}
  let h='<b>'+p.n+'</b> / 36 numbers · 0 = home system (filled automatically from the factions, in player order)'+(p.extra?' (+'+p.extra+' extra ignored)':'');if(p.note)h+=' · '+esc(p.note);h+=hm;
