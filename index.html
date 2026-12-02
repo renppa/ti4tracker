@@ -2696,12 +2696,13 @@ function mapParse(s){const t=String(s||'').replace(/[{}\[\]()]/g,' ').split(/[\s
  let note='';if(a.length===37){a.shift();note='37 numbers: the first one is the centre and is ignored (the centre is always '+MAPC+')'}
  return{a:a.slice(0,36),n:a.length,extra:Math.max(0,a.length-36),note}}
 function mapImg(n){let o=MAPIMG[n];if(o)return o;o=MAPIMG[n]=new Image();o.decoding='async';
- o.onload=()=>{o._ok=1;mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)};o.onerror=()=>{o._bad=1;mapStat()};
+ o.onload=()=>{o._ok=1;mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)};o.onerror=()=>{if(n===96&&!o._alt){o._alt=1;o.src=MAPDIR+'tile-096A.png';return}o._bad=1;mapStat()};
  o.src=MAPDIR+'tile-'+String(n).padStart(3,'0')+'.png';return o}
 function mapSet(){const p=mapParse(TH.ms);MAPL=[MAPC].concat(p.a);for(let i=1;i<37;i++)if(MAPL[i]==null)MAPL[i]=0;
- MAPSLOT=[];try{if(typeof S!=='undefined'&&S&&S.f){let pl=0;for(let i=1;i<37&&pl<S.f.length;i++){if(MAPL[i]===0&&i<=p.n){const h=mapHomeOf(pl);if(h){MAPL[i]=h;MAPSLOT[pl]=i}pl++}}}}catch(e){}MAPSIG=mapSig();MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
+ MAPSLOT=[];try{if(typeof S!=='undefined'&&S&&S.f){const ex=S.f.some((x,i)=>{const h=mapHomeOf(i);return h&&MAPL.indexOf(h,1)>0});if(ex){S.f.forEach((x,i)=>{let h=mapHomeOf(i),k=h?MAPL.indexOf(h,1):-1;if(k<0&&x>=0&&F[x]&&F[x][1]==='Keleres'){const own=new Set(S.f.map((y,j)=>j===i?0:mapHomeOf(j)));for(const o of KEL_OPT){const n=MAPHOME1[o];if(!own.has(n)&&MAPL.indexOf(n,1)>0){k=MAPL.indexOf(n,1);break}}}if(k>0)MAPSLOT[i]=k})}else{let pl=0;for(let i=1;i<37&&pl<S.f.length;i++){if(MAPL[i]===0&&i<=p.n){const h=mapHomeOf(pl);if(h){MAPL[i]=h;MAPSLOT[pl]=i}pl++}}}}}catch(e){}MAPSIG=mapSig();MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
 function mapStat(){const e=document.getElementById('mapst');if(!e)return;const p=mapParse(TH.ms);let bad=0;MAPL.forEach(n=>{const o=n>0&&MAPIMG[n];if(o&&o._bad)bad++});
- let h='<b>'+p.n+'</b> / 36 numbers · 0 = home system (filled automatically from the factions, in player order)'+(p.extra?' (+'+p.extra+' extra ignored)':'');if(p.note)h+=' · '+esc(p.note);
+ let hm='';try{if(typeof S!=='undefined'&&S&&S.f&&S.f.length){const z=MAPL.slice(1).filter((n,i)=>n===0&&i<p.n).length;hm=' · homes: '+S.f.map((x,i)=>'P'+(i+1)+(MAPSLOT[i]?'→'+MAPL[MAPSLOT[i]]:'→–')).join(' ')+(MAPSLOT.length?'':' (no 0 slots in the string – camera uses tile numbers if found)')}}catch(e){}
+ let h='<b>'+p.n+'</b> / 36 numbers · 0 = home system (filled automatically from the factions, in player order)'+(p.extra?' (+'+p.extra+' extra ignored)':'');if(p.note)h+=' · '+esc(p.note);h+=hm;
  if(bad)h+=' · <span style="color:#ff9d92">'+bad+' image'+(bad>1?'s':'')+' not found in '+esc(MAPDIR)+'</span>';e.innerHTML=h}
 function mapShowBg(){const k=THBG.findIndex(b=>b[4]==='map');if(k<0||TH.bg===k)return;TH.bg=k;thApply();const g=document.querySelector('#thm .thg');if(g)g.querySelectorAll('.tho').forEach((b,i)=>b.classList.toggle('on',i===k))}
 var MAPT=0;
@@ -2730,7 +2731,7 @@ var MAPCAM={key:0,fx:0,fy:0,tx:0,ty:0,bx:0,by:0,t0:0};
 function mapFocus(){try{if(typeof S==='undefined'||!S||!S.trk||S.view!=='action'||S.stat||!(S.ta>=0)||!S.f)return null;
   const fi=S.f[S.ta];if(!(fi>=0)||!F[fi])return null;let k=F[fi][1];try{k=fvKey(fi,k)}catch(e){}
   const sl=MAPSLOT[S.ta];if(sl>0){const p=MAPPOS[sl-1],d=Math.hypot(p[0],p[1]),f=Math.max(0,(d-1.3)/d);return{key:MAPL[sl]+':'+sl,x:p[0]*f,y:p[1]*f}}
-  const L=MAPHOME[k];if(!L)return null;
+  let L=MAPHOME[k]||[];if(k==='Keleres'){const own=new Set(S.f.map((y,j)=>j===S.ta?0:mapHomeOf(j)));L=[mapHomeOf(S.ta)].concat(KEL_OPT.map(o=>MAPHOME1[o]).filter(n=>!own.has(n)))}if(!L.length)return null;
   for(const n of L){const i=MAPL.indexOf(n);if(i>0){const p=MAPPOS[i-1],d=Math.hypot(p[0],p[1]),f=Math.max(0,(d-1.3)/d);return{key:n,x:p[0]*f,y:p[1]*f}}}}catch(e){}return null}
 function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d,R=Math.hypot(w,h)/2/3.9,ang=t*2.5e-6,s=1.012,C=MAPCAM;
  if(bgStill()){C.key=0;C.bx=C.fx=C.tx=0;C.by=C.fy=C.ty=0}
