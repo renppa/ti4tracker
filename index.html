@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.52</title>
+<title>TIT 1.53</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -260,6 +260,7 @@ button.elgo{background:#c62828;border-color:#ff6b6b;color:#fff;font-weight:700}b
 .logmodal{position:fixed;inset:0;z-index:9500;background:#05030fdf;display:none;align-items:center;justify-content:center;padding:1rem}
 .logbox{width:min(56rem,100%);max-height:calc(95vh / var(--zm,1));overflow:auto;background:var(--p);border:1px solid var(--bd);border-radius:.8rem;padding:1rem 1.1rem}
 .loghead{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}.loghead h3{font-family:var(--fs);font-weight:400;color:var(--gold);font-size:1.3rem;margin:0}
+.logentry.go{cursor:pointer;transition:background .15s}.logentry.go:hover{background:rgba(233,196,106,.12)}
 .logentry{display:grid;grid-template-columns:2.6rem 7.2rem 1fr;align-items:baseline;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--bd2);font-size:.9rem}.logtime{color:var(--m);font-variant-numeric:tabular-nums}.logtitle{display:block;font-weight:700;color:var(--t);margin-bottom:.12rem}.logdetail{display:block;color:var(--m);font-size:.82rem}.logempty{color:var(--m);font-size:.9rem;padding:.5rem 0}
 .oc .ocs .pch{text-transform:uppercase}
 .xlb{font-size:.62rem!important;padding:.15rem .4rem!important;min-width:0!important;opacity:.45;letter-spacing:.05em}.xlb:hover{opacity:1}
@@ -1404,15 +1405,15 @@ function ixthOpen(){let o=document.getElementById('ixo');if(!o){o=document.creat
 function ixthClose(){cancelAnimationFrame(IXO.raf);IXO.raf=0;try{if(IXO.snd){IXO.snd.a.close();IXO.snd=null}}catch(e){}const o=document.getElementById('ixo');if(o){o.style.display='none';o.innerHTML=''}}
 function ixthAuto(){try{if(S.ag&&S.ag.n==='Ixthian Artifact'&&WN==='for'&&S.rs&&!S.rs.die&&!S.rs.ixa){S.rs.ixa=1;ixthOpen()}}catch(e){}}
 function ixthPlay(k){const t=ixThr();let n,res;if(k==='rnd'){n=1+Math.floor(Math.random()*10);res=n<=t?'low':'high'}else{res=k;n=k==='low'?1+Math.floor(Math.random()*t):t+1+Math.floor(Math.random()*(10-t))}
- IXO.res=res;IXO.n=n;IXO.off=0;IXO.done=false;IXO.beat=0;IXO.last=0;IXO.fp=[];IXO.fl=0;IXO.star=[];for(let i=0;i<320;i++)IXO.star.push({a:Math.random()*6.2832,z:Math.random(),s:.4+Math.random()*1.4,c:Math.random()});
+ IXO.res=res;IXO.n=n;IXO.off=0;IXO.hit=0;IXO.set=0;IXO.rv=0;IXO.done=false;IXO.beat=0;IXO.last=0;IXO.fp=[];IXO.fl=0;IXO.star=[];for(let i=0;i<320;i++)IXO.star.push({a:Math.random()*6.2832,z:Math.random(),s:.4+Math.random()*1.4,c:Math.random()});
  IXO.cl=[];for(let i=0;i<46;i++)IXO.cl.push({a:Math.random()*6.2832,d:Math.random(),z:Math.random(),r:.08+Math.random()*.2});
- const o=document.getElementById('ixo');o.style.background='#000';
+ let o=document.getElementById('ixo');if(!o){o=document.createElement('div');o.id='ixo';o.style.cssText='position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center';document.body.appendChild(o)}o.style.display='flex';o.style.background='#000';
  o.innerHTML='<canvas id="ixc" style="width:100%;height:100%;display:block"></canvas><div style="position:absolute;top:.8rem;right:.8rem;display:flex;gap:.5rem"><button class="ghost" id="ixmu" onclick="ixMute()">🔊</button><button class="ghost" id="ixsk" onclick="ixSkip()">Skip ⏭</button></div><div id="ixbt" style="position:absolute;left:0;right:0;bottom:.7rem;text-align:center;display:none"><button class="go" onclick="ixDone()">Continue</button></div>';
  try{mapImg(112)}catch(e){}
  IXO.snd=ixSnd();IXO.t0=performance.now();cancelAnimationFrame(IXO.raf);IXO.raf=requestAnimationFrame(ixFrame)}
 function ixMute(){IXO.mute=!IXO.mute;const b=document.getElementById('ixmu');if(b)b.textContent=IXO.mute?'🔇':'🔊';if(IXO.snd)IXO.snd.m.gain.value=IXO.mute?0:.5}
-function ixSkip(){const t=(performance.now()-IXO.t0)/1000+IXO.off;if(t<17.4)IXO.off+=17.4-t}
-function ixDone(){const r=IXO.res;ixthClose();try{rsSet('die',r)}catch(e){}}
+function ixSkip(){const t=(performance.now()-IXO.t0)/1000+IXO.off;if(t<29.8)IXO.off+=29.8-t}
+function ixDone(){ixthClose()}
 document.addEventListener('keydown',e=>{const o=document.getElementById('ixo');if(e.key==='Escape'&&o&&o.style.display!=='none'){if(IXO.raf)ixSkip();else ixthClose()}});
 function ixSnd(){try{const AC=window.AudioContext||window.webkitAudioContext,a=new AC(),m=a.createGain();m.gain.value=IXO.mute?0:.5;m.connect(a.destination);
  const len=a.sampleRate*3,buf=a.createBuffer(1,len,a.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<len;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
@@ -1422,7 +1423,7 @@ const ixE=(x,a,b)=>Math.min(1,Math.max(0,(x-a)/(b-a)));
 function ixFrame(now){const c=document.getElementById('ixc');if(!c)return;IXO.raf=requestAnimationFrame(ixFrame);
  const dpr=Math.min(2,window.devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const t=(now-IXO.t0)/1000+IXO.off,dt=Math.min(.05,Math.max(0,t-IXO.last));IXO.last=t;
- const md=Math.min(w,h),cx=w/2,cy=h/2,TI=2,TB=8,TE=13,TK=13.9,TR=14.4,TS=17.2,s=IXO.snd;
+ const md=Math.min(w,h),cx=w/2,cy=h/2,TI=2,TB=11,TE=19,TK=19,s=IXO.snd;
  /* sound: rumble that grows towards impact, heartbeat that speeds up */
  if(s){const u=ixE(t,1,TE);s.lp.frequency.value=60+u*u*900;s.g.gain.value=t<TE?u*.9:(t<TK?0:0);
   if(t>TI&&t<TE){const per=1.05-.75*ixE(t,TI,TE);if(t-IXO.beat>per){IXO.beat=t;ixTone(55,38,.28,'sine',.9);ixTone(48,34,.28,'sine',.7,.18)}}}
@@ -1462,32 +1463,31 @@ function ixFrame(now){const c=document.getElementById('ixc');if(!c)return;IXO.ra
    const gl=Math.random()<.12?'▒▒▒▒▒▒':'??????';x.fillStyle='rgba(255,210,63,'+(.6+.4*Math.sin(t*5)).toFixed(2)+')';x.fillText('OUTCOME: '+gl,cx,h*.9);
    x.strokeStyle='rgba(143,227,255,.5)';x.lineWidth=1.5;const rr=md*.05;x.beginPath();x.arc(cx,cy,rr,0,6.2832);x.moveTo(cx-rr*1.8,cy);x.lineTo(cx-rr*.5,cy);x.moveTo(cx+rr*.5,cy);x.lineTo(cx+rr*1.8,cy);x.moveTo(cx,cy-rr*1.8);x.lineTo(cx,cy-rr*.5);x.moveTo(cx,cy+rr*.5);x.lineTo(cx,cy+rr*1.8);x.stroke();x.restore()}
   if(t<1.6){x.fillStyle='rgba(0,0,0,'+(1-t/1.6).toFixed(2)+')';x.fillRect(0,0,w,h)}
- }else if(t<TR){
-  /* last moment: the signal is lost – a beat of absolute silence */
-  x.fillStyle='#000';x.fillRect(0,0,w,h);if(t<TK+.35){x.fillStyle='rgba(143,227,255,.7)';x.font=Math.max(14,md*.03)+'px ui-monospace,Menlo,monospace';x.textAlign='center';x.fillText('SIGNAL LOST',cx,cy)}
  }
  x.restore();
- /* impact */
- if(!IXO.hit&&t>=TK-.05||(IXO.hit&&t<TK-.1)){IXO.hit=t>=TK-.05;if(IXO.hit){IXO.fl=1;ixTone(70,20,2.2,'sine',1.2);ixTone(140,30,1.2,'sawtooth',.5);if(IXO.snd){try{const a=IXO.snd.a,b=a.createBuffer(1,a.sampleRate,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const n=a.createBufferSource();n.buffer=b;const g=a.createGain();g.gain.value=1;n.connect(g);g.connect(IXO.snd.m);n.start()}catch(e){}}}}
- if(t>=TK){const tt=t-TK,low=IXO.res==='low',col=low?[255,70,40]:[255,210,70];
-  if(t>=TR){/* the die is rolling */
-   const ru=ixE(t,TR,TS);x.fillStyle=low?'#14040a':'#0a0a18';x.fillRect(0,0,w,h);
-   const g=x.createRadialGradient(cx,cy,0,cx,cy,md*.7);g.addColorStop(0,'rgba('+col+',.25)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
-   const rev=t>=TS,iv=.05+Math.pow(ru,2.2)*.5,num=rev?IXO.n:1+Math.floor(t/iv+Math.sin(t*9)*3+100)%10;
-   if(!rev&&Math.floor(t/iv)!==IXO.rl){IXO.rl=Math.floor(t/iv);ixTone(300+60*(IXO.rl%7),0,.08,'square',.12)}
-   const pop=rev?1+.25*Math.exp(-(t-TS)*6)*Math.cos((t-TS)*18):1;x.save();x.translate(cx,cy-md*.04);x.scale(pop,pop);x.textAlign='center';x.textBaseline='middle';x.font='900 '+(md*.42)+'px system-ui,sans-serif';x.shadowColor='rgba('+col+',.9)';x.shadowBlur=md*(rev?.12:.05);x.fillStyle=rev?'rgb('+col+')':'rgba(255,255,255,.85)';x.fillText(String(num),0,0);x.restore();
-   if(rev){if(!IXO.rv){IXO.rv=1;if(low){ixTone(110,45,1.6,'sawtooth',.35);ixTone(82,40,2.2,'sine',.6)}else{[523,659,784,1047].forEach((f,i)=>ixTone(f,0,2.4,'sine',.22,i*.12))}}
-    const L=DIEL[S.dk==='orig'?'orig':'abs'],q=t-TS,al=Math.min(1,q/.8);x.globalAlpha=al;x.textAlign='center';x.fillStyle='rgb('+col+')';x.font='800 '+(md*.06)+'px system-ui,sans-serif';x.fillText(low?'DEVASTATION  ('+L[0]+')':'REVELATION  ('+L[1]+')',cx,cy+md*.3);
-    x.fillStyle='#e8ecf5';x.font=(md*.032)+'px system-ui,sans-serif';
-    const T=low?['All units in the Mecatol Rex system are destroyed.','Each player destroys 3 of their units in every adjacent system they occupy.']:['The artifact reveals the secrets of the Ixth.','Each player may research 2 technologies.'];x.fillText(T[0],cx,cy+md*.37);x.fillText(T[1],cx,cy+md*.415);x.globalAlpha=1;
-    if(low){/* falling debris */ for(let i=0;i<30;i++){const px=(i*97.3%1)*w,sp=.3+(i*13%7)/7,py=((q*sp*.35+i*.137)%1)*h;x.fillStyle='rgba(255,'+(60+i*4)+',40,.5)';x.fillRect(px,py,4+i%5*2,4+i%3*3)}}
-    else{x.save();x.translate(cx,cy-md*.04);for(let i=0;i<14;i++){x.rotate(6.2832/14);x.fillStyle='rgba(255,215,90,'+(.1*al).toFixed(3)+')';x.beginPath();x.moveTo(0,0);x.lineTo(md*1.2,-md*.04);x.lineTo(md*1.2,md*.04);x.fill()}x.restore()}
-    const b=document.getElementById('ixbt');if(b&&b.style.display==='none'&&q>1)b.style.display='block'}
-  }
-  /* flash and shockwave rings */
-  if(tt<2.2){const f=Math.max(0,1-tt/.9);if(f>0){x.fillStyle='rgba(255,255,255,'+f.toFixed(2)+')';x.fillRect(0,0,w,h)}
-   for(let k=0;k<3;k++){const q=tt-k*.25;if(q>0&&q<1.8){x.strokeStyle='rgba('+col+','+(1-q/1.8).toFixed(2)+')';x.lineWidth=md*.03*(1-q/1.8);x.beginPath();x.arc(cx,cy,q*md*.9,0,6.2832);x.stroke()}}}}
- }
+ /* impact: flash, then the map – the camera keeps moving in slowly while the result brightens */
+ if(!IXO.hit&&t>=TK){IXO.hit=1;ixTone(70,20,2.4,'sine',1.2);ixTone(140,30,1.2,'sawtooth',.5);if(IXO.snd){try{const a=IXO.snd.a,b=a.createBuffer(1,a.sampleRate,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);const n=a.createBufferSource();n.buffer=b;const g=a.createGain();g.gain.value=1;n.connect(g);g.connect(IXO.snd.m);n.start()}catch(e){}}}
+ if(t>=TK){const tt=t-TK,low=IXO.res==='low',C=low?[255,80,50]:[255,210,70],na=ixE(tt,2.6,9.5);
+  if(!IXO.set&&tt>.05){IXO.set=1;try{rsSet('die',IXO.res)}catch(e){}}
+  ixScene(x,w,h,md,tt,C,na);
+  if(low&&na>0){for(let i=0;i<26;i++){const px=(i*97.3%1)*w,sp=.25+(i*13%7)/9,py=h-((tt*sp*.05+i*.137)%1)*h;x.fillStyle='rgba(255,'+(70+i*5)+',40,'+(.5*na).toFixed(2)+')';x.fillRect(px,py,3+i%4*2,3+i%3*2)}}
+  if(!low&&na>0){x.save();x.translate(cx,cy-md*.04);x.rotate(tt*.03);for(let i=0;i<14;i++){x.rotate(6.2832/14);x.fillStyle='rgba(255,215,90,'+(.09*na).toFixed(3)+')';x.beginPath();x.moveTo(0,0);x.lineTo(md*1.2,-md*.04);x.lineTo(md*1.2,md*.04);x.fill()}x.restore()}
+  if(na>0){x.save();x.translate(cx,cy-md*.04);const sc=.92+.08*na;x.scale(sc,sc);x.textAlign='center';x.textBaseline='middle';x.font='900 '+(md*.42)+'px system-ui,sans-serif';
+   x.shadowColor='rgba('+C+','+na.toFixed(2)+')';x.shadowBlur=md*.16*na;x.fillStyle='rgba(255,'+(255-(255-C[1])*na|0)+','+(255-(255-C[2])*na|0)+','+na.toFixed(3)+')';x.fillText(String(IXO.n),0,0);x.restore()}
+  if(tt>6&&!IXO.rv){IXO.rv=1;if(low){ixTone(110,45,2.4,'sawtooth',.3);ixTone(82,40,3,'sine',.6)}else{[523,659,784,1047].forEach((f,i)=>ixTone(f,0,3,'sine',.2,i*.14))}}
+  const ta=ixE(tt,9.5,11.5);if(ta>0){const L=DIEL[S.dk==='orig'?'orig':'abs'];x.globalAlpha=ta;x.textAlign='center';x.fillStyle='rgb('+C+')';x.font='800 '+(md*.06)+'px system-ui,sans-serif';x.fillText(low?'DEVASTATION  ('+L[0]+')':'REVELATION  ('+L[1]+')',cx,cy+md*.3);
+   x.fillStyle='#e8ecf5';x.font=(md*.032)+'px system-ui,sans-serif';const T=low?['All units in the Mecatol Rex system are destroyed.','Each player destroys 3 of their units in every adjacent system they occupy.']:['The artifact reveals the secrets of the Ixth.','Each player may research 2 technologies.'];x.fillText(T[0],cx,cy+md*.37);x.fillText(T[1],cx,cy+md*.415);x.globalAlpha=1;
+   const b=document.getElementById('ixbt');if(b&&b.style.display==='none'&&tt>11)b.style.display='block'}
+  if(tt<2.6){const f=Math.max(0,1-tt/1.5);if(f>0){x.fillStyle='rgba(255,255,255,'+f.toFixed(2)+')';x.fillRect(0,0,w,h)}
+   for(let k=0;k<3;k++){const q=tt-k*.3;if(q>0&&q<2){x.strokeStyle='rgba('+C+','+(1-q/2).toFixed(2)+')';x.lineWidth=md*.03*(1-q/2);x.beginPath();x.arc(cx,cy,q*md*.9,0,6.2832);x.stroke()}}}}
+}
+/* the galaxy map after the impact: the camera moves in slowly towards Mecatol Rex */
+function ixScene(x,w,h,md,tt,C,na){const cx=w/2,cy=h/2,fade=ixE(tt,.3,2.4),z=.5+.55*ixE(tt,0,26);x.save();x.fillStyle='#02030a';x.fillRect(0,0,w,h);x.globalAlpha=fade;x.translate(cx,cy);x.rotate(-.04+tt*.0016);
+ let ok=false;try{if(String(TH.ms||'').trim()){if(mapSig()!==MAPSIG)mapSet();ok=MAPL.length>1&&mapImg(112)._ok}}catch(e){}
+ if(ok){const R=md/3.1*z;for(let i=0;i<MAPL.length;i++){const n=MAPL[i];if(!(n>0))continue;const p=i?MAPPOS[i-1]:[0,0],o=mapImg(n);if(o._ok)x.drawImage(o,p[0]*R-R*1.012,p[1]*R-R*1.012,2.024*R,2.024*R)}}
+ else{const img=mapImg(112),r=md*.5*z;if(img&&img._ok){x.beginPath();x.arc(0,0,r,0,6.2832);x.clip();x.drawImage(img,56,50,400,400,-r,-r,2*r,2*r)}else{x.fillStyle='#303640';x.beginPath();x.arc(0,0,r,0,6.2832);x.fill()}}
+ x.restore();x.fillStyle='rgba(2,3,10,'+(.5*fade).toFixed(2)+')';x.fillRect(0,0,w,h);
+ if(na>0){const g=x.createRadialGradient(cx,cy,0,cx,cy,md*.8);g.addColorStop(0,'rgba('+C+','+(.22*na).toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}}
 function closeRes(){const o=$('ov');if(o)o.style.display='none'}
 function rsSet(k,v){S.rs[k]=v;if(k=='sp'){S.sp=v;updDots();renderFV();if($('vb'))rv()}showRes()}
 function rsPick(i){const c=calc();S.rs.pick=i<0?'none':c.W[i];showRes()}
@@ -1505,7 +1505,7 @@ function showRes(){const c=calc();P=c.P;ALL=P.map(p=>p.i);NP=c.n;WN=c.win;R=S.rs
  else h+='<div class="res tie">Agenda discarded with no effect.</div>';
  h+=Object.keys(c.T).sort((x,y)=>c.T[y]-c.T[x]).map(k=>{const L=tp(k);return`<div class="vr" style="--fc:${k=='for'?'var(--for)':k=='against'?'var(--ag)':'var(--gold)'};margin-top:.6rem"><div><b>${esc(lab(k))}</b><div class="tvl">Most votes: ${L.length?L.map(i=>esc(nm(i))+' ('+P[i].votes+')').join(' / '):'—'}${L.tie?' · tie':''}</div></div><em>${c.T[k]}</em></div>`}).join('');
  h+='</div><div class="h3">Players’ votes</div><div class="vt">'+P.map(p=>{const rb=p.riders.map(r=>`<span class="bd r">Rider · ${esc(r.name)}</span>`).join(' ');const vb=p.nov?'':p.c===ABS?'<span class="bd">Abstain</span>':p.k=='for'?'<span class="bd f">For</span>':p.k=='against'?'<span class="bd a">Against</span>':`<span class="bd">${esc(String(p.c).startsWith('The ')?String(p.c).replace(/^The /,''):p.c)}</span>`;const b=rb+(rb&&vb?' ':'')+vb;return`<div class="vr" style="--fc:${p.col}"><div><b>${esc(p.full)}</b><div style="margin-top:.2rem">${b}</div></div><em>${p.nov?'–':p.votes}</em></div>`}).join('')+'</div>';
- const nd=NEED[a.n];if(nd)h+='<div class="h3">Required information</div><div class="vt">'+nd.map(([k,l])=>`<div class="vr" style="--fc:var(--gold)"><div><small style="color:var(--m)">${esc(l)}</small><select onchange="rsSet('${k}',this.value)">${k=='die'?[['','—'],['low',DIEL[S.dk==='orig'?'orig':'abs'][0]],['high',DIEL[S.dk==='orig'?'orig':'abs'][1]]].map(([v,t])=>`<option value="${v}" ${R[k]===v?'selected':''}>${t}</option>`).join(''):'<option value="">Choose player…</option>'+P.map(p=>`<option value="${p.i}" ${R[k]===String(p.i)?'selected':''}>${esc(p.full)}</option>`).join('')}</select>${k=='die'?'<button class="ghost" onclick="ixthOpen()" style="margin-top:.5rem">🎲 Roll with animation</button>':''}</div></div>`).join('')+'</div>';
+ const nd=NEED[a.n];if(nd)h+='<div class="h3">Required information</div><div class="vt">'+nd.map(([k,l])=>`<div class="vr" style="--fc:var(--gold)"><div><small style="color:var(--m)">${esc(l)}</small><select onchange="rsSet('${k}',this.value)">${k=='die'?[['','—'],['low',DIEL[S.dk==='orig'?'orig':'abs'][0]],['high',DIEL[S.dk==='orig'?'orig':'abs'][1]]].map(([v,t])=>`<option value="${v}" ${R[k]===v?'selected':''}>${t}</option>`).join(''):'<option value="">Choose player…</option>'+P.map(p=>`<option value="${p.i}" ${R[k]===String(p.i)?'selected':''}>${esc(p.full)}</option>`).join('')}</select>${k=='die'?'<button class="ghost" onclick="ixthPlay(&quot;rnd&quot;)" style="margin-top:.5rem">🎲 Roll with animation</button>':''}</div></div>`).join('')+'</div>';
  h+=agPoPick();if(S.dk!=='orig'&&a.n==='Unconventional Measures'&&WN==='against')h+='<div class="h3">Required information</div><div class="vt"><div class="vr" style="--fc:var(--gold)"><div><small style="color:var(--m)">Strategy card chosen by the player with the most For votes (marked as played next Action Phase)</small><select onchange="rsSet(\'xc\',this.value)"><option value="">Choose strategy card…</option>'+STRATEGY_CARDS.map(([n2],c)=>`<option value="${c}" ${R.xc===String(c)?'selected':''}>${c+1} ${n2}</option>`).join('')+'</select></div></div></div>';
  const by=P.map(()=>[]);
  h+='<div class="h3">Effects</div>';
@@ -2037,9 +2037,14 @@ applyFont();
 /* ===== MINIMAL ACTION LOG ===== */
 const ACTION_LOG=[];
 function rdN(){return (typeof S!=='undefined'&&S&&S.rd>0)?S.rd:1}
-function logAction(label,detail='',rd){ACTION_LOG.push({time:new Date(),rd:rd||rdN(),label,detail});if(ACTION_LOG.length>300)ACTION_LOG.shift();}
-function openLog(){const m=$('logmodal'),l=$('logentries');l.innerHTML=ACTION_LOG.length?ACTION_LOG.slice().reverse().map(x=>`<div class="logentry"><span class="logrd">R${x.rd||1}</span><span class="logtime">${x.time.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><span><span class="logtitle">${esc(x.label)}</span>${x.detail?`<span class="logdetail">${esc(x.detail)}</span>`:''}</span></div>`).join(''):'<div class="logempty">No actions recorded yet.</div>';m.style.display='flex'}
+function logAction(label,detail='',rd){const e={time:new Date(),rd:rd||rdN(),label,detail};ACTION_LOG.push(e);if(ACTION_LOG.length>300)ACTION_LOG.shift();
+ /* remember the game state right after the action, so the row can take the game back to this point */
+ setTimeout(()=>{try{const t=ser(S),p=ACTION_LOG[ACTION_LOG.indexOf(e)-1];e.snap=(p&&p.snap===t)?p.snap:t}catch(_){}},0);
+ const k=ACTION_LOG.length-121;if(k>=0&&ACTION_LOG[k])ACTION_LOG[k].snap=null}
+function openLog(){const m=$('logmodal'),l=$('logentries');l.innerHTML=ACTION_LOG.length?ACTION_LOG.map((x,i)=>[x,i]).reverse().map(([x,i])=>`<div class="logentry${x.snap?' go':''}"${x.snap?` onclick="logGoto(${i})" title="Return to this point of the game"`:''}><span class="logrd">R${x.rd||1}</span><span class="logtime">${x.time.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span><span><span class="logtitle">${esc(x.label)}</span>${x.detail?`<span class="logdetail">${esc(x.detail)}</span>`:''}</span></div>`).join(''):'<div class="logempty">No actions recorded yet.</div>';m.style.display='flex'}
 function closeLog(){$('logmodal').style.display='none'}
+/* click a log row: the game returns to that point and everything after it is undone (Undo brings it back) */
+function logGoto(i){const e=ACTION_LOG[i];if(!e||!e.snap)return;closeLog();if(e.snap===ser(S))return;pushUndo();applySnap(e.snap);logAction('Returned to: '+e.label,e.detail||'')}
 /* ===== UNDO ===== */
 var UH=[];
 const ser=o=>JSON.stringify(o,(k,v)=>v instanceof Set?{__set:[...v]}:v);
@@ -2049,6 +2054,8 @@ function pushUndo(){if(!S)return;const t=ser(S);if(UH.length&&UH[UH.length-1]===
 function undo(){if(!UH.length)return;logAction('Undo last action');const cur=ser(S);let snap=null;
  while(UH.length){const x=UH.pop();if(x!==cur){snap=x;break}}
  if(!snap){updUndo();return}
+ applySnap(snap)}
+function applySnap(snap){
  const now=Date.now(),apN=apMs(),stN=stMs(),gtN=gtNow(),gRun=S.gts!=null;tmArr();tmBank();const tmN=S.tm.slice(),tmRun=S.tmt0!=null;
  const R=des(snap);
  R.ap.acc=apN;R.ap.t0=now;if(R.sT){R.sT.acc=stN;R.sT.t0=now}
