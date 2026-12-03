@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.15</title>
+<title>TIT 2.17</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1150,6 +1150,17 @@ body.bgmap .rdbar{min-width:7.5rem}
 .vtk.fb{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--fc),#0b0b18 130%);clip-path:polygon(12% 0,88% 0,100% 22%,100% 78%,88% 100%,12% 100%,0 78%,0 22%)}
 .vtk.fb img{width:62%;height:78%}
 .vtk.on{filter:drop-shadow(0 0 .18rem var(--fc)) drop-shadow(0 0 .45rem var(--fc))}
+
+/* ===== HYPERLANE EDITOR (TIT 2.17) ===== */
+#hlm .mb{width:min(46rem,100%);text-align:center}
+#hlm h2{margin:.1rem 0 .3rem}
+#hlm .hlh{opacity:.8;font-size:.92rem;margin:0 0 .6rem}
+.hlmap{position:relative;width:min(100%,calc(66vh / var(--zm,1) * .918));margin:0 auto;aspect-ratio:11.2/12.2;background:radial-gradient(circle,#0d0b24,#05030f 70%);border-radius:1rem}
+.hlmap img{position:absolute;display:block;border:0!important;border-radius:0!important;background:none!important;padding:0!important;box-shadow:none!important;outline:0!important;max-width:none;box-sizing:border-box;pointer-events:none;opacity:.5;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .2s}
+.hlmap img.hl{pointer-events:auto;cursor:pointer;opacity:1;filter:drop-shadow(0 0 .35rem rgba(110,190,255,.75))}
+.hlmap img.hl.sel{filter:drop-shadow(0 0 .25rem #ffd54a) drop-shadow(0 0 .6rem #ffd54a)}
+.hlmap img.c{opacity:.35}
+#hlm .hlb{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
 /* ===== PHONE OPTIMISATION (TIT 2.06) ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a,select,label,.tile,.sbr{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -1622,7 +1633,7 @@ function ixFrame(now){const c=document.getElementById('ixc');if(!c)return;IXO.ra
 /* the galaxy map after the impact: the camera moves in slowly towards Mecatol Rex */
 function ixScene(x,w,h,md,tt,C,na){const cx=w/2,cy=h/2,fade=ixE(tt,.3,2.4),z=.5+.55*ixE(tt,0,26);x.save();x.fillStyle='#02030a';x.fillRect(0,0,w,h);x.globalAlpha=fade;x.translate(cx,cy);x.rotate(-.04+tt*.0016);
  let ok=false;try{if(String(TH.ms||'').trim()){if(mapSig()!==MAPSIG)mapSet();ok=MAPL.length>1&&mapImg(112)._ok}}catch(e){}
- if(ok){const R=md/3.1*z;for(let i=0;i<MAPL.length;i++){const n=MAPL[i];if(!(n>0))continue;const p=i?MAPPOS[i-1]:[0,0],o=mapImg(n);if(o._ok)x.drawImage(o,p[0]*R-R*1.012,p[1]*R-R*1.012,2.024*R,2.024*R)}}
+ if(ok){const R=md/3.1*z;for(let i=0;i<MAPL.length;i++){const n=MAPL[i];if(!(n>0))continue;const p=i?MAPPOS[i-1]:[0,0],o=mapImg(n);if(o._ok){const rt=MAPRT[i]||0;if(rt){x.save();x.translate(p[0]*R,p[1]*R);x.rotate(rt*Math.PI/3);x.drawImage(o,-R*1.012,-R*1.012,2.024*R,2.024*R);x.restore()}else x.drawImage(o,p[0]*R-R*1.012,p[1]*R-R*1.012,2.024*R,2.024*R)}}}
  else{const img=mapImg(112),r=md*.5*z;if(img&&img._ok){x.beginPath();x.arc(0,0,r,0,6.2832);x.clip();x.drawImage(img,56,50,400,400,-r,-r,2*r,2*r)}else{x.fillStyle='#303640';x.beginPath();x.arc(0,0,r,0,6.2832);x.fill()}}
  x.restore();x.fillStyle='rgba(2,3,10,'+(.5*fade).toFixed(2)+')';x.fillRect(0,0,w,h);
  if(na>0){const g=x.createRadialGradient(cx,cy,0,cx,cy,md*.8);g.addColorStop(0,'rgba('+C+','+(.22*na).toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}}
@@ -2034,7 +2045,7 @@ function miDraw(){let m=$('mim');if(!m){m=document.createElement('div');m.id='mi
  <div class="act"><button onclick="miClose()">Cancel</button><button class="go" ${miOk()?'':'disabled'} onclick="miConfirm()">Place trade goods</button></div></div>`;
  m.style.display='flex'}
 function setSetupSpeaker(v){if(v===undefined||v===null||v==='')return;const k=+v,n=S.f.length;if(k<0||k>=n)return;if(k!==0){const rot=a=>Array.isArray(a)&&a.length===n?a.slice(k).concat(a.slice(0,k)):a;S.f=rot(S.f);S.pc=rot(S.pc);S.tech=rot(S.tech);S.xa=rot(S.xa);S.pa=rot(S.pa);S.mt=rot(S.mt);if(S.kc){const o={};Object.keys(S.kc).forEach(q=>{o[((+q)-k+n)%n]=S.kc[q]});S.kc=o}S.cur=0;S.cp=null}S.sp='0';go()}
-function setPlayers(n){if(S.n&&S.n!==n){S.obj=[];S.mp=[];S.hold=[null,null,null,null,null,null,null];S.hist=[];S.won=null;S.nm={}}S.n=n;S.xa=Array(n).fill(false);S.tech=Array(n).fill(0).map(()=>[]);S.f=Array(n).fill(-1);S.pc=Array(n).fill('');S.pa=[];S.cp=null;S.cur=0;try{mapAuto(n)}catch(e){}S.step=2;go()}
+function setPlayers(n){if(S.n&&S.n!==n){S.obj=[];S.mp=[];S.hold=[null,null,null,null,null,null,null];S.hist=[];S.won=null;S.nm={}}S.n=n;S.xa=Array(n).fill(false);S.tech=Array(n).fill(0).map(()=>[]);S.f=Array(n).fill(-1);S.pc=Array(n).fill('');S.pa=[];S.cp=null;S.cur=0;try{mapAuto(n)}catch(e){}if(mapHL().length){S.step=2;hlOpen(()=>go());return}S.step=2;go()}
 function flagPicker(A){let c=S.n>=3&&S.n<=8?S.n:4;
  A.innerHTML=`<h2>How many players?</h2><div class="fpick" id="fpick" tabindex="0" role="slider" aria-label="Number of players" aria-valuemin="3" aria-valuemax="8" aria-valuenow="${c}"><div class="fpcount"><b id="fpn">${c}</b><span>players</span></div><div class="fprow">${[1,2,3,4,5,6,7,8].map(k=>`<i class="fl${k<=c?' on':''}" style="--i:${k}"></i>`).join('')}</div></div><div class="simplerow"><button type="button" id="trkS" class="trk${S.simple?' on':''}" aria-pressed="${S.simple?'true':'false'}" onclick="setMode('simple')"><span class="trkt"><b>Simple mode</b></span><span class="trks"><i></i></span></button><button type="button" id="trkT" class="trk${S.trk?' on':''}" aria-pressed="${S.trk?'true':'false'}" onclick="setTrk()"><span class="trkt"><b>Turn tracker</b></span><span class="trks"><i></i></span></button></div><div class="mapbox ms2"><label class="mapl" for="mapin2">Map string</label><div style="position:relative"><textarea id="mapin2" rows="3" spellcheck="false" autocomplete="off" oninput="mapType2(this.value)">${esc(TH.ms||'')}</textarea><button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear2()">✕</button></div><div class="maps" id="mapst2"></div></div>`;
  const el=$('fpick'),fl=[...el.querySelectorAll('.fl')];
@@ -3012,18 +3023,18 @@ function bgfxSet(m){if(!m){if(BGFX.id)cancelAnimationFrame(BGFX.id);BGFX.id=null
 /* ===== TILE MAP BACKGROUND (TIT 1.39) ===== */
 /* Tile 112 is always in the centre. The map string lists the 36 ring tiles from the inner ring to the outer ring,
    each ring starting at the top and going clockwise. Images are read uncompressed from tiles/tile-NNN.png */
-var MAPDIR='tiles/',MAPC=112,MAPDIM=.6,MAPIMG={},MAPL=[MAPC];
+var MAPDIR='tiles/',MAPC=112,MAPDIM=.6,MAPIMG={},MAPL=[MAPC],MAPRT=[0];
 const MAPPOS=(()=>{const P=[],r3=Math.sqrt(3);for(let k=1;k<=3;k++)for(let i=0;i<6;i++){const a0=(-90+60*i)*Math.PI/180,a1=(-90+60*(i+1))*Math.PI/180;for(let j=0;j<k;j++){const f=j/k;P.push([k*r3*(Math.cos(a0)*(1-f)+Math.cos(a1)*f),k*r3*(Math.sin(a0)*(1-f)+Math.sin(a1)*f)])}}return P})();
 function mapParse(s){const t=String(s||'').replace(/[{}\[\]()]/g,' ').split(/[\s,;]+/).filter(Boolean),a=[];
- for(const k of t){const m=k.match(/^-?\d+/);if(m){const v=+m[0];a.push(v===51?17:v===118?94:v)}}  /* in a map string Creuss is written 51 and Crimson Rebellion 118; on the map they are their home tiles 17 and 94 */
- let note='';if(a.length===37){a.shift();note='37 numbers: the first one is the centre and is ignored (the centre is always '+MAPC+')'}
- return{a:a.slice(0,36),n:a.length,extra:Math.max(0,a.length-36),note}}
+ const rt=[];for(const k of t){const m=k.match(/^(-?\d+)([AaBb])?([0-5])?/);if(m){let v=+m[1];v=v===51?17:v===118?94:v;if(m[2]&&/b/i.test(m[2])&&(v>=83&&v<=91||v>=119&&v<=124))v+=1000;a.push(v);rt.push(m[3]?+m[3]:0)}}  /* hyperlane tiles: 83A3 = tile 83 side A rotated 3 x 60 degrees clockwise, 85B0 = side B (tile-085.back.png) */  /* in a map string Creuss is written 51 and Crimson Rebellion 118; on the map they are their home tiles 17 and 94 */
+ let note='';if(a.length===37){a.shift();rt.shift();note='37 numbers: the first one is the centre and is ignored (the centre is always '+MAPC+')'}
+ return{a:a.slice(0,36),rt:rt.slice(0,36),n:a.length,extra:Math.max(0,a.length-36),note}}
 function mapImg(n){let o=MAPIMG[n];if(o)return o;o=MAPIMG[n]=new Image();o.decoding='async';
  o.onload=()=>{o._ok=1;mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)};o.onerror=()=>{if(n===96&&!o._alt){o._alt=1;o.src=MAPDIR+'tile-096A.png';return}o._bad=1;mapStat()};
- o.src=MAPDIR+'tile-'+String(n).padStart(3,'0')+'.png';return o}
+ o.src=MAPDIR+'tile-'+String(n>=1000?n-1000:n).padStart(3,'0')+(n>=1000?'.back':'')+'.png';return o}
 /* Players whose own home tile is not on the map still get a seat: the free map corners (ring 3), in player order */
 function mapFB(){const used=new Set(MAPSLOT.filter(k=>k>0));(S.elt||[]).forEach(t=>{const k=MAPL.indexOf(t,1);if(k>0)used.add(k)});S.f.forEach((x,i)=>{if(x>=0&&!(MAPSLOT[i]>0)&&S.mt&&S.mt[i]){const k=MAPL.indexOf(S.mt[i],1);if(k>0&&!used.has(k)){MAPSLOT[i]=k;used.add(k)}}});const cs=[19,22,25,28,31,34].filter(k=>!used.has(k)&&MAPL[k]>0);S.f.forEach((x,i)=>{if(x>=0&&!(MAPSLOT[i]>0)&&cs.length)MAPSLOT[i]=cs.shift()})}
-function mapSet(){const p=mapParse(TH.ms);MAPL=[MAPC].concat(p.a);for(let i=1;i<37;i++)if(MAPL[i]==null)MAPL[i]=0;
+function mapSet(){const p=mapParse(TH.ms);MAPL=[MAPC].concat(p.a);MAPRT=[0].concat(p.rt);for(let i=1;i<37;i++)if(MAPL[i]==null)MAPL[i]=0;
  MAPSLOT=[];try{if(typeof S!=='undefined'&&S&&S.f){const ex=S.f.some((x,i)=>{const h=mapHomeOf(i);return h&&MAPL.indexOf(h,1)>0});if(ex){S.f.forEach((x,i)=>{let h=mapHomeOf(i),k=h?MAPL.indexOf(h,1):-1;if(k<0&&x>=0&&F[x]&&F[x][1]==='Keleres'){const own=new Set(S.f.map((y,j)=>j===i?0:mapHomeOf(j)));for(const o of KEL_OPT){const n=MAPHOME1[o];if(!own.has(n)&&MAPL.indexOf(n,1)>0){k=MAPL.indexOf(n,1);break}}}if(k>0)MAPSLOT[i]=k})}else{let pl=0;for(let i=1;i<37&&pl<S.f.length;i++){if(MAPL[i]===0&&i<=p.n){const h=mapHomeOf(pl);if(h){MAPL[i]=h;MAPSLOT[pl]=i}pl++}}}mapFB()}}catch(e){}MAPSIG=mapSig();MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
 function mapStat(){const e=document.getElementById('mapst');if(!e)return;const p=mapParse(TH.ms);let bad=0;MAPL.forEach(n=>{const o=n>0&&MAPIMG[n];if(o&&o._bad)bad++});
  let hm='';try{if(typeof S!=='undefined'&&S&&S.f&&S.f.length){const z=MAPL.slice(1).filter((n,i)=>n===0&&i<p.n).length;hm=' · homes: '+S.f.map((x,i)=>'P'+(i+1)+(MAPSLOT[i]?'→'+MAPL[MAPSLOT[i]]:'→–')).join(' ')+(MAPSLOT.length?'':' (no 0 slots in the string – camera uses tile numbers if found)')}}catch(e){}
@@ -3045,6 +3056,29 @@ const MAPFAC=(()=>{const o={};for(const k in MAPHOME1)if(k!=='Obsidian')o[MAPHOM
 /* Home systems found in the map string, in clockwise order starting from the top */
 function mapSeats(){const a=mapParse(TH.ms).a,out=[],seen=new Set();a.forEach((n,k)=>{const key=MAPFAC[n];if(!key||!MAPPOS[k]||seen.has(n))return;seen.add(n);const p=MAPPOS[k];let ang=Math.atan2(p[0],-p[1]);if(ang<-1e-6)ang+=2*Math.PI;else if(ang<0)ang=0;out.push({tile:n,key,ang,r:Math.hypot(p[0],p[1])})});out.sort((x,y)=>x.ang-y.ang||x.r-y.r);return out}
 /* Called when the player count is chosen: seat i gets the faction whose home system is the i-th home in the map */
+
+/* ===== hyperlane editor: rotate / flip hyperlane tiles before the factions are chosen ===== */
+const HL_ISH=v=>(v>=83&&v<=91)||(v>=119&&v<=124)||(v>=1083&&v<=1091)||(v>=1119&&v<=1124);
+function mapHL(){try{return mapParse(TH.ms).a.map((v,i)=>HL_ISH(v)?i+1:0).filter(Boolean)}catch(e){return[]}}
+function mapJoin(a,rt){return a.map((v,i)=>{if(!HL_ISH(v))return String(v);const b=v>=1000;return (b?v-1000:v)+(b?'B':'A')+(rt[i]||0)}).join(' ')}
+var HL={sel:0,deg:{},done:null};
+function hlTiles(){const p=mapParse(TH.ms);return p}
+function hlDraw(){const m=document.getElementById('hlm');if(!m)return;const p=mapParse(TH.ms),R=1.012,W=11.2,H=12.2;let h='';
+ const put=(n,pos,rt,cls,k)=>{const nn=n>=1000?n-1000:n,src=MAPDIR+'tile-'+String(nn).padStart(3,'0')+(n>=1000?'.back':'')+'.png';
+  const key=k,tgt=rt*60,cur=HL.deg[key];let d=tgt;if(cur!==undefined){const diff=((tgt-cur)%360+540)%360-180;d=cur+diff}HL.deg[key]=d;
+  return `<img class="${cls}" src="${src}" alt="" draggable="false" style="left:${((pos[0]+W/2-R)/W*100).toFixed(3)}%;top:${((pos[1]+H/2-R)/H*100).toFixed(3)}%;width:${(2*R/W*100).toFixed(3)}%;height:${(2*R/H*100).toFixed(3)}%;transform:rotate(${d}deg)" ${cls.includes('hl')?`data-k="${k}"`:''}>`};
+ h+=put(MAPC,[0,0],0,'c',0);
+ p.a.forEach((v,i)=>{if(!(v>0))return;const k=i+1;h+=put(v,MAPPOS[i],p.rt[i]||0,HL_ISH(v)?'hl'+(HL.sel===k?' sel':''):'',k)});
+ const box=m.querySelector('.hlmap');box.innerHTML=h;
+ box.querySelectorAll('img.hl').forEach(im=>{im.onclick=e=>{const k=+im.dataset.k;if(HL.sel!==k){HL.sel=k;hlDraw();if(!e.shiftKey)return}hlRot(e.shiftKey?-1:1)};im.oncontextmenu=e=>{e.preventDefault();HL.sel=+im.dataset.k;hlRot(-1)}})}
+function hlRot(d){const p=mapParse(TH.ms),i=HL.sel-1;if(i<0||!HL_ISH(p.a[i]))return;p.rt[i]=((p.rt[i]||0)+d+6)%6;hlSave(p)}
+function hlFlip(){const p=mapParse(TH.ms),i=HL.sel-1;if(i<0||!HL_ISH(p.a[i]))return;const v=p.a[i];p.a[i]=v>=1000?v-1000:v+1000;hlSave(p)}
+function hlSave(p){TH.ms=mapJoin(p.a,p.rt);thSave();try{mapSet()}catch(e){}hlDraw()}
+function hlOpen(cb){const l=mapHL();if(!l.length){if(cb)cb();return}HL.done=cb||null;if(!l.includes(HL.sel))HL.sel=l[0];
+ let m=document.getElementById('hlm');if(!m){m=document.createElement('div');m.id='hlm';m.className='mo';m.style.zIndex=110;
+  m.innerHTML='<div class="mb"><h2>Hyperlanes on the map</h2><p class="hlh">Tap a glowing hyperlane tile to select it and tap again to rotate it. Shift-click or right-click rotates the other way.</p><div class="hlmap"></div><div class="hlb"><button class="ghost" onclick="hlRot(-1)">↺ Rotate left</button><button class="ghost" onclick="hlRot(1)">↻ Rotate right</button><button class="ghost" onclick="hlFlip()">⇄ Flip side A/B</button><button onclick="hlClose()">Done – choose factions</button></div></div>';document.body.appendChild(m)}
+ m.style.display='flex';HL.deg={};hlDraw()}
+function hlClose(){const m=document.getElementById('hlm');if(m)m.style.display='none';try{mapSet()}catch(e){}const cb=HL.done;HL.done=null;if(cb)cb()}
 function mapAuto(n){S.mt=[];S.elt=[];const seats=mapSeats();if(!seats.length)return;
  for(let i=0;i<Math.min(n,seats.length);i++){const j=F.findIndex(f=>f[1]===seats[i].key);if(j<0)continue;S.f[i]=j;S.pc[i]=autoCol(j,i);S.pa=S.pa||[];S.pa[i]=true;S.mt[i]=seats[i].tile}
  S.cp=null;const e=S.f.findIndex(x=>x<0);S.cur=e>=0?e:0;if(e<0&&spIdx()<0)S.sp='0'}
@@ -3192,7 +3226,7 @@ let hid=false;
  const BG=(MAPB.dur-2600)/36;
  const TL=MAPL.map((n,i)=>[n,i?MAPPOS[i-1]:[0,0],i]);if(S&&S.frac)mapFrac().forEach((q,j)=>TL.push([q[0],[q[1],q[2]],100+j]));
  for(const [n,p,i] of TL){if(!(n>0))continue;const px=p[0]*R,py=p[1]*R;if(Math.hypot(px-cmx*R,py-cmy*R)>cullR)continue;const ta=hid&&i<100?0:(bld&&i<100)?ixE(tb,i*BG,i*BG+2600):1;if(ta<=.002)continue;const o=mapImg(n);if(ta<1){x.save();x.globalAlpha=ta;x.translate(px,py);const sg=.9+.1*ta;x.scale(sg,sg);x.translate(-px,-py)}
-  if(o._ok){x.drawImage(o,px-R*s,py-R*s,2*R*s,2*R*s)}
+  if(o._ok){const rt=i<100?(MAPRT[i]||0):0;if(rt){x.save();x.translate(px,py);x.rotate(rt*Math.PI/3);x.drawImage(o,-R*s,-R*s,2*R*s,2*R*s);x.restore()}else x.drawImage(o,px-R*s,py-R*s,2*R*s,2*R*s)}
   else{x.beginPath();for(let q=0;q<6;q++){const a=q*Math.PI/3;x.lineTo(px+R*.96*Math.cos(a),py+R*.96*Math.sin(a))}x.closePath();x.lineWidth=d;x.strokeStyle='rgba(233,196,106,.28)';x.stroke();
    x.fillStyle='rgba(233,196,106,.45)';x.font=Math.round(R*.34)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),px,py)}
   let v=C.dimv[i]||0;v+=((dimT[i]||0)-v)*Math.min(1,dt/700);if(Math.abs((dimT[i]||0)-v)<.005)v=dimT[i]||0;C.dimv[i]=v;
