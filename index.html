@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.05</title>
+<title>TIT 2.07</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1138,6 +1138,47 @@ body.bgmap .rdbar{min-width:7.5rem}
 .ttl .tttc.ttpg .tttp,.ttl .tttc.ttpg .ttts{color:#8a8a96}
 .ttl .ttlc .ttln1{flex:0 0 auto;max-width:14rem}
 .ttl .ttlc .ttln1 b{font-size:clamp(1.3rem,2vw,2.2rem)}
+
+/* ===== PHONE OPTIMISATION (TIT 2.06) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,select,label,.tile,.sbr{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:720px){
+ /* Choose factions: two small portrait cards per row */
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.55rem!important}
+ .tiles .tile{border-radius:.8rem}
+ .tiles .tile>span{font-size:.92rem!important;padding:1.4rem .55rem .4rem!important}
+ .tiles .tile .flg{width:2.1rem!important;height:2.1rem!important;right:.35rem!important;top:.35rem!important}
+ .tsec{grid-column:1/-1}
+ /* clock box: round time left, total time right, round/turn and chips below */
+ .tvh{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.35rem .6rem!important;padding:.6rem .8rem!important;margin-bottom:.6rem!important}
+ .tvh>.tvt,.tvh>.tvg{display:contents!important}
+ .tvtw>div:first-child{grid-column:1;grid-row:1}
+ .tvh .tvgt{grid-column:2;grid-row:1;text-align:right}
+ .tvh .tvc{grid-column:1/-1;grid-row:4;display:flex;flex-wrap:wrap;gap:.4rem}
+ .tvh .rdbar{grid-column:1/-1;grid-row:2}
+ .tvh .tvhs{grid-column:1/-1;grid-row:3;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem!important}
+ .tvt b,.tvgt b,.tvg b{font-size:clamp(1.7rem,8.4vw,2.3rem)!important}
+ .tvt small,.tvg small{font-size:.7rem!important}
+ .tvhs>*{min-width:0}
+ .tvhs .holdb,.tvhs button,.tvhs select{font-size:.72rem!important;padding:.3rem .35rem!important}
+ /* the Current / Next turn boxes stay in view at the bottom of the screen */
+ .ttl{position:fixed!important;left:.5rem;right:.5rem;width:auto!important;box-sizing:border-box;bottom:.4rem;z-index:30;gap:.35rem!important;margin:0!important;max-height:38vh;overflow:auto;grid-template-columns:1fr!important;filter:drop-shadow(0 -.3rem .8rem rgba(0,0,0,.6))}
+ #app{padding-bottom:13rem}
+ .ttl .ttlx .ttlh{display:none}.ttl .ttlx .ttlb{padding:.3rem .6rem!important}
+ .ttl .ttlc .ttlh{padding:.15rem .7rem!important}
+ .ttl .ttlb{height:auto!important;min-height:0;flex-wrap:wrap;gap:.5rem .7rem!important;padding:.5rem .7rem!important}
+ .ttl .ttfr{width:4.4rem!important}
+ .ttl .ttlb .flg{width:2.4rem!important;height:2.4rem!important}
+ .ttl .ttln1 b{font-size:1.15rem!important}
+ .ttl .ttlt{font-size:1.9rem!important;margin-left:auto}
+ .ttl .tttx{flex:1 1 100%!important;order:5}
+ .ttl .tttc{flex:1 1 100%!important}
+ .ttl .tttp{font-size:.8rem!important}.ttl .ttts{font-size:.74rem!important}
+ .ttl .ttlx .ttlb{flex-wrap:nowrap}
+ .ttl .ttlx .ttfr{width:3rem!important}.ttl .ttlx .ttln1 b{font-size:1rem!important}
+ .ttl .ttlh{padding:.2rem .7rem!important;font-size:.7rem!important}
+ .ttl .ttla{gap:.8rem!important}
+}
 </style>
 </head><body><main>
 <div class="top"><button class="rdb" id="rdb" onclick="rdEdit()" title="Round – click to change" hidden></button><div class="brand" id="brand">AGENDA PHASE</div><div class="ttbox" id="ttBox" hidden></div><button class="ghost xlb" id="xlsb" onclick="copyExcel()" title="Copy game for Excel" hidden>XLS</button><div class="dots" id="dots"></div><div class="tip-ticker" id="tipTicker" hidden aria-label="Twilight Imperium strategy tips"><span class="tip-label">STRATEGY TIP</span><div class="tip-window"><div class="tip-track" id="tipTrack"></div></div></div><span class="apk" id="apk" hidden></span><button class="phb" id="phb" onclick="phClick()" hidden></button><div class="tools" id="tools"><div class="tbtns"><button class="ghost tb" id="rndb" onclick="rndOpen()" title="Pick a random faction"><span class="ti">🎲</span><span class="tl">Randomizer</span></button><button class="elimb tb" id="elimb" onclick="elimOpen()" title="Eliminate a player from the game" hidden><span class="ti">✕</span><span class="tl">Eliminate</span></button><button class="ghost undob tb" id="undob" onclick="undo()" title="Undo the last action" disabled><span class="ti">↶</span><span class="tl">Undo</span></button><button class="ghost logb tb" id="logb" onclick="openLog()" title="View action log"><span class="ti">📜</span><span class="tl">Log</span></button><button class="ghost logb tb" id="lbb" onclick="lbOpen()" title="Series leaderboard from Google Sheets"><span class="ti">🏆</span><span class="tl">Leaderboard</span></button><button class="ghost logb tb" id="thb" onclick="thPick('bg')" title="Background, boxes and font"><span class="ti">🎨</span><span class="tl">Appearance</span></button><button class="ghost tb" id="scob" onclick="scoreTog()" title="Score points: add objectives and victory points" hidden><span class="ti">★</span><span class="tl">Score Points</span></button><button class="ghost tb" id="sob" onclick="soOpen()" title="Secret objectives nobody has scored yet"><span class="ti">🕵️</span><span class="tl">Secrets</span></button><button class="ghost tb" id="pob2" onclick="poOpen()" title="Public objectives not yet revealed"><span class="ti">🎯</span><span class="tl">Upcoming</span></button><button class="ghost tb" id="tab" onclick="taOpen()" title="Choose the sound played when the turn changes" hidden><span class="ti">♪</span><span class="tl">Turn audio</span></button><button class="ghost tb" id="ptb" onclick="ptOpen()" title="Personal play time of every player" hidden><span class="ti">⏳</span><span class="tl">Playtime</span></button><button class="ghost tb" id="ttoffb" onclick="ttOff()" title="Turn off the Turn tracker for the rest of the game" hidden><span class="ti">⏹</span><span class="tl">Turn tracker off</span></button><button class="ghost tb" id="helpb" onclick="helpOpen()" title="Help"><span class="ti">❓</span><span class="tl">Help</span></button><button class="ghost tb" id="newgb" onclick="if(confirm('Start over?'))reset()" title="Start a new game"><span class="ti">🔄</span><span class="tl">New Game</span></button><span class="zm"><span class="zl">Zoom</span><button class="ghost" title="Zoom out 5%" onclick="zoomBy(-5)">−</button><button class="ghost" id="zoomv" title="Reset zoom to 70%" onclick="zoomSet(70)">100%</button><button class="ghost" title="Zoom in 5%" onclick="zoomBy(5)">＋</button></span></div><button class="ghost tlt" id="tlt" title="Tools" aria-label="Show tools" onclick="this.parentNode.classList.toggle('open')"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="5" cy="5" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="19" r="2"/></g></svg></button></div></div>
@@ -2842,7 +2883,7 @@ const BGRM=(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)'
 function bgStill(){return BGRM||!!TH.st}
 function bgfxSeed(){BGFX.gx=Array.from({length:BGFX.mode==='galaxy'?1700:0},()=>{const r=Math.pow(Math.random(),.8);return{arm:Math.floor(Math.random()*3),r,j:(Math.random()-.5)*.9*(.25+r),w:2e-5/(.25+r),b:.4+Math.random()*.6,s:1+Math.random()*1.4}});
  const n=Math.max(40,Math.round(BGFX.w*BGFX.h/(BGFX.mode==='stars'?7000:BGFX.mode==='warp'?9000:16000)));BGFX.st=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),z:.2+Math.random()*.8,p:Math.random()*6.28}))}
-function bgfxSize(){const c=BGFX.cv;if(!c)return;const d=Math.min(window.devicePixelRatio||1,BGFX.mode==='map'?2:1.5),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);BGFX.w=c.width;BGFX.h=c.height;BGFX.d=d;bgfxSeed();if(bgStill())bgfxDraw(0)}
+function bgfxSize(){const c=BGFX.cv;if(!c)return;const d=Math.min(window.devicePixelRatio||1,innerWidth<720?(BGFX.mode==='map'?1.25:1):(BGFX.mode==='map'?2:1.5)),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);BGFX.w=c.width;BGFX.h=c.height;BGFX.d=d;bgfxSeed();if(bgStill())bgfxDraw(0)}
 function bgfxStars(t,k){const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d;for(const s of BGFX.st){const px=((s.x+t*s.z*1.1e-5)%1)*w,py=((s.y+t*s.z*.5e-5)%1)*h,a=Math.min(1,k*(.4+.6*s.z)*(.7+.3*Math.sin(t*.0007+s.p)));x.fillStyle='rgba(215,222,255,'+a.toFixed(3)+')';x.beginPath();x.arc(px,py,(.7+1.5*s.z)*d,0,6.283);x.fill()}}
 var BGSH=[],BGNX=0;
 function bgfxShoot(t,gap,rnd,k){if(bgStill())return;const w=BGFX.w,h=BGFX.h,d=BGFX.d,x=BGFX.cx;
@@ -3032,7 +3073,7 @@ function mapShNew(s,mid){const E=7.4,a=Math.random()*6.283,b=a+Math.PI+(Math.ran
  let sx=Math.cos(a)*E-Math.sin(a)*j,sy=Math.sin(a)*E+Math.cos(a)*j,ex=Math.cos(b)*E+Math.sin(a)*j*.5,ey=Math.sin(b)*E-Math.cos(a)*j*.5;
  const dx=ex-sx,dy=ey-sy,L=Math.hypot(dx,dy);s.hd=Math.atan2(dy,dx);s.vx=dx/L;s.vy=dy/L;s.L=L;s.d=mid?Math.random()*L:0;s.sx=sx;s.sy=sy;
  s.sp=.32+Math.random()*.28;s.sz=.22+Math.random()*.16;s.img=Math.floor(Math.random()*4);s.wait=mid?0:Math.random()*6}
-function mapShInit(){MAPSH.a=[];const N=Math.min(8,Math.max(4,Math.round(MAPL.filter(n=>n>0).length/5)));for(let k=0;k<N;k++){const s={};mapShNew(s,true);s.img=k%4;MAPSH.a.push(s)}MAPSH.sig=MAPL.join(',')}
+function mapShInit(){MAPSH.a=[];const N=Math.min(innerWidth<720?4:8,Math.max(3,Math.round(MAPL.filter(n=>n>0).length/5)));for(let k=0;k<N;k++){const s={};mapShNew(s,true);s.img=k%4;MAPSH.a.push(s)}MAPSH.sig=MAPL.join(',')}
 function mapDrawShips(x,R,dt){if(MAPSH.sig!==MAPL.join(',')||!MAPSH.a.length)mapShInit();
  const sec=Math.min(.1,dt/1000);
  for(const s of MAPSH.a){
