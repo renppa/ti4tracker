@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.14</title>
+<title>TIT 2.15</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1869,6 +1869,7 @@ function vpTrMount(){const ph=document.getElementById('vpTrPh');if(!ph)return;if
    if(up&&t.animate){t.animate([{scale:'1'},{scale:'1.6'},{scale:'1'}],{duration:900,easing:'ease-in-out'})}
    t.dataset.v=String(v)})});
  if(ph.parentNode)ph.parentNode.replaceChild(el,ph)}
+function ttFade(){const ta=(S&&S.view==='action'&&S.trk)?S.ta:null;if(ttFade.p!==undefined&&ta!==null&&ta!==ttFade.p&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){document.querySelectorAll('.ttl .ttlc,.ttl .ttlx').forEach((e,k)=>{if(e.animate)e.animate([{opacity:0,transform:'translateY(.45rem)'},{opacity:1,transform:'none'}],{duration:520,delay:k*90,easing:'ease-out',fill:'backwards'})})}ttFade.p=ta}
 function renderAction(){try{updDots()}catch(e){}try{scobUpd()}catch(e){}
 
  if(S.f.some(x=>x<0)){S.view='agenda';go();return}
@@ -1893,7 +1894,7 @@ function renderAction(){try{updDots()}catch(e){}try{scobUpd()}catch(e){}
  const secPool=()=>{const L=SECRET_OBJECTIVES.map((n,i)=>[n,i]).filter(([n])=>{const j=(S.xo||[]).findIndex(x=>x.n===n);return !(j>=0&&S.obj.some(o=>o.k===1000+j))});return L.length?L.map(([n,i])=>`<button class="pob" title="${esc((typeof SO_INFO!=='undefined'&&SO_INFO[n]&&SO_INFO[n][1])||'')}" onclick="addSec(${i})">${esc(n)}</button>`).join(''):'<span style="color:var(--m)">All added</span>'};
  if(S.stat||S.sco)h+=`<div class="pool"><div class="pg"><div class="pgl">Stage I · 1 VP</div><div class="pgb">${pool(1)}</div></div><div class="pg"><div class="pgl">Stage II · 2 VP</div><div class="pgb">${pool(2)}</div></div><div class="pg"><div class="pgl">Secret · 1 VP</div><div class="pgb">${secPool()}</div></div></div>`;
  const tz=$('toolz');if(tz)tz.innerHTML=toolsHtml();
- const y=window.scrollY;A.innerHTML=h;try{vpTrMount()}catch(e){console.error(e)}window.scrollTo(0,y);
+ const y=window.scrollY;A.innerHTML=h;try{vpTrMount()}catch(e){console.error(e)}try{ttFade()}catch(e){}window.scrollTo(0,y);
 }
 
 /* ---- manual VP ---- */
