@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 1.89</title>
+<title>TIT 1.90</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -2761,8 +2761,8 @@ zoomSet(ZM);
 /* ===== THEME (background + box colours) ===== */
 const THBG=[['Deep space','#0a0818','#6a3fc055','#1b8fa04a'],['Midnight blue','#070d1a','#2f5d9a44','#1b6a7a3a'],['Graphite','#101114','#5a5f6a30','#3a3f4a30'],['Forest','#08120e','#2f6a4a40','#1b5a6a30'],['Ember','#140a0e','#7a3a4a40','#5a4a2a30'],['Plain dark','#0c0c10','#00000000','#00000000'],['Drifting stars','#070614','#00000000','#00000000','stars'],['Nebula','#080616','#00000000','#00000000','nebula'],['Mecatol hex map','#070812','#00000000','#00000000','hex'],['Aurora','#050a14','#00000000','#00000000','aurora'],['Galaxy','#06050f','#00000000','#00000000','galaxy'],['Hyperspace','#04040c','#00000000','#00000000','warp'],['Wormhole','#07040f','#00000000','#00000000','wormhole'],['Planet horizon','#04050d','#00000000','#00000000','horizon'],['Tile map','#05060f','#00000000','#00000000','map']];
 const THBX=[['Indigo','#161330','#211d44','#3a3566','#2c2850'],['Slate','#151b24','#202a37','#3a4656','#2b3544'],['Graphite','#181818','#262626','#444444','#333333'],['Forest','#12201a','#1b3027','#35564a','#284037'],['Plum','#1d1426','#2a1d37','#514063','#3b2e4a'],['Ember','#241416','#351f22','#63403f','#4a2f2f'],['Teal','#11201f','#1a3130','#336462','#264847']];
-var TH={bg:0,bx:0,st:0,an:0,ms:'',fx:{},sp:1};
-try{const o=JSON.parse(localStorage.getItem('ti4Theme')||'{}');TH.bg=+o.bg||0;TH.bx=+o.bx||0;TH.st=+o.st?1:0;TH.an=+o.an?1:0;TH.ms=String(o.ms||'').slice(0,600);TH.fx=(o.fx&&typeof o.fx==='object')?o.fx:{};TH.sp=(o.sp===0||o.sp===2)?o.sp:1;localStorage.removeItem('ti4ThemeImg')}catch(e){}
+var TH={bg:0,bx:0,st:0,an:0,ms:'',fx:{},sp:1,cm:'rand'};
+try{const o=JSON.parse(localStorage.getItem('ti4Theme')||'{}');TH.bg=+o.bg||0;TH.bx=+o.bx||0;TH.st=+o.st?1:0;TH.an=+o.an?1:0;TH.ms=String(o.ms||'').slice(0,600);TH.fx=(o.fx&&typeof o.fx==='object')?o.fx:{};TH.sp=(o.sp===0||o.sp===2)?o.sp:1;TH.cm=o.cm==='follow'?'follow':'rand';localStorage.removeItem('ti4ThemeImg')}catch(e){}
 function thApply(){document.documentElement.classList.toggle('noanim',!!TH.an||(typeof BGRM!=='undefined'&&BGRM));const st=document.documentElement.style,b=THBG[TH.bg]||THBG[0],x=THBX[TH.bx]||THBX[0];
  st.setProperty('--ink',b[1]);st.setProperty('--g1',b[2]);st.setProperty('--g2',b[3]);
  bgfxSet(b[4]||'stars');st.setProperty('--p',x[1]);st.setProperty('--p2',x[2]);st.setProperty('--bd',x[3]);st.setProperty('--bd2',x[4])}
@@ -2779,7 +2779,7 @@ function thPickR(){const m=$('thm');if(!m)return;loadGF();
  m.innerHTML=`<div class="mb" style="max-width:34rem"><div class="mh"><h3>Appearance</h3><button onclick="thPickClose()">✕ Close</button></div>
  <button class="ghost thst${TH.st?' on':''}" onclick="thMo(${TH.st?0:1})" aria-pressed="${TH.st?'true':'false'}"><span>🖼 Static background</span><span class="trks"><i></i></span></button>
  <button class="ghost thst${TH.an?'':' on'}" onclick="thAn(${TH.an?0:1})" aria-pressed="${TH.an?'false':'true'}" style="margin-top:.5rem"><span>✨ Interface animations</span><span class="trks"><i></i></span></button>
- <div id="mfxsec"${mapHas()?'':' hidden'}><button class="ghost thst" onclick="mapFxOpen()" style="margin-top:.5rem"><span>🗺 Camera travel speed</span><span>›</span></button></div>
+ <div id="mfxsec"${mapHas()?'':' hidden'}><button class="ghost thst" onclick="mapFxOpen()" style="margin-top:.5rem"><span>🗺 Camera</span><span>›</span></button></div>
  <h4 class="tht">Background</h4><div class="thg">${THBG.map((b,i)=>opt(i)).join('')}</div>
  <div class="mapbox"><label class="mapl" for="mapin">Map string${mapLocked()?' (set at the start of the game only)':''}</label><textarea id="mapin" rows="3" spellcheck="false" autocomplete="off"${mapLocked()?' readonly title="The map string can only be set at the start of the game"':''} placeholder="Tile numbers from the inner ring to the outer ring, clockwise from the top. Tile 112 is always in the centre." oninput="mapType(this.value)">${esc(TH.ms||'')}</textarea>${mapLocked()?'':'<button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear()">✕</button>'}<div class="maps" id="mapst"></div></div>
  <h4 class="tht" id="thBxH">Boxes</h4><div class="thg">${THBX.map((b,i)=>bopt(i)).join('')}</div>
@@ -2794,13 +2794,15 @@ const MAPFXL=[];
 const mapHas=()=>{try{return !!String(TH.ms||'').trim()}catch(e){return false}};
 function mapFxVis(){const e=document.getElementById('mfxsec');if(e)e.hidden=!mapHas()}
 const MAPSPD=[['Calm',1.35],['Normal',1],['Brisk',.62]];
+function thCam(m){TH.cm=m;thSave();mapFxR()}
 function thSpd(i){TH.sp=i;thSave();thPickR();mapFxR()}
 const fxOn=k=>k==='travel';
 function thFx(k){if(k!=='travel'&&fxOn('travel'))return;TH.fx=TH.fx||{};TH.fx[k]=fxOn(k)?0:1;thSave();thPickR();mapFxR()}
 /* the map animation menu (opened from Appearance): speed and every animation on/off */
 function mapFxR(){const m=document.getElementById('mfxm');if(!m||m.style.display==='none')return;const sc=(m.querySelector('.mb')||{}).scrollTop||0;
- m.innerHTML=`<div class="mb" style="max-width:34rem"><div class="mh"><h3>Camera travel speed</h3><button onclick="mapFxClose()">✕ Close</button></div>
- <div class="thg">${MAPSPD.map((q,i)=>`<button class="ghost tho${(TH.sp==null?1:TH.sp)===i?' on':''}" onclick="thSpd(${i})">${q[0]}</button>`).join('')}</div>
+ m.innerHTML=`<div class="mb" style="max-width:34rem"><div class="mh"><h3>Camera</h3><button onclick="mapFxClose()">✕ Close</button></div>
+ <div class="thg">${[['rand','Random movement'],['follow','Turn follow']].map(q=>`<button class="ghost tho${(TH.cm||'rand')===q[0]?' on':''}" onclick="thCam('${q[0]}')">${q[1]}</button>`).join('')}</div>
+ <div class="thg" style="margin-top:.4rem">${MAPSPD.map((q,i)=>`<button class="ghost tho${(TH.sp==null?1:TH.sp)===i?' on':''}" onclick="thSpd(${i})">${q[0]}</button>`).join('')}</div>
  ${MAPFXL.map(([k,l])=>{const lk=k!=='travel'&&fxOn('travel'),on=!lk&&fxOn(k);return `<button class="ghost thst${on?' on':''}"${lk?' disabled title="Off while Map travel is on"':''} onclick="thFx('${k}')" aria-pressed="${on?'true':'false'}" style="margin-top:.4rem${lk?';opacity:.4;cursor:not-allowed':''}"><span>${k==='card'?'🃏 ':'🗺 '}${l}</span><span class="trks"><i></i></span></button>`}).join('')}</div>`;
  const b=m.querySelector('.mb');if(b)b.scrollTop=sc}
 function mapFxOpen(){let m=document.getElementById('mfxm');if(!m){m=document.createElement('div');m.id='mfxm';m.className='mo';m.style.zIndex=110;m.style.background='rgba(5,5,15,.35)';m.onclick=e=>{if(e.target===m)mapFxClose()};document.body.appendChild(m)}m.style.display='flex';mapFxR()}
@@ -2950,16 +2952,14 @@ function mapVoter(){try{if(S.step!==4||!S.v||!S.ag||mode(S.ag)==='res')return -1
    - Status phase: pulled back to show the whole map
    - Agenda phase: pulled back to Mecatol Rex, rotating faster; the player who votes next glows
    - Action phase with the Turn tracker: the home system of the player whose turn it is */
-function mapFocus(tv){return null;try{if(typeof S==='undefined'||!S||!S.f)return null;
-  if(fxOn('cust')&&MAPFX.visit&&tv<MAPFX.visit.until)return{key:'cust',x:0,y:0,z:.85,sp:1.2,dur:5000,mode:'cust'};
-  if(fxOn('status')&&S.view==='action'&&S.stat)return{key:'status',x:0,y:0,z:'whole',sp:1,dur:5500,mode:'status'};
-  if(fxOn('agenda')&&S.view!=='action'&&S.step>=3&&S.f.length){const v=mapVoter(),tk=mapAgTarget();
-   if(tk>=0){const p=tk?MAPPOS[tk-1]:[0,0];return{key:'ag:'+tk,x:p[0],y:p[1],z:tk?1:.9,sp:1.5,dur:5500,mode:'agenda',gk:tk,gcol:'#ffffff',gw:1}}
-   const k=v>=0?mapSlotOf(v):-1;if(k>0){const p=MAPPOS[k-1];return{key:'av:'+k,x:p[0],y:p[1],z:1,sp:1.5,dur:5500,mode:'agenda',gk:k,gcol:pcol(v)}}
-   return{key:'agenda',x:0,y:0,z:.62,sp:1.5,dur:5500,mode:'agenda'}}
-  if(!S.trk||S.view!=='action'||!(S.ta>=0))return null;
+function mapFocus(tv){try{if(typeof S==='undefined'||!S||!S.f)return null;
+  /* agenda phase: the camera rests on Mecatol Rex; Elect Planet moves it to the leading planet */
+  if(S.view!=='action'&&S.step>=3&&S.f.length){let tk=0;try{const t=S.ag&&S.ag.e;if(t==='Planet'||t==='Non-home, non-Rex planet'){const q=mapAgTarget();if(q>0)tk=q}}catch(e){}
+   const p=tk?MAPPOS[tk-1]:[0,0];return{key:'ag:'+tk,x:p[0],y:p[1],z:1,sp:1,dur:5500,mode:'agenda'}}
+  /* Turn follow: the camera flies to the home system of the player whose turn starts and keeps circling it */
+  if(TH.cm!=='follow'||!S.trk||S.view!=='action'||!(S.ta>=0))return null;
   const fi=S.f[S.ta];if(!(fi>=0)||!F[fi])return null;let k=F[fi][1];try{k=fvKey(fi,k)}catch(e){}
-  const sl=MAPSLOT[S.ta],pl=(sl,key)=>{const p=MAPPOS[sl-1];return{key,x:p[0],y:p[1],z:1,sp:1.7,dur:6500,mode:'player',gk:sl,gcol:pcol(S.ta)}};
+  const sl=MAPSLOT[S.ta],pl=(sl,key)=>{const p=MAPPOS[sl-1];return{key,x:p[0],y:p[1],z:1,sp:1.7,dur:6500,mode:'player'}};
   if(sl>0)return pl(sl,MAPL[sl]+':'+sl);
   let L=MAPHOME[k]||[];if(k==='Keleres'){const own=new Set(S.f.map((y,j)=>j===S.ta?0:mapHomeOf(j)));L=[mapHomeOf(S.ta)].concat(KEL_OPT.map(o=>MAPHOME1[o]).filter(n=>!own.has(n)))}if(!L.length)return null;
   for(const n of L){const i=MAPL.indexOf(n,1);if(i>0)return pl(i,n)}}catch(e){}return null}
@@ -3011,7 +3011,7 @@ function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=B
  const dt=dtr*C.run;C.tv+=dt;const tv=C.tv;
  /* the Custodians Token was just taken: visit Mecatol Rex */
  try{const hc=S.hold?S.hold[2]:null;if(MAPFX.cust===undefined)MAPFX.cust=hc;else if(hc!==MAPFX.cust){if(hc>=0&&MAPFX.cust==null&&!still){MAPFX.visit={t0:tv,until:tv+12800,col:pcol(hc),sk:mapSlotOf(hc)};if(fxOn('cust')){const cc=pcol(hc);mapFxPush({k:0,t0:tv+7000,col:cc,type:'ring',dur:2600});mapFxPush({k:0,t0:tv+8200,col:cc,type:'ring',dur:2600})}};MAPFX.cust=hc}}catch(e){}
- const trav=fxOn('travel'),fo=(still||trav)?null:mapFocus(tv),key=fo?fo.key:0,kk=Math.min(1,dt/1500);
+ const trav=fxOn('travel'),fo=still?null:mapFocus(tv),key=fo?fo.key:0,kk=Math.min(1,dt/1500);
  /* ambient motion: rotation and drift run faster in a player's turn (3x) and in the agenda phase (2x) */
  const SPM=(MAPSPD[TH.sp==null?1:TH.sp]||MAPSPD[1])[1];C.sp+=((fo?fo.sp/SPM:1)-C.sp)*kk;C.da+=((fo&&fo.mode==='player'?.16:.25)-C.da)*kk;C.ph+=dt*C.sp;const ang=trav?Math.sin(C.ph*3e-6)*.12:0;
  const zt=fo?(fo.z==='whole'?mapZWhole(w,h,R0):fo.z):1;
