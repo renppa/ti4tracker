@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.17</title>
+<title>TIT 2.18</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3010,7 +3010,20 @@ function bgfxDraw(t){const x=BGFX.cx;if(!x)return;const w=BGFX.w,h=BGFX.h,d=BGFX
   let g=x.createRadialGradient(cx,cy,R*.97,cx,cy,R*1.07);g.addColorStop(0,'rgba(90,160,255,.45)');g.addColorStop(.35,'rgba(90,160,255,.12)');g.addColorStop(1,'rgba(90,160,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h);
   x.fillStyle='#04060f';x.beginPath();x.arc(cx,cy,R,0,6.283);x.fill();
   g=x.createRadialGradient(cx,cy,R*.9,cx,cy,R);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(60,110,200,.18)');x.fillStyle=g;x.beginPath();x.arc(cx,cy,R,0,6.283);x.fill()}
- else if(m==='map'){bgMapDraw(t)}}
+ else if(m==='map'){bgMapDraw(t)}
+ try{if(!String(TH.ms||'').trim())spShDraw(x,w,h,t)}catch(e){}}
+/* no map string: the same four ships drift slowly (and very small) through the background space */
+var SPSH={a:[],t:0};
+function spShNew(s,w,h,mid){const E=.62*Math.hypot(w,h),a=Math.random()*6.283,b=a+Math.PI+(Math.random()-.5)*1.3,cx=w/2,cy=h/2,sx=cx+Math.cos(a)*E,sy=cy+Math.sin(a)*E,ex=cx+Math.cos(b)*E,ey=cy+Math.sin(b)*E,dx=ex-sx,dy=ey-sy,L=Math.hypot(dx,dy);
+ s.hd=Math.atan2(dy,dx);s.vx=dx/L;s.vy=dy/L;s.L=L;s.d=mid?Math.random()*L:0;s.sx=sx;s.sy=sy;s.sp=L/(55+Math.random()*60);s.sz=.026+Math.random()*.02;s.img=Math.floor(Math.random()*4);s.wait=mid?0:2+Math.random()*10}
+function spShDraw(x,w,h,t){if(typeof SHIPIMG==='undefined')return;const N=innerWidth<720?3:5;
+ if(SPSH.a.length!==N){SPSH.a=[];for(let k=0;k<N;k++){const s={};spShNew(s,w,h,true);s.img=k%4;SPSH.a.push(s)}SPSH.t=t}
+ const dt=Math.min(.1,Math.max(0,(t-SPSH.t)/1000));SPSH.t=t;const still=bgStill(),m=Math.min(w,h);
+ for(const s of SPSH.a){
+  if(!still){if(s.wait>0){s.wait-=dt;continue}s.d+=s.sp*dt;if(s.d>s.L){spShNew(s,w,h,false);continue}}
+  const im=SHIPIMG[s.img];if(!im||!im.complete||!im.naturalWidth)continue;
+  const px=s.sx+s.vx*s.d,py=s.sy+s.vy*s.d,wd=m*s.sz,ht=wd*im.naturalHeight/im.naturalWidth;
+  x.save();x.globalAlpha=.85;x.translate(px,py);x.rotate(s.hd+3*Math.PI/4);x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=wd*.12;x.drawImage(im,-wd/2,-ht/2,wd,ht);x.restore()}}
 function bgfxLoop(ts){BGFX.id=requestAnimationFrame(bgfxLoop);if(document.hidden||ts-BGFX.last<(BGFX.mode==='map'?0:33))return;BGFX.last=ts;bgfxDraw(ts)}
 function bgfxSet(m){if(!m){if(BGFX.id)cancelAnimationFrame(BGFX.id);BGFX.id=null;BGFX.mode=null;if(BGFX.cv){BGFX.cv.remove();BGFX.cv=null;BGFX.cx=null}document.body.classList.remove('bga','bgmap');return}
  if(!BGFX.cv){const c=document.createElement('canvas');c.id='bgfx';document.body.insertBefore(c,document.body.firstChild);BGFX.cv=c;BGFX.cx=c.getContext('2d')}
