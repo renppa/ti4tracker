@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.18</title>
+<title>TIT 2.19</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3215,7 +3215,7 @@ function mapDrawFx(x,R,tv,fo,C){const pos=k=>k?MAPPOS[k-1]:[0,0];
     if(p.type==='ring'){const e=1-Math.pow(1-f,2);mapHexPath(x,q[0]*R,q[1]*R,R*(.97+e*1.9));x.lineWidth=R*.05*(1-.5*f);x.strokeStyle=p.col;x.globalAlpha=(1-f)*.25;x.lineWidth*=2.6;x.stroke();x.lineWidth/=2.6;x.globalAlpha=(1-f)*.9;x.stroke();x.globalAlpha=1}
     else{mapHexPath(x,q[0]*R,q[1]*R,R*.97);x.fillStyle=p.col;x.globalAlpha=(1-f)*(1-f)*.6;x.fill();x.globalAlpha=1;outline(p.k,p.col,1-f,.06,.18)}
     return true})}
-function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d,R0=Math.hypot(w,h)/2/3.9,s=1.012,C=MAPCAM,still=bgStill();
+function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();if(!String(TH.ms||'').trim())return; /* no map string: draw nothing (not even Mecatol Rex) */const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d,R0=Math.hypot(w,h)/2/3.9,s=1.012,C=MAPCAM,still=bgStill();
  /* virtual clock: stops while the game / round time is paused */
  const dtr=Math.min(100,Math.max(0,t-(C.lt||t)));C.lt=t;let paused=false;try{paused=fxOn('pause')&&!fxOn('travel')&&!!(S&&(S.gp||(S.view==='action'&&S.ap&&S.ap.state==='paused')))}catch(e){}
  C.run+=((paused?0:1)-C.run)*Math.min(1,dtr/600);C.pd+=((paused?1:0)-C.pd)*Math.min(1,dtr/700);
