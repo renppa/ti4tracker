@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.70</title>
+<title>TIT 2.71</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3666,7 +3666,9 @@ const CHIPF={Arborec:'arborec',Argent:'argent',Letnev:'letnev',Saar:'saar',Keler
 function ocSlug(n){const z=String(n).toLowerCase().replace(/'/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');return z==='mine-rare-metals'?'mine-rare-minerals':z}
 function ocHasImg(k){if(PO[k])return true;if(k>=1000){const x=S.xo&&S.xo[k-1000];return !!(x&&SECRET_OBJECTIVES.includes(x.n))}return false}
 function ocChip(x){let f=null;try{f=CHIPF[fvKey(x,F[x][1])]}catch(e){}return f?`<img class="cpi" src="tokens/chips/${f}.png" alt="" draggable="false">`:`<span class="cpf">${flgX(x,'fl-chip')}</span>`}
-function ocCardImg(o,n){const q=poG(o.k),nm=esc(q[0]);return `<div class="oc ocI s${q[1]}${o.lk?' lk':''}"><img class="ocim" src="cards/${ocSlug(q[0])}.jpg" alt="${nm}" title="${nm} · ${q[1]} VP · ${o.s.length}/${n}" draggable="false">${o.lk?`<button class="lkb" title="Locked (red tape) – click to unlock" aria-label="Locked – click to unlock" onclick="rtUnlock(${o.k})"></button>`:''}<div class="ocx">${S.f.map((x,i)=>{if(!(x>=0))return'';const on=o.s.includes(i);return `<button class="cpb ${on?'on':''}" style="--fc:${pcol(i)}" title="${esc(fvName(i))}${on?' – scored':''}" aria-label="${esc(fvName(i))}" onclick="togScore(${o.k},${i})">${ocChip(x)}</button>`}).join('')}</div></div>`}
+function ocCardImg(o,n){const q=poG(o.k),nm=esc(q[0]),pl=S.f.map((x,i)=>({x,i})).filter(p=>p.x>=0),N=pl.length||1;
+ const btn=(p,cls)=>`<button class="cpb ${cls}" style="--fc:${pcol(p.i)}" title="${esc(fvName(p.i))}${o.s.includes(p.i)?' – scored':''}" aria-label="${esc(fvName(p.i))}" onclick="togScore(${o.k},${p.i})">${ocChip(p.x)}</button>`;
+ return `<div class="oc ocI s${q[1]}${o.lk?' lk':''}" style="--n:${N}"><img class="ocim" src="cards/${ocSlug(q[0])}.jpg" alt="${nm}" title="${nm} · ${q[1]} VP · ${o.s.length}/${n}" draggable="false">${o.lk?`<button class="lkb" title="Locked (red tape) – click to unlock" aria-label="Locked – click to unlock" onclick="rtUnlock(${o.k})"></button>`:''}<div class="ocx">${pl.map(p=>btn(p,o.s.includes(p.i)?'gone':'')).join('')}</div><div class="ocy">${pl.map((p,k)=>o.s.includes(p.i)?btn(p,'on').replace('class="cpb on"',`class="cpb on" data-k="${k}"`).replace('style="','style="--k:'+k+';'):'').join('')}</div></div>`}
 function ocCard(o,n){if(ocHasImg(o.k)&&TH.oc!=='boxes')return ocCardImg(o,n);const q=poG(o.k);return `<div class="oc s${q[1]}${o.lk?' lk':''}"><div class="och"><span class="stg">${q[3]?(/^Secret/i.test(q[3])?`<img class="stgi" src="${STGI.s}" alt="Secret" title="Secret objective" draggable="false"> ${esc(q[3].replace(/^Secret\s*/i,'').replace(/\s*objective\s*$/i,''))}`:esc(q[3])):`<img class="stgi" src="${STGI[q[1]==1?1:2]}" alt="Stage ${q[1]==1?'I':'II'}" title="Stage ${q[1]==1?'I':'II'}" draggable="false">`}</span><span class="cnt">${q[1]} VP · ${o.s.length}/${n}</span></div>${o.lk?`<button class="lkb" title="Locked (red tape) – click to unlock" aria-label="Locked – click to unlock" onclick="rtUnlock(${o.k})"></button>`:''}<div class="ocn">${esc(q[0])}</div><div class="ocr">${esc(q[2])}</div>${`<div class="ocs">${S.f.map((x,i)=>{const on=o.s.includes(i);return `<button class="pch ${on?'on':''}" style="--fc:${pcol(i)};--ik:${inkOn(pcol(i))}" title="${esc(fvName(i))}" aria-label="${esc(fvName(i))}" onclick="togScore(${o.k},${i})">${flgX(x,'fl-chip')}</button>`}).join('')}</div>`}</div>`}
 function ttNextId(){if(!S||S.ta<0)return -1;const o=tmOrder();if(!o.length)return -1;const k=o.indexOf(S.ta);for(let j=1;j<=o.length;j++){const q=o[(k+j+o.length)%o.length];if(q!==S.ta&&!tmPassed(q))return q}return -1}
 function ttPt(i){const x=S.f[i];if(!(x>=0&&F[x]))return'';const k=F[x][1],p=FPORT[k];return p?';--pt:url('+p+')':''}
@@ -3873,14 +3875,17 @@ function stObj(){const O=(S.obj||[]).filter(o=>poG(o.k));
 @media(max-width:900px){.sbn b{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}}
 
 /* ---- Objective cards with original card images and faction chips tucked under the card ---- */
-.og .oc.ocI{padding:0 2.7rem 0 0!important;gap:0!important;overflow:visible!important;background:none!important;border:0!important;border-radius:0!important;position:relative;display:block;min-width:0;width:15.7rem;height:auto;justify-self:start}
+.og .oc.ocI{--ch:19.5rem;--th:min(2.93rem,calc(17.2rem / var(--n)));padding:0 2.7rem 0 0!important;gap:0!important;overflow:visible!important;background:none!important;border:0!important;border-radius:0!important;position:relative;display:block;min-width:0;width:15.7rem;height:auto;justify-self:start}
 .oc.ocI .ocim{display:block;width:100%;height:auto;aspect-ratio:2/3;border-radius:.7rem;position:relative;z-index:2;box-shadow:0 .4rem 1rem #000a;user-select:none}
 .oc.ocI .ocx{position:absolute;right:0;top:0;bottom:0;width:2.7rem;display:flex;flex-direction:column;justify-content:space-between;align-items:center;z-index:1;visibility:visible!important;pointer-events:auto!important}
 .oc.ocI .cpb{all:unset;box-sizing:border-box;flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
-.oc.ocI .cpi,.oc.ocI .cpf{display:block;height:88%;width:auto;max-width:2.3rem;object-fit:contain;transform:translateX(-52%);filter:grayscale(1) brightness(.5);transition:transform .35s cubic-bezier(.3,1.4,.5,1),filter .3s;user-select:none}
-.oc.ocI .cpf{aspect-ratio:127/244;display:flex;align-items:center;justify-content:center;background:#2a2459;border-radius:.4rem;height:auto;width:1.9rem;padding:.2rem}
+.oc.ocI .cpi,.oc.ocI .cpf{display:block;height:var(--th);width:auto;object-fit:contain;transform:translateX(-52%);filter:grayscale(1) brightness(.5);transition:transform .35s cubic-bezier(.3,1.4,.5,1),filter .3s;user-select:none}
+.oc.ocI .cpf{aspect-ratio:127/244;display:flex;align-items:center;justify-content:center;background:#2a2459;border-radius:.4rem;height:var(--th);width:calc(var(--th)*.52);padding:.15rem;box-sizing:border-box}
 .oc.ocI .cpb:hover .cpi,.oc.ocI .cpb:hover .cpf{transform:translateX(-30%)}
-.oc.ocI .cpb.on .cpi,.oc.ocI .cpb.on .cpf{transform:translateX(0);filter:drop-shadow(0 .2rem .25rem #000b)}
+.oc.ocI .cpb.gone{visibility:hidden}
+.oc.ocI .ocy{position:absolute;left:0;top:0;width:calc(100% - 2.7rem);height:var(--ch);z-index:3;pointer-events:none}
+.oc.ocI .ocy .cpb{position:absolute;flex:none;width:calc(var(--th)*.52);height:var(--th);pointer-events:auto;left:calc(50% + (var(--k) - (var(--n) - 1)/2) * min(calc(var(--th)*.52 + .25rem), calc(80% / var(--n))));top:61%;transform:translateX(-50%)}
+.oc.ocI .ocy .cpi,.oc.ocI .ocy .cpf{transform:none!important;filter:drop-shadow(0 .15rem .2rem #000c)}
 .oc.ocI .cpb:focus-visible{outline:.14rem solid var(--fc);outline-offset:-.1rem}
 .oc.ocI .rm{position:absolute;top:.4rem;right:3.1rem;z-index:4}
 .oc.ocI.lk .ocim{opacity:.45}
@@ -3892,5 +3897,6 @@ function stObj(){const O=(S.obj||[]).filter(o=>poG(o.k));
 .objs .og{grid-template-columns:repeat(auto-fill,15.7rem)!important;justify-content:start!important;align-items:start!important;gap:1rem .8rem!important}
 .objs .og .empty{grid-column:1/-1}
 .objs .og .oc.ocL{width:auto;grid-column:auto}
+.oc.ocI.lk .ocy{visibility:hidden}
 </style>
 </body></html>
