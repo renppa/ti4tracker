@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.23</title>
+<title>TIT 2.24</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3059,7 +3059,7 @@ function mapStat(){const e=document.getElementById('mapst');if(!e)return;const p
  if(bad)h+=' · <span style="color:#ff9d92">'+bad+' image'+(bad>1?'s':'')+' not found in '+esc(MAPDIR)+'</span>';e.innerHTML=h}
 function mapShowBg(){const k=THBG.findIndex(b=>b[4]==='map');if(k<0||TH.bg===k)return;TH.bg=k;thApply();const g=document.querySelector('#thm .thg');if(g)g.querySelectorAll('.tho').forEach((b,i)=>b.classList.toggle('on',i===k))}
 var MAPT=0;
-const mapLocked=()=>{try{return !!(S&&S.step>=3)}catch(e){return false}};
+const mapLocked=()=>false;/* the map string can be edited at any time, also during the game */
 function mapType(v){if(mapLocked())return;TH.ms=String(v).slice(0,600);thSave();mapSet();try{mapFxVis()}catch(e){}if(TH.ms.trim()){clearTimeout(MAPT);MAPT=setTimeout(mapShowBg,350)}}
 function mapClear(){if(mapLocked())return;TH.ms='';thSave();try{mapFxVis()}catch(e){}const t=document.getElementById('mapin');if(t){t.value='';t.focus()}mapSet()}
 /* Home system tile of each faction (verified from the emblem in the tile's bottom-left corner) */
