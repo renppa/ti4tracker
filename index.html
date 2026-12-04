@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.84</title>
+<title>TIT 2.86</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1038,6 +1038,7 @@ button:not(:disabled):active{scale:.96}
 /* ===== Action phase turn order: card look, arrows, turn-change animation ===== */
 .dots .dr.to{align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center}
 .dots .dr.to .toc{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;border:.12rem solid color-mix(in srgb,var(--fc) 55%,transparent)!important;border-left-width:.38rem!important;border-radius:.9rem!important;padding:.3rem .85rem .3rem .6rem!important;box-shadow:inset 0 0 1.4rem -.9rem var(--fc)!important;outline:0!important;transition:opacity .3s,transform .3s,box-shadow .3s,filter .3s}
+.dots .dr.to .dl{display:none}
 .dots .dr.to .toc .tcimg{border-radius:.3rem}
 .dots .dr.to .toc::before{content:none}
 .dots .dr.to .toc.dn{opacity:.45;filter:grayscale(.55)}
@@ -1353,7 +1354,13 @@ function voChips(){const o=voteOrder(),sp=spIdx();let nx=false;
   if(nov)cls='no';else if(dn)cls='dn';else if(v&&!nx){cls='nx';nx=true}
   return `<span class="vdc ${cls}" style="--fc:${pcol(i)}" title="${esc(fvName(i))}${i===sp?' (Speaker)':''}${nov?' – cannot vote':dn?' – voted':''}"><b class="vn">${k+1}</b>${src?`<img class="flg" src="${src}" alt="" draggable="false">`:'<span class="vdot"></span>'}<span class="vnm">${esc(nmGet(i)||fvShort(i))}</span>${i===sp?'<em class="vsp">Speaker</em>':''}${dn?'<span class="vck">✓</span>':nov?'<span class="vck">✕</span>':''}</span>`}).join('')}
 function refreshVO(){const e=$('voC');if(e)e.innerHTML=voChips()}
-function updDots(){try{ttDraw()}catch(e){}if(S.step<3){$('dots').innerHTML='';return}if(S.view==='action'){$('dots').innerHTML=turnOrder();try{ttNextTouch()}catch(e){}return}const o=voteOrder();
+function toCenter(){const d=document.getElementById('dots');if(!d)return;const t=d.querySelector('.dr.to');if(!t)return;t.style.transform='';
+ const tp=d.parentElement;if(!tp||innerWidth<=720)return;const cs=t.querySelectorAll('.toc');if(!cs.length)return;
+ const zf=(tp.offsetWidth>0?tp.getBoundingClientRect().width/tp.offsetWidth:1)||1,dr=d.getBoundingClientRect(),pr=tp.getBoundingClientRect(),a=cs[0].getBoundingClientRect(),z=cs[cs.length-1].getBoundingClientRect();
+ if(Math.abs(a.top-z.top)>8)return;
+ let sh=(pr.left+pr.width/2)-((a.left+z.right)/2);sh=Math.max(dr.left-a.left,Math.min(dr.right-z.right,sh));t.style.transform='translateX('+(sh/zf)+'px)'}
+window.addEventListener('resize',()=>{try{toCenter()}catch(e){}});
+function updDots(){try{ttDraw()}catch(e){}if(S.step<3){$('dots').innerHTML='';return}if(S.view==='action'){$('dots').innerHTML=turnOrder();try{ttNextTouch()}catch(e){}try{toCenter();requestAnimationFrame(()=>{try{toCenter()}catch(e){}});setTimeout(()=>{try{toCenter()}catch(e){}},400);setTimeout(()=>{try{toCenter()}catch(e){}},1800)}catch(e){}return}const o=voteOrder();
  let h='';
  $('dots').innerHTML=h}
 function spkVoteRow(){return `<div class="spkrow"><label for="spk4">Speaker</label><select id="spk4" onchange="setVoteSpeaker(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>x>=0?`<option value="${i}" ${spIdx()===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`:'').join('')}</select>${vdOn()?'':agInfoItems()}</div>`}
@@ -2059,7 +2066,7 @@ function scTog(c,e){
  if(S.view!=='action'||S.stat||!S.sc||!S.f.length||(S.sT&&S.sT.open))return;if([...document.querySelectorAll('.mo,.smo')].some(m=>getComputedStyle(m).display!=='none'))return;
  const L=S.sc.find(l=>l&&l.includes(c));if(!L)return;S.cs=S.cs||{};const cur=S.cs[c]||0,oth=L.filter(x=>x!==c);
  /* a player with two strategy cards can only PASS once both are played: until then it just toggles crossed-out */
- S.cs[c]=cur===0?1:cur===1?((oth.length&&(oth.some(x=>!S.cs[x])||oth.some(x=>S.cs[x]===2)))?0:2):0;if(cur===0&&S.cs[c]===1){scShow(c);try{mapFxCard(c)}catch(e){}}if(e)e.preventDefault();renderAction()}
+ S.cs[c]=cur===0?1:cur===1?((oth.length&&(oth.some(x=>!S.cs[x])||oth.some(x=>S.cs[x]===2)))?0:2):0;if(cur===0&&S.cs[c]===1){scShow(c);try{mapFxCard(c)}catch(e){}try{scAnnounce(c)}catch(e){}}if(e)e.preventDefault();renderAction()}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!/^[1-8]$/.test(e.key))return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;scTog(+e.key-1,e)});
 const stMs=()=>S.sT.acc+(S.sT.run?Date.now()-S.sT.t0:0);
 function stFreeze(){const t=S.sT;if(t.run){t.acc+=Date.now()-t.t0;t.run=false}}
@@ -3007,7 +3014,7 @@ function foTog(k){const i=FO.indexOf(k);if(i>=0)FO.splice(i,1);else if(FO.length
 function foGo(skip){const m=$('fom');if(m)m.style.display='none';if(!skip)FO.forEach(k=>{if(!S.obj.some(o=>o.k===k)){S.obj.push({k,s:[]})}});FO=[];newStrategy(true)}
 /* ===== ZOOM ===== */
 var ZM=(Math.min(screen.width||9999,innerWidth)<=900?100:70);try{ZM=parseInt(localStorage.getItem('tiZoomV2'))||ZM}catch(e){}
-function zoomSet(z){ZM=Math.max(50,Math.min(150,Math.round(z/5)*5));document.documentElement.style.zoom=ZM/100;document.documentElement.style.setProperty('--zm',ZM/100);try{vpTrAlign();requestAnimationFrame(()=>{try{vpTrAlign()}catch(e){}})}catch(e){}try{localStorage.setItem('tiZoomV2',ZM)}catch(e){}const b=$('zoomv');if(b)b.textContent=ZM+'%'}
+function zoomSet(z){ZM=Math.max(50,Math.min(150,Math.round(z/5)*5));document.documentElement.style.zoom=ZM/100;document.documentElement.style.setProperty('--zm',ZM/100);try{toCenter();requestAnimationFrame(()=>{try{toCenter()}catch(e){}})}catch(e){}try{vpTrAlign();requestAnimationFrame(()=>{try{vpTrAlign()}catch(e){}})}catch(e){}try{localStorage.setItem('tiZoomV2',ZM)}catch(e){}const b=$('zoomv');if(b)b.textContent=ZM+'%'}
 function zoomBy(d){zoomSet(ZM+d)}
 zoomSet(ZM);
 
@@ -3765,8 +3772,17 @@ function ttSound(id){id=id||ttPref();if(id==='off')return;try{const AC=window.Au
  else if(id==='android'){tone(1568,0,.5,'sine',.24);tone(2093,.12,.8,'sine',.2);tone(3136,.12,.35,'sine',.05)}
  else if(id==='arp'){[523,659,784,1047].forEach((f,k)=>tone(f,k*.09,.3,'square',.1))}
  else{tone(784,0,.65,'sine',.28);tone(1047,.15,.65,'sine',.28)}}catch(e){}}
+const SC_FI=['Johtajuus','Diplomatia','Politiikka','Rakentaminen','Kauppa','Sodankäynti','Teknologia','Keisarillinen'];
+function scSayOn(){try{return localStorage.getItem('tiScSay')!=='0'}catch(e){return true}}
+function scSound(){if(ttPref()==='off')return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!TTAC)TTAC=new AC();if(TTAC.state==='suspended')TTAC.resume();const t0=TTAC.currentTime+.02;
+ [[392,0],[587,.11]].forEach(([f,d])=>{const o=TTAC.createOscillator(),g=TTAC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(.3,t0+d+.012);g.gain.exponentialRampToValueAtTime(.0005,t0+d+.4);o.connect(g);g.connect(TTAC.destination);o.start(t0+d);o.stop(t0+d+.45)})}catch(e){}}
+function scSpeak(c,force){try{if(!force&&!(ttVoiceOn()&&scSayOn()))return;if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;const fi=ttEff()==='fi',nm=STRATEGY_CARDS[c]?STRATEGY_CARDS[c][0]:'';if(!nm)return;
+ const say=()=>{const u=new SpeechSynthesisUtterance(fi?(SC_FI[c]||nm)+' pelattu.':nm+' played.');const v=ttVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=fi?'fi-FI':'en-US';u.rate=.92;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)};
+ if(!force&&ttPref()!=='off')setTimeout(say,450);else say()}catch(e){}}
+function scAnnounce(c){scSound();scSpeak(c)}
+function taScSay(){try{localStorage.setItem('tiScSay',scSayOn()?'0':'1')}catch(e){}taDraw();if(scSayOn())scSpeak(0,true)}
 function taOpen(){if(!S||!S.trk)return;let m=document.getElementById('tam');if(!m){m=document.createElement('div');m.id='tam';m.className='mo';m.onclick=e=>{if(e.target===m)taClose()};document.body.appendChild(m)}m.style.display='flex';taDraw()}
-function taDraw(){const m=document.getElementById('tam');if(!m)return;const cur=ttPref();m.innerHTML=`<div class="mb tamb"><h3>Turn audio</h3><div class="tal">${TT_SND.map(([id,n])=>`<button type="button" class="tao${id===cur?' on':''}" onclick="taPick('${id}')">${n}</button>`).join('')}</div><div class="tav"><span>Announce turn aloud<small>${ttLang()==='fi'?'esim. "Punaisen vuoro"':'e.g. "Red\'s turn"'}</small></span><button type="button" class="tao${ttVoiceOn()?' on':''}" onclick="taVoice()">${ttVoiceOn()?'On':'Off'}</button></div>${ttVoiceOn()?`<div class="tav tavs"><span>Announce by<small>${ttBy()==='faction'?'Faction name, in English':'Player colour'}</small></span><span class="tlg"><button type="button" class="tao${ttBy()==='color'?' on':''}" onclick="taBy('color')">Colour</button><button type="button" class="tao${ttBy()==='faction'?' on':''}" onclick="taBy('faction')">Faction</button></span></div>`+(ttBy()==='faction'?'':`<div class="tav tavs"><span>Language</span><span class="tlg"><button type="button" class="tao${ttLang()==='fi'?' on':''}" onclick="taLang('fi')">Suomi</button><button type="button" class="tao${ttLang()==='en'?' on':''}" onclick="taLang('en')">English</button></span></div>`)+ttVoicePick():''}<div class="act"><button class="go" onclick="taClose()">Close</button></div></div>`}
+function taDraw(){const m=document.getElementById('tam');if(!m)return;const cur=ttPref();m.innerHTML=`<div class="mb tamb"><h3>Turn audio</h3><div class="tal">${TT_SND.map(([id,n])=>`<button type="button" class="tao${id===cur?' on':''}" onclick="taPick('${id}')">${n}</button>`).join('')}</div><div class="tav"><span>Announce turn aloud<small>${ttLang()==='fi'?'esim. "Punaisen vuoro"':'e.g. "Red\'s turn"'}</small></span><button type="button" class="tao${ttVoiceOn()?' on':''}" onclick="taVoice()">${ttVoiceOn()?'On':'Off'}</button></div>${ttVoiceOn()?`<div class="tav tavs"><span>Announce strategy card played<small>${ttEff()==='fi'?'esim. "Johtajuus pelattu"':'e.g. "Leadership played"'} (the chime also plays when a sound is selected)</small></span><button type="button" class="tao${scSayOn()?' on':''}" onclick="taScSay()">${scSayOn()?'On':'Off'}</button></div>`:''}${ttVoiceOn()?`<div class="tav tavs"><span>Announce by<small>${ttBy()==='faction'?'Faction name, in English':'Player colour'}</small></span><span class="tlg"><button type="button" class="tao${ttBy()==='color'?' on':''}" onclick="taBy('color')">Colour</button><button type="button" class="tao${ttBy()==='faction'?' on':''}" onclick="taBy('faction')">Faction</button></span></div>`+(ttBy()==='faction'?'':`<div class="tav tavs"><span>Language</span><span class="tlg"><button type="button" class="tao${ttLang()==='fi'?' on':''}" onclick="taLang('fi')">Suomi</button><button type="button" class="tao${ttLang()==='en'?' on':''}" onclick="taLang('en')">English</button></span></div>`)+ttVoicePick():''}<div class="act"><button class="go" onclick="taClose()">Close</button></div></div>`}
 function ttVoicePick(){const L=ttVoices();let sel='';try{sel=localStorage.getItem(ttVKey())||''}catch(e){}const auto=ttVoice();
  if(!L.length)return `<div class="tav tavs"><span>Voice<small>No ${ttEff()==='fi'?'Finnish':'English'} voice found on this device</small></span></div>`;
  return `<div class="tav tavs"><span>Voice<small>${auto&&!sel?'Auto: '+esc(auto.name):'Pick the most natural-sounding one (look for Natural, Neural, Enhanced or Premium)'}</small></span><select onchange="taVoiceSel(this.value)"><option value="">Auto (best available)</option>${L.slice().sort((a,b)=>ttVScore(b)-ttVScore(a)).map(v=>`<option value="${esc(v.name)}"${v.name===sel?' selected':''}>${esc(v.name)}</option>`).join('')}</select></div>`}
