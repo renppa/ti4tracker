@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.24</title>
+<title>TIT 2.25</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1161,6 +1161,9 @@ body.bgmap .rdbar{min-width:7.5rem}
 .hlmap img.hl.sel{filter:drop-shadow(0 0 .25rem #ffd54a) drop-shadow(0 0 .6rem #ffd54a)}
 .hlmap img.c{opacity:.35}
 #hlm .hlb{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.8rem}
+
+.mapsvc{margin-top:.6rem}.mapsvh{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin-bottom:.3rem}
+.mapsvn{font-size:.9rem;color:var(--m)}.mapsvs{width:100%;max-width:100%}
 /* ===== PHONE OPTIMISATION (TIT 2.06) ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a,select,label,.tile,.sbr{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -2048,7 +2051,7 @@ function miDraw(){let m=$('mim');if(!m){m=document.createElement('div');m.id='mi
 function setSetupSpeaker(v){if(v===undefined||v===null||v==='')return;const k=+v,n=S.f.length;if(k<0||k>=n)return;if(k!==0){const rot=a=>Array.isArray(a)&&a.length===n?a.slice(k).concat(a.slice(0,k)):a;S.f=rot(S.f);S.pc=rot(S.pc);S.tech=rot(S.tech);S.xa=rot(S.xa);S.pa=rot(S.pa);S.mt=rot(S.mt);if(S.kc){const o={};Object.keys(S.kc).forEach(q=>{o[((+q)-k+n)%n]=S.kc[q]});S.kc=o}S.cur=0;S.cp=null}S.sp='0';go()}
 function setPlayers(n){if(S.n&&S.n!==n){S.obj=[];S.mp=[];S.hold=[null,null,null,null,null,null,null];S.hist=[];S.won=null;S.nm={}}S.n=n;S.xa=Array(n).fill(false);S.tech=Array(n).fill(0).map(()=>[]);S.f=Array(n).fill(-1);S.pc=Array(n).fill('');S.pa=[];S.cp=null;S.cur=0;try{mapAuto(n)}catch(e){}if(mapHL().length){S.step=2;hlOpen(()=>go());return}S.step=2;go()}
 function flagPicker(A){let c=S.n>=3&&S.n<=8?S.n:4;
- A.innerHTML=`<h2>How many players?</h2><div class="fpick" id="fpick" tabindex="0" role="slider" aria-label="Number of players" aria-valuemin="3" aria-valuemax="8" aria-valuenow="${c}"><div class="fpcount"><b id="fpn">${c}</b><span>players</span></div><div class="fprow">${[1,2,3,4,5,6,7,8].map(k=>`<i class="fl${k<=c?' on':''}" style="--i:${k}"></i>`).join('')}</div></div><div class="simplerow"><button type="button" id="trkS" class="trk${S.simple?' on':''}" aria-pressed="${S.simple?'true':'false'}" onclick="setMode('simple')"><span class="trkt"><b>Simple mode</b></span><span class="trks"><i></i></span></button><button type="button" id="trkT" class="trk${S.trk?' on':''}" aria-pressed="${S.trk?'true':'false'}" onclick="setTrk()"><span class="trkt"><b>Turn tracker</b></span><span class="trks"><i></i></span></button></div><div class="mapbox ms2"><label class="mapl" for="mapin2">Map string</label><div style="position:relative"><textarea id="mapin2" rows="3" spellcheck="false" autocomplete="off" oninput="mapType2(this.value)">${esc(TH.ms||'')}</textarea><button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear2()">✕</button></div><div class="maps" id="mapst2"></div></div>`;
+ A.innerHTML=`<h2>How many players?</h2><div class="fpick" id="fpick" tabindex="0" role="slider" aria-label="Number of players" aria-valuemin="3" aria-valuemax="8" aria-valuenow="${c}"><div class="fpcount"><b id="fpn">${c}</b><span>players</span></div><div class="fprow">${[1,2,3,4,5,6,7,8].map(k=>`<i class="fl${k<=c?' on':''}" style="--i:${k}"></i>`).join('')}</div></div><div class="simplerow"><button type="button" id="trkS" class="trk${S.simple?' on':''}" aria-pressed="${S.simple?'true':'false'}" onclick="setMode('simple')"><span class="trkt"><b>Simple mode</b></span><span class="trks"><i></i></span></button><button type="button" id="trkT" class="trk${S.trk?' on':''}" aria-pressed="${S.trk?'true':'false'}" onclick="setTrk()"><span class="trkt"><b>Turn tracker</b></span><span class="trks"><i></i></span></button></div><div class="mapbox ms2"><label class="mapl" for="mapin2">Map string</label><div style="position:relative"><textarea id="mapin2" rows="3" spellcheck="false" autocomplete="off" oninput="mapType2(this.value)">${esc(TH.ms||'')}</textarea><button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear2()">✕</button></div><div class="maps" id="mapst2"></div><div class="mapsvc" id="mapsv2"></div></div>`;
  const el=$('fpick'),fl=[...el.querySelectorAll('.fl')];
  const set=n=>{n=Math.max(3,Math.min(8,n));if(n===c)return;c=n;fl.forEach((f,k)=>f.classList.toggle('on',k<c));$('fpn').textContent=c;el.setAttribute('aria-valuenow',c);const b=$('fpn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')};
  const at=e=>{const r=el.getBoundingClientRect();set(3+Math.floor(Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width))*6))};
@@ -2931,7 +2934,7 @@ function thPickR(){const m=$('thm');if(!m)return;loadGF();
  <button class="ghost thst${TH.vt===0?'':' on'}" onclick="thVt(${TH.vt===0?1:0})" aria-pressed="${TH.vt===0?'false':'true'}" style="margin-top:.5rem"><span>🏁 Score track with faction tokens</span><span class="trks"><i></i></span></button>
  <div id="mfxsec"${mapHas()?'':' hidden'}><button class="ghost thst" onclick="mapFxOpen()" style="margin-top:.5rem"><span>🗺 Camera</span><span>›</span></button></div>
  <h4 class="tht">Background</h4><div class="thg">${THBG.map((b,i)=>opt(i)).join('')}</div>
- <div class="mapbox"><label class="mapl" for="mapin">Map string${mapLocked()?' (set at the start of the game only)':''}</label><textarea id="mapin" rows="3" spellcheck="false" autocomplete="off"${mapLocked()?' readonly title="The map string can only be set at the start of the game"':''} placeholder="Tile numbers from the inner ring to the outer ring, clockwise from the top. Tile 112 is always in the centre." oninput="mapType(this.value)">${esc(TH.ms||'')}</textarea>${mapLocked()?'':'<button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear()">✕</button>'}<div class="maps" id="mapst"></div></div>
+ <div class="mapbox"><label class="mapl" for="mapin">Map string${mapLocked()?' (set at the start of the game only)':''}</label><textarea id="mapin" rows="3" spellcheck="false" autocomplete="off"${mapLocked()?' readonly title="The map string can only be set at the start of the game"':''} placeholder="Tile numbers from the inner ring to the outer ring, clockwise from the top. Tile 112 is always in the centre." oninput="mapType(this.value)">${esc(TH.ms||'')}</textarea>${mapLocked()?'':'<button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear()">✕</button>'}<div class="maps" id="mapst"></div><div class="mapsvc" id="mapsv"></div></div>
  <h4 class="tht" id="thBxH">Boxes</h4><div class="thg">${THBX.map((b,i)=>bopt(i)).join('')}</div>
  <h4 class="tht">Font</h4><div class="thg">${FONTS.map((f,i)=>fopt(i)).join('')}</div></div>`;
  const mb=m.querySelector('.mb');mb.scrollTop=sc0;mapStat()}
@@ -3053,14 +3056,25 @@ function mapImg(n){let o=MAPIMG[n];if(o)return o;o=MAPIMG[n]=new Image();o.decod
 function mapFB(){const used=new Set(MAPSLOT.filter(k=>k>0));(S.elt||[]).forEach(t=>{const k=MAPL.indexOf(t,1);if(k>0)used.add(k)});S.f.forEach((x,i)=>{if(x>=0&&!(MAPSLOT[i]>0)&&S.mt&&S.mt[i]){const k=MAPL.indexOf(S.mt[i],1);if(k>0&&!used.has(k)){MAPSLOT[i]=k;used.add(k)}}});const cs=[19,22,25,28,31,34].filter(k=>!used.has(k)&&MAPL[k]>0);S.f.forEach((x,i)=>{if(x>=0&&!(MAPSLOT[i]>0)&&cs.length)MAPSLOT[i]=cs.shift()})}
 function mapSet(){const p=mapParse(TH.ms);MAPL=[MAPC].concat(p.a);MAPRT=[0].concat(p.rt);for(let i=1;i<37;i++)if(MAPL[i]==null)MAPL[i]=0;
  MAPSLOT=[];try{if(typeof S!=='undefined'&&S&&S.f){const ex=S.f.some((x,i)=>{const h=mapHomeOf(i);return h&&MAPL.indexOf(h,1)>0});if(ex){S.f.forEach((x,i)=>{let h=mapHomeOf(i),k=h?MAPL.indexOf(h,1):-1;if(k<0&&x>=0&&F[x]&&F[x][1]==='Keleres'){const own=new Set(S.f.map((y,j)=>j===i?0:mapHomeOf(j)));for(const o of KEL_OPT){const n=MAPHOME1[o];if(!own.has(n)&&MAPL.indexOf(n,1)>0){k=MAPL.indexOf(n,1);break}}}if(k>0)MAPSLOT[i]=k})}else{let pl=0;for(let i=1;i<37&&pl<S.f.length;i++){if(MAPL[i]===0&&i<=p.n){const h=mapHomeOf(pl);if(h){MAPL[i]=h;MAPSLOT[pl]=i}pl++}}}mapFB()}}catch(e){}MAPSIG=mapSig();MAPL.forEach(n=>{if(n>0)mapImg(n)});mapStat();if(BGFX.mode==='map'&&bgStill())bgfxDraw(0)}
-function mapStat(){const e=document.getElementById('mapst');if(!e)return;const p=mapParse(TH.ms);let bad=0;MAPL.forEach(n=>{const o=n>0&&MAPIMG[n];if(o&&o._bad)bad++});
+function mapStat(){const e=document.getElementById('mapst');if(!e)return;try{mapHFill()}catch(x){}const p=mapParse(TH.ms);let bad=0;MAPL.forEach(n=>{const o=n>0&&MAPIMG[n];if(o&&o._bad)bad++});
  let hm='';try{if(typeof S!=='undefined'&&S&&S.f&&S.f.length){const z=MAPL.slice(1).filter((n,i)=>n===0&&i<p.n).length;hm=' · homes: '+S.f.map((x,i)=>'P'+(i+1)+(MAPSLOT[i]?'→'+MAPL[MAPSLOT[i]]:'→–')).join(' ')+(MAPSLOT.length?'':' (no 0 slots in the string – camera uses tile numbers if found)')}}catch(e){}
  let h='<b>'+p.n+'</b> / 36 numbers · 0 = home system (filled automatically from the factions, in player order)'+(p.extra?' (+'+p.extra+' extra ignored)':'');if(p.note)h+=' · '+esc(p.note);h+=hm;
  if(bad)h+=' · <span style="color:#ff9d92">'+bad+' image'+(bad>1?'s':'')+' not found in '+esc(MAPDIR)+'</span>';e.innerHTML=h}
 function mapShowBg(){const k=THBG.findIndex(b=>b[4]==='map');if(k<0||TH.bg===k)return;TH.bg=k;thApply();const g=document.querySelector('#thm .thg');if(g)g.querySelectorAll('.tho').forEach((b,i)=>b.classList.toggle('on',i===k))}
 var MAPT=0;
 const mapLocked=()=>false;/* the map string can be edited at any time, also during the game */
-function mapType(v){if(mapLocked())return;TH.ms=String(v).slice(0,600);thSave();mapSet();try{mapFxVis()}catch(e){}if(TH.ms.trim()){clearTimeout(MAPT);MAPT=setTimeout(mapShowBg,350)}}
+function mapType(v){if(mapLocked())return;TH.ms=String(v).slice(0,600);thSave();mapSet();try{mapHSoon()}catch(e){}try{mapFxVis()}catch(e){}if(TH.ms.trim()){clearTimeout(MAPT);MAPT=setTimeout(mapShowBg,350)}}
+
+/* ===== MAP STRING HISTORY: remembered in this browser (localStorage tiMapHist) ===== */
+var MAPH={t:0};
+function mapHNorm(v){return String(v||'').trim().replace(/\s+/g,' ')}
+function mapHGet(){try{const a=JSON.parse(localStorage.getItem('tiMapHist')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.ms):[]}catch(e){return[]}}
+function mapHSoon(){clearTimeout(MAPH.t);MAPH.t=setTimeout(mapHSave,2500)}
+function mapHSave(){try{const ms=mapHNorm(TH.ms);if(ms.split(' ').filter(Boolean).length<6)return;let a=mapHGet();if(a[0]&&a[0].ms===ms)return;a=a.filter(x=>x.ms!==ms);a.unshift({at:new Date().toISOString(),ms:ms});localStorage.setItem('tiMapHist',JSON.stringify(a.slice(0,50)));mapHFill(1)}catch(e){}}
+function mapHFill(force){const a=mapHGet();document.querySelectorAll('.mapsvc').forEach(el=>{if(!force&&el.dataset.n===String(a.length)&&el.innerHTML)return;el.dataset.n=a.length;
+ if(!a.length){el.innerHTML='<div class="mapsvh">Previous maps</div><div class="mapsvn">No earlier maps on this device yet – every map string you type is remembered here automatically.</div>';return}
+ el.innerHTML='<label class="mapsvh" for="'+el.id+'s">Previous maps on this device ('+a.length+')</label><select id="'+el.id+'s" class="mapsvs" onchange="mapHPick(this)"><option value="">Choose an earlier map…</option>'+a.map((m,i)=>'<option value="'+i+'">'+esc(String(m.at||'').slice(0,10)+' · '+m.ms.split(' ').slice(0,6).join(' ')+'…')+'</option>').join('')+'</select>'})}
+function mapHPick(sel){const m=mapHGet()[+sel.value];if(!m)return;document.querySelectorAll('#mapin,#mapin2').forEach(t=>t.value=m.ms);if(document.getElementById('mapin2'))mapType2(m.ms);else mapType(m.ms);sel.value=''}
 function mapClear(){if(mapLocked())return;TH.ms='';thSave();try{mapFxVis()}catch(e){}const t=document.getElementById('mapin');if(t){t.value='';t.focus()}mapSet()}
 /* Home system tile of each faction (verified from the emblem in the tile's bottom-left corner) */
 const MAPHOME={'Sol':[1],'Mentak':[2],'Yin':[3],'Muaat':[4,81],'Arborec':[5],'L1Z1X':[6],'Winnu':[7],'Nekro':[8],'Naalu':[9],'Letnev':[10],'Saar':[11],'Jol-Nar':[12],'Sardakk':[13],'Xxcha':[14],'Yssaril':[15],'Hacan':[16],'Creuss':[17,51],'Mahact':[52],'Nomad':[53],'Cabal':[54],'Ul':[55],'Empyrean':[56],'Naaz-Rokha':[57],'Argent':[58],'Last Bastion':[92],'Ral Nel':[93],'Crimson':[94,118],'Deepwrought':[95],'Firmament':[96],'Obsidian':[96]};
@@ -3099,7 +3113,7 @@ function hlClose(){const m=document.getElementById('hlm');if(m)m.style.display='
 function mapAuto(n){S.mt=[];S.elt=[];const seats=mapSeats();if(!seats.length)return;
  for(let i=0;i<Math.min(n,seats.length);i++){const j=F.findIndex(f=>f[1]===seats[i].key);if(j<0)continue;S.f[i]=j;S.pc[i]=autoCol(j,i);S.pa=S.pa||[];S.pa[i]=true;S.mt[i]=seats[i].tile}
  S.cp=null;const e=S.f.findIndex(x=>x<0);S.cur=e>=0?e:0;if(e<0&&spIdx()<0)S.sp='0'}
-function mapStat2(){const e=document.getElementById('mapst2');if(e)e.innerHTML=''}
+function mapStat2(){try{mapHFill()}catch(x){}const e=document.getElementById('mapst2');if(e)e.innerHTML=''}
 
 
 function mapType2(v){mapType(v);mapStat2();const s=mapSeats();if(s.length>=3&&s.length<=8&&window.fpSet)window.fpSet(s.length)}
