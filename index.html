@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.61</title>
+<title>TIT 2.62</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1095,7 +1095,6 @@ button:not(:disabled):active{scale:.96}
 @keyframes xssb{50%{transform:translateX(-50%) scale(.92);opacity:.72}}
 body:has(#stm.xstb[style*="flex"]){background:#03020a!important}
 body:has(#stm.xstb[style*="flex"]) main,body:has(#stm.xstb[style*="flex"]) .logmodal{visibility:hidden}
-body:has(#stm.xstb:not(.xsout)[style*="flex"]) #bgfx{transform-origin:50% 78%;transform:perspective(230vh) rotateX(60deg) scale(2.3);-webkit-mask-image:linear-gradient(#0000 0,#000 26%);mask-image:linear-gradient(#0000 0,#000 26%);transition:transform 1.4s cubic-bezier(.3,.8,.2,1)}
 #bgfx{transition:transform 5s cubic-bezier(.4,0,.2,1)}
 .xsf{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 28%,#2a1f5c 0%,#0b0822 72%);overflow:hidden;z-index:61}
 .xstop{z-index:70;position:absolute;top:1.4vh;left:50%;transform:translateX(-50%);display:flex;gap:1.1vh;align-items:flex-start;max-width:96vw}
@@ -3072,9 +3071,8 @@ const BGRM=(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)'
 function bgStill(){return BGRM||!!TH.st}
 function bgfxSeed(){BGFX.gx=Array.from({length:BGFX.mode==='galaxy'?1700:0},()=>{const r=Math.pow(Math.random(),.8);return{arm:Math.floor(Math.random()*3),r,j:(Math.random()-.5)*.9*(.25+r),w:2e-5/(.25+r),b:.4+Math.random()*.6,s:1+Math.random()*1.4}});
  const n=Math.max(40,Math.round(BGFX.w*BGFX.h/(BGFX.mode==='stars'?7000:BGFX.mode==='warp'?9000:16000)));BGFX.st=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),z:.2+Math.random()*.8,p:Math.random()*6.28}))}
-function xsHi(){try{const m=document.getElementById('stm');return !!(m&&m.classList.contains('xstb')&&m.style.display==='flex')}catch(e){return false}}
-function xsRes(){const h=xsHi();if(BGFX.xh!==h){BGFX.xh=h;if(BGFX.cv&&BGFX.mode==='map')bgfxSize()}}
-function bgfxSize(){const c=BGFX.cv;if(!c)return;let d=Math.min(window.devicePixelRatio||1,innerWidth<720?(BGFX.mode==='map'?1.25:1):(BGFX.mode==='map'?2:1.5));const w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;if(BGFX.mode==='map'&&xsHi())d=Math.max(d,Math.min(2.2,4096/w));c.width=Math.round(w*d);c.height=Math.round(h*d);BGFX.w=c.width;BGFX.h=c.height;BGFX.d=d;bgfxSeed();if(bgStill())bgfxDraw(0)}
+function xsRes(){try{const o=xsOn();if(BGFX.xo!==o){BGFX.xo=o;if(bgStill()&&BGFX.mode==='map')bgfxDraw(0)}}catch(e){}}
+function bgfxSize(){const c=BGFX.cv;if(!c)return;let d=Math.min(window.devicePixelRatio||1,innerWidth<720?(BGFX.mode==='map'?1.25:1):(BGFX.mode==='map'?2:1.5));const w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);BGFX.w=c.width;BGFX.h=c.height;BGFX.d=d;bgfxSeed();if(bgStill())bgfxDraw(0)}
 function bgfxStars(t,k){const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d;for(const s of BGFX.st){const px=((s.x+t*s.z*1.1e-5)%1)*w,py=((s.y+t*s.z*.5e-5)%1)*h,a=Math.min(1,k*(.4+.6*s.z)*(.7+.3*Math.sin(t*.0007+s.p)));x.fillStyle='rgba(215,222,255,'+a.toFixed(3)+')';x.beginPath();x.arc(px,py,(.7+1.5*s.z)*d,0,6.283);x.fill()}}
 var BGSH=[],BGNX=0;
 function bgfxShoot(t,gap,rnd,k){if(bgStill())return;const w=BGFX.w,h=BGFX.h,d=BGFX.d,x=BGFX.cx;
@@ -3455,11 +3453,17 @@ function mapTileFx(x,n,px,py,R,tv){const ty=MAPAN[n];if(!ty)return;const o=MAPTF
   x.globalAlpha=.14+.1*pu;x.lineWidth=Math.max(1,RR*.014);x.strokeStyle='rgb('+col.join(',')+')';x.beginPath();x.arc(cx,cy,rr*(1+.12*pu),0,6.283);x.stroke();
   x.globalAlpha=1;x.globalCompositeOperation='source-over'}
  x.restore()}
-var XSZ=1;function xsOn(){try{const m=document.getElementById('stm');return !!(m&&m.classList.contains('xstb')&&!m.classList.contains('xsout')&&m.style.display==='flex')}catch(e){return false}}
-function xsOut(){try{const m=document.getElementById('stm');return !!(m&&m.classList.contains('xsout')&&m.style.display==='flex')}catch(e){return false}}
-function xsFirst(){let b=-1,m=99;S.f.forEach((x,i)=>{(S.sc[i]||[]).forEach(c=>{if(c<m){m=c;b=i}})});return b}
-function xsZoom(){let g=xsOn()?2.5:1;XSZ+=(g-XSZ)*(g>XSZ?.05:.012);if(Math.abs(g-XSZ)<.003)XSZ=g;return XSZ}
-function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();if(!String(TH.ms||'').trim())return; /* no map string: draw nothing (not even Mecatol Rex) */const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d,R0=Math.hypot(w,h)/2/3.9/xsZoom(),s=1.012,C=MAPCAM,still=bgStill();
+function xsOn(){try{const m=document.getElementById('stm');return !!(m&&m.classList.contains('xstb')&&!m.classList.contains('xsout')&&m.style.display==='flex')}catch(e){return false}}
+var XSCAM={phi:62,ct:.85,oy:.1,f:.9};
+var XSX={p:0,lt:0,cx:null,cv:null,w:2560,h:2560,R:213};
+function xsProg(t){const tg=xsOn()&&BGFX.mode==='map'?1:0;if(bgStill())XSX.p=tg;else{const dt=Math.min(100,Math.max(0,t-(XSX.lt||t)));XSX.lt=t;XSX.p+=(tg-XSX.p)*Math.min(1,dt/(tg>XSX.p?650:2200));if(Math.abs(tg-XSX.p)<.004)XSX.p=tg}
+ if(XSX.p>.002){if(!XSX.cv){XSX.cv=document.createElement('canvas');XSX.cv.width=XSX.w;XSX.cv.height=XSX.h;XSX.cx=XSX.cv.getContext('2d')}XSX.cx.setTransform(1,0,0,1,0,0);XSX.cx.clearRect(0,0,XSX.w,XSX.h)}return XSX.p}
+function xsProject(P,C,cmx,cmy){const g=BGFX.cx,W=BGFX.w,H=BGFX.h,TW=XSX.w,TH=XSX.h,Rt=XSX.R,e=P*P*(3-2*P),ph=XSCAM.phi*Math.PI/180*e,sn=Math.sin(ph),cs=Math.cos(ph),f=W*XSCAM.f,
+  s0=Math.hypot(W,H)/2/3.9*C.z/Rt,ct=s0+(XSCAM.ct*(W/1920)-s0)*e,Hc=f*cs/ct,camX=TW/2+cmx*Rt,camY=TH/2+cmy*Rt,foot=camY+f*sn/ct,off=H*XSCAM.oy*e;
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ for(let y=0;y<H;y++){const yc=y+.5-H/2-off,den=f*cs+yc*sn;if(den<=f*.004)continue;const t=Hc/den,gy=t*(f*sn-yc*cs),den2=f*cs+(yc+1)*sn,gy2=den2>f*.004?(Hc/den2)*(f*sn-(yc+1)*cs):gy-t,sh=Math.max(1,Math.abs(gy-gy2)),sy=foot-gy-sh/2,sw=t*W;
+  if(sy+sh<0||sy>TH||sw>TW*4)continue;g.drawImage(XSX.cv,camX-sw/2,sy,sw,sh,0,y,W,1)}}
+function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();if(!String(TH.ms||'').trim())return; /* no map string: draw nothing (not even Mecatol Rex) */const MX=xsProg(t),TXm=MX>.002,x=TXm?XSX.cx:BGFX.cx,w=TXm?XSX.w:BGFX.w,h=TXm?XSX.h:BGFX.h,d=TXm?1:BGFX.d,R0=TXm?XSX.R:Math.hypot(w,h)/2/3.9,s=1.012,C=MAPCAM,still=bgStill();
  /* virtual clock: stops while the game / round time is paused */
  const dtr=Math.min(100,Math.max(0,t-(C.lt||t)));C.lt=t;let paused=false;try{paused=fxOn('pause')&&!fxOn('travel')&&!!(S&&(S.gp||(S.view==='action'&&S.ap&&S.ap.state==='paused')))}catch(e){}
  C.run+=((paused?0:1)-C.run)*Math.min(1,dtr/600);C.pd+=((paused?1:0)-C.pd)*Math.min(1,dtr/700);
@@ -3473,16 +3477,16 @@ function bgMapDraw(t){if(mapSig()!==MAPSIG)mapSet();if(!String(TH.ms||'').trim()
  if(still||!trav||XSM){C.key=0;C.bx=C.fx=C.tx=0;C.by=C.fy=C.ty=0;C.z=C.fz=C.tz=1;C.e=1}
  else{if(key!==C.key){C.fx=C.bx;C.fy=C.by;C.fz=C.z;const wp=mapWander(C.ph);C.tx=fo?fo.x:wp[0];C.ty=fo?fo.y:wp[1];C.tz=zt;C.t0=tv;C.dur=(fo&&fo.dur||5000)*SPM;C.pm=fo?fo.mode:0;C.key=key}else{C.tz=zt;if(!fo){const wp=mapWander(C.ph);C.tx=wp[0];C.ty=wp[1]}}
   const p=Math.min(1,Math.max(0,(tv-C.t0)/C.dur)),e=p*p*p*(p*(p*6-15)+10);C.e=e;C.bx=C.fx+(C.tx-C.fx)*e;C.by=C.fy+(C.ty-C.fy)*e;C.z=C.fz+(C.tz-C.fz)*e}
- const R=R0*C.z,dr=trav?C.da:0,cmx=C.bx+Math.sin(C.ph*1.3e-5)*dr,cmy=C.by+Math.cos(C.ph*1e-5)*dr;
- x.imageSmoothingEnabled=true;x.imageSmoothingQuality=(XSM||xsHi())?'high':'medium';const cullR=Math.hypot(w,h)/2+R*1.2;
- const T=()=>{x.translate(w/2,h/2);x.rotate(ang);x.translate(-cmx*R,-cmy*R)};
+ const R=R0*(TXm?1:C.z),dr=trav?C.da:0,cmx=C.bx+Math.sin(C.ph*1.3e-5)*dr,cmy=C.by+Math.cos(C.ph*1e-5)*dr;
+ x.imageSmoothingEnabled=true;x.imageSmoothingQuality=TXm?'high':'medium';const cullR=Math.hypot(w,h)/2+R*1.2;
+ const ox=TXm?0:cmx,oy=TXm?0:cmy,T=()=>{x.translate(w/2,h/2);x.rotate(TXm?0:ang);x.translate(-ox*R,-oy*R)};
  const dimT=(still||trav)?{}:mapDimTargets();
  x.save();T();
 let hid=false;
  const bld=false;let tb=0;
  const BG=(MAPB.dur-2600)/36;
  const TL=MAPL.map((n,i)=>[n,i?MAPPOS[i-1]:[0,0],i]);if(S&&S.frac)mapFrac().forEach((q,j)=>TL.push([q[0],[q[1],q[2]],100+j]));
- for(const [n,p,i] of TL){if(!(n>0))continue;const px=p[0]*R,py=p[1]*R;if(Math.hypot(px-cmx*R,py-cmy*R)>cullR)continue;const ta=hid&&i<100?0:(bld&&i<100)?ixE(tb,i*BG,i*BG+2600):1;if(ta<=.002)continue;const o=mapImg(n);if(ta<1){x.save();x.globalAlpha=ta;x.translate(px,py);const sg=.9+.1*ta;x.scale(sg,sg);x.translate(-px,-py)}
+ for(const [n,p,i] of TL){if(!(n>0))continue;const px=p[0]*R,py=p[1]*R;if(Math.hypot(px-ox*R,py-oy*R)>cullR)continue;const ta=hid&&i<100?0:(bld&&i<100)?ixE(tb,i*BG,i*BG+2600):1;if(ta<=.002)continue;const o=mapImg(n);if(ta<1){x.save();x.globalAlpha=ta;x.translate(px,py);const sg=.9+.1*ta;x.scale(sg,sg);x.translate(-px,-py)}
   if(o._ok){const rt=i<100?(MAPRT[i]||0):0;if(rt){x.save();x.translate(px,py);x.rotate(rt*Math.PI/3);x.drawImage(o,-R*s,-R*s,2*R*s,2*R*s);x.restore()}else x.drawImage(o,px-R*s,py-R*s,2*R*s,2*R*s)}
   else{x.beginPath();for(let q=0;q<6;q++){const a=q*Math.PI/3;x.lineTo(px+R*.96*Math.cos(a),py+R*.96*Math.sin(a))}x.closePath();x.lineWidth=d;x.strokeStyle='rgba(233,196,106,.28)';x.stroke();
    x.fillStyle='rgba(233,196,106,.45)';x.font=Math.round(R*.34)+'px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(n),px,py)}
@@ -3500,7 +3504,7 @@ let hid=false;
   C.mpA+=((MAPFX.mpK.length?.22:0)-C.mpA)*Math.min(1,dt/900);
   x.save();T();mapDrawFx(x,R,tv,fo,C);mapDrawCarrier(x,R,tv);x.restore();
   if(C.mpA>.01){const g=x.createRadialGradient(w/2,h/2,Math.min(w,h)*.3,w/2,h/2,Math.hypot(w,h)/2);g.addColorStop(0,'rgba(150,15,25,0)');g.addColorStop(1,'rgba(150,15,25,'+(C.mpA*(.8+.2*Math.sin(tv/450))).toFixed(3)+')');x.fillStyle=g;x.fillRect(0,0,w,h)}}
- x.globalCompositeOperation='destination-over';bgfxStars(t,.9);bgfxShoot(t,5000,6000,.8);x.globalCompositeOperation='source-over'}
+ if(TXm)xsProject(MX,C,cmx,cmy);{const g=BGFX.cx;g.globalCompositeOperation='destination-over';bgfxStars(t,.9);bgfxShoot(t,5000,6000,.8);g.globalCompositeOperation='source-over'}}
 mapSet();
 thApply();
 /* ===== AUTOSAVE / RESUME ===== */
