@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.29</title>
+<title>TIT 2.30</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3241,8 +3241,8 @@ function mapDrawFx(x,R,tv,fo,C){const pos=k=>k?MAPPOS[k-1]:[0,0];
     return true})}
 
 /* ===== TILE EFFECTS: asteroid fields, nebulae, gravity rifts, supernovae, wormholes drawn on top of the tile art (noise-based textures) ===== */
-const MAPAN={44:'a',45:'a',79:'a',115:'a',117:'ar',42:'n',56:'n',68:'n',92:'n',114:'s',116:'s',41:'r',67:'r',113:'rw',43:'u',80:'u',81:'um',39:'wo',40:'wg'};
-const MAPRC={41:[-.011,-.004,.21],67:[.081,.221,.21],113:[-.2,-.33,.25],117:[-.2,-.33,.25],43:[.02,-.04,.22],80:[.02,-.04,.22],81:[.307,.062,.11],39:[0,0,.2],40:[0,0,.2]},MAPWC={113:[.17,.31,.16],39:[0,0,.2],40:[0,0,.2]};
+const MAPAN={44:'a',45:'a',79:'aw',115:'a',117:'ar',42:'n',56:'n',68:'n',92:'n',114:'s',116:'s',41:'r',67:'r',113:'rw',43:'u',80:'u',81:'um',39:'w',40:'w',17:'w',51:'w',64:'w',94:'w',102:'w',118:'w'};
+const MAPRC={41:[-.011,-.004,.21],67:[.081,.221,.21],113:[-.2,-.33,.25],117:[-.2,-.33,.25],43:[.02,-.04,.22],80:[.02,-.04,.22],81:[.307,.062,.11],39:[0,0,.2],40:[0,0,.2]},MAPWH={39:[0,0,.2,'o'],40:[0,0,.2,'g'],64:[.02,.34,.2,'g'],79:[0,.02,.2,'o'],102:[.16,.32,.2,'o'],113:[.17,.31,.16,'g'],17:[0,-.2,.22,'d'],51:[0,-.24,.22,'d'],94:[.2,-.05,.24,'e'],118:[-.12,-.07,.2,'e']},WHT={o:['wmo',[255,150,40],[255,235,170],7],g:['wmg',[70,220,120],[220,255,200],8],d:['wmd',[80,190,255],[235,225,255],9],e:['wme',[255,60,50],[255,205,170],10]},WHC={o:[255,175,70],g:[110,240,150],d:[120,210,255],e:[255,90,80]};
 var MAPTF={},MAPTX={};
 const mapSs=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 function mapTfRnd(n){let z=(n*7919+13)%2147483647;return()=>{z=(z*16807)%2147483647;return(z-1)/2147483646}}
@@ -3279,8 +3279,7 @@ function mapTfWarm(){try{const t=new Set(MAPL.map(n=>MAPAN[n]).filter(Boolean)),
  if([...t].some(v=>/r/.test(v)))q.push(()=>mapTxSwirl('rift',[110,165,255],[255,240,225],5,2.6,.385));
  if(t.has('u'))q.push(()=>mapTxPlasma('suA1',[[140,25,5],[255,130,25],[255,245,200]],33),()=>mapTxPlasma('suA2',[[120,30,5],[255,160,40],[255,250,215]],34));
  if(t.has('um'))q.push(()=>mapTxPlasma('suM1',[[110,10,90],[255,70,190],[255,225,250]],31),()=>mapTxPlasma('suM2',[[90,10,110],[230,90,230],[255,230,255]],32));
- if(t.has('wo'))q.push(()=>mapTxSwirl('wmo',[255,150,40],[255,235,170],7,2.2,.03));
- if(t.has('wg')||t.has('rw'))q.push(()=>mapTxSwirl('wmg',[70,220,120],[220,255,200],8,2.2,.03));
+ MAPL.forEach(n=>{const c=MAPWH[n];if(c&&MAPAN[n]){const w=WHT[c[3]];q.push(()=>mapTxSwirl(w[0],w[1],w[2],w[3],2.2,.03))}});
  const run=()=>{const f=q.shift();if(f){try{f()}catch(e){}setTimeout(run,35)}};setTimeout(run,300)}catch(e){}}
 function mapTfInit(n,ty){const r=mapTfRnd(n),o={};
  if(/a/.test(ty)){o.rk=[];for(let k=0;k<15;k++)o.rk.push({r:.2+.62*Math.sqrt(r()),a:r()*6.283,w:(r()<.5?-1:1)*(.00003+.00005*r()),sz:.02+.05*r()*r()+.013,rt:r()*6.283,rw:(r()-.5)*.0005,sp:Math.floor(r()*6)});o.du=[];for(let k=0;k<22;k++)o.du.push({r:.15+.7*r(),a:r()*6.283,w:(r()<.5?-1:1)*(.00003+.00004*r()),s:.006+.008*r(),ph:r()*6.283})}
@@ -3317,7 +3316,7 @@ function mapTileFx(x,n,px,py,R,tv){const ty=MAPAN[n];if(!ty)return;const o=MAPTF
   x.fillStyle='rgb(255,220,150)';
   for(const p of o.sp){const u=(p.ph+tv*p.sp)%1,d=RR*(.2+.75*u*p.s*.8),a=p.a+p.sw*u;x.globalAlpha=(1-u)*.8;x.beginPath();x.arc(cx+Math.cos(a)*d,cy+Math.sin(a)*d,Math.max(.7,RR*.01*(1-u*.6)),0,6.283);x.fill()}
   x.globalAlpha=1;x.globalCompositeOperation='source-over'}
- if(/w/.test(ty)){const c=MAPWC[n],cx=px+c[0]*RR,cy=py+c[1]*RR,rr=c[2]*RR,og=ty==='wo',col=og?[255,175,70]:[110,240,150],pu=.5+.5*Math.sin(tv*.0014),T=og?mapTxSwirl('wmo',[255,150,40],[255,235,170],7,2.2,.03):mapTxSwirl('wmg',[70,220,120],[220,255,200],8,2.2,.03);
+ if(/w/.test(ty)){const c=MAPWH[n],cx=px+c[0]*RR,cy=py+c[1]*RR,rr=c[2]*RR,w=WHT[c[3]],col=WHC[c[3]],pu=.5+.5*Math.sin(tv*.0014),T=mapTxSwirl(w[0],w[1],w[2],w[3],2.2,.03);
   x.globalCompositeOperation='lighter';
   const h=rr*2.1;x.save();x.translate(cx,cy);x.rotate(o.r0+tv*.0007);x.globalAlpha=.75*(.85+.15*pu);x.drawImage(T,-h,-h,2*h,2*h);x.restore();
   x.globalAlpha=.14+.1*pu;x.lineWidth=Math.max(1,RR*.014);x.strokeStyle='rgb('+col.join(',')+')';x.beginPath();x.arc(cx,cy,rr*(1+.12*pu),0,6.283);x.stroke();
