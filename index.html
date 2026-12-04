@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.62</title>
+<title>TIT 2.63</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3273,7 +3273,7 @@ function mapFocus(tv){try{if(typeof S==='undefined'||!S||!S.f)return null;
   const xo=xsOut(),ta=xo?xsFirst():S.ta;
   if(TH.cm!=='follow'||!S.trk||(S.view!=='action'&&!xo)||!(ta>=0))return null;
   const fi=S.f[ta];if(!(fi>=0)||!F[fi])return null;let k=F[fi][1];try{k=fvKey(fi,k)}catch(e){}
-  const sl=MAPSLOT[ta],pl=(sl,key)=>{const p=MAPPOS[sl-1];return{key,x:p[0],y:p[1],z:1,sp:1.7,dur:xo?18000:6500,mode:'player'}};
+  const sl=MAPSLOT[ta],pl=(sl,key)=>{const p=MAPPOS[sl-1];return{key,x:p[0],y:p[1],z:1,sp:1.7,dur:xo?11000:6500,mode:'player'}};
   if(sl>0)return pl(sl,MAPL[sl]+':'+sl);
   let L=MAPHOME[k]||[];if(k==='Keleres'){const own=new Set(S.f.map((y,j)=>j===ta?0:mapHomeOf(j)));L=[mapHomeOf(ta)].concat(KEL_OPT.map(o=>MAPHOME1[o]).filter(n=>!own.has(n)))}if(!L.length)return null;
   for(const n of L){const i=MAPL.indexOf(n,1);if(i>0)return pl(i,n)}}catch(e){}return null}
@@ -3454,6 +3454,7 @@ function mapTileFx(x,n,px,py,R,tv){const ty=MAPAN[n];if(!ty)return;const o=MAPTF
   x.globalAlpha=1;x.globalCompositeOperation='source-over'}
  x.restore()}
 function xsOn(){try{const m=document.getElementById('stm');return !!(m&&m.classList.contains('xstb')&&!m.classList.contains('xsout')&&m.style.display==='flex')}catch(e){return false}}
+function xsOut(){try{const m=document.getElementById('stm');return !!(m&&m.classList.contains('xsout')&&m.style.display==='flex')}catch(e){return false}}
 var XSCAM={phi:62,ct:.85,oy:.1,f:.9};
 var XSX={p:0,lt:0,cx:null,cv:null,w:2560,h:2560,R:213};
 function xsProg(t){const tg=xsOn()&&BGFX.mode==='map'?1:0;if(bgStill())XSX.p=tg;else{const dt=Math.min(100,Math.max(0,t-(XSX.lt||t)));XSX.lt=t;XSX.p+=(tg-XSX.p)*Math.min(1,dt/(tg>XSX.p?650:2200));if(Math.abs(tg-XSX.p)<.004)XSX.p=tg}
