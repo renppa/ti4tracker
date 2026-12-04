@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.51</title>
+<title>TIT 2.57</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1085,7 +1085,10 @@ button:not(:disabled):active{scale:.96}
 #stm.xstb{background:transparent;padding:0}
 #stm.xsout .xsstar,#stm.xsout .xssh{display:none}
 #stm.xstb .xsf{background:linear-gradient(#0000 55%,#02010a66)}
-#stm.xstb .xsstar{display:block;position:absolute;left:0;right:0;top:0;height:58%;pointer-events:none;opacity:.95;-webkit-mask-image:linear-gradient(#000 55%,#0000);mask-image:linear-gradient(#000 55%,#0000);background:radial-gradient(ellipse at 50% 100%,#3a2a7a66,#0000 70%),radial-gradient(1.2px 1.2px at 8% 22%,#fff,#0000),radial-gradient(1px 1px at 17% 61%,#cde,#0000),radial-gradient(1.6px 1.6px at 26% 12%,#fff,#0000),radial-gradient(1px 1px at 34% 44%,#fff,#0000),radial-gradient(1.4px 1.4px at 43% 78%,#bcd,#0000),radial-gradient(1px 1px at 52% 18%,#fff,#0000),radial-gradient(1.6px 1.6px at 61% 52%,#fff,#0000),radial-gradient(1px 1px at 69% 30%,#dde,#0000),radial-gradient(1.3px 1.3px at 77% 70%,#fff,#0000),radial-gradient(1px 1px at 85% 15%,#fff,#0000),radial-gradient(1.5px 1.5px at 92% 48%,#cde,#0000),radial-gradient(1px 1px at 4% 80%,#fff,#0000),radial-gradient(1px 1px at 57% 90%,#fff,#0000),radial-gradient(1.2px 1.2px at 13% 38%,#fff,#0000),radial-gradient(1px 1px at 47% 6%,#fff,#0000),radial-gradient(1px 1px at 81% 88%,#cde,#0000),radial-gradient(1.2px 1.2px at 96% 74%,#fff,#0000),radial-gradient(1px 1px at 38% 28%,#fff,#0000),radial-gradient(1px 1px at 72% 8%,#fff,#0000)}
+#stm.xstb .xsstar{display:block;position:absolute;left:0;right:0;top:0;height:64%;pointer-events:none;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000);background:radial-gradient(ellipse 55% 60% at 22% 70%,#5b2d9a55,#0000 70%),radial-gradient(ellipse 50% 55% at 78% 62%,#117a9a44,#0000 70%),radial-gradient(ellipse 80% 40% at 50% 100%,#7a4ad055,#0000 75%),radial-gradient(ellipse 30% 35% at 60% 25%,#a03a8a2e,#0000 70%)}
+.xsstar i{position:absolute;left:0;top:0;width:2px;height:2px;border-radius:50%;animation:xstw 5s ease-in-out infinite}
+.xsstar i:nth-child(2){animation-delay:-1.7s;animation-duration:7s}.xsstar i:nth-child(3){animation-delay:-3.4s;animation-duration:9s}
+@keyframes xstw{50%{opacity:.35}}
 #stm.xstb .xssh{display:block;position:absolute;left:50%;top:79vh;width:min(70vw,112vh);height:9vh;transform:translateX(-50%);background:radial-gradient(ellipse,#000d 0%,#0008 38%,#0000 70%);filter:blur(1.4vh);pointer-events:none;animation:xssb 4.6s ease-in-out infinite}
 #stm.xstb .xsfan{animation:xsfl 4.6s ease-in-out infinite}
 @keyframes xsfl{50%{transform:translateY(-1.3vh)}}
@@ -1113,8 +1116,21 @@ body:has(#stm.xstb:not(.xsout)[style*="flex"]) #bgfx{transform-origin:50% 78%;tr
 .xsc.xsg:hover,.xsc.xsg:focus-visible{transform:translateX(-50%) rotate(var(--a));z-index:var(--z)!important;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
 .xsc.xsg:hover>img,.xsc.xsg:focus-visible>img{transform:none}
 .xsc .xst{position:absolute;top:.8vh;left:.8vh;background:#ffd23f;color:#201600;font-weight:800;border-radius:99px;padding:.2vh 1vh;font-size:2vh}
+.xsc .xstg{position:absolute;left:4%;bottom:3%;display:flex;align-items:center;pointer-events:none}.xsc .xstg img{height:5.4vh;width:auto;margin-right:-2.3vh;filter:drop-shadow(0 .3vh .4vh #000b)}
 .xsc .xso{position:absolute;left:5%;bottom:4%;display:flex}.xsc .xso .flg{height:6.4vh;width:auto;max-width:7vh;object-fit:contain}
 .xsgo{z-index:75;position:absolute;left:50%;top:78%;transform:translate(-50%,-50%);font-size:3.4vh;font-weight:800;padding:2vh 4vh;border-radius:2vh;border:0;background:var(--gold,#f0c864);color:#201400;cursor:pointer;box-shadow:0 0 5vh var(--gold,#f0c864)}
+.xsmiw{display:none;position:fixed;inset:0;z-index:95;align-items:flex-start;justify-content:flex-end;padding:4.6rem 1rem 0;background:#0000}
+.xsmib2{width:min(34rem,94vw);background:#1a1640f5;border:.1rem solid #4a3f94;border-radius:1rem;padding:.9rem;box-shadow:0 1rem 3rem #000c}
+.xsmh2{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}.xsmh2 b{color:var(--gold,#e9c46a);font-size:1.1rem}.xsmh2 button{background:none;border:0;color:#fff9;font-size:1.2rem;cursor:pointer}
+.xsmib2 p{margin:.2rem 0 .7rem;font-size:.9rem;color:#cfc8ee}
+.xsmrow{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.xsmc{position:relative;border:.1rem solid #3c3380;background:#120f30;border-radius:.6rem;padding:.35rem;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:4.4rem}
+.xsmc:hover:not(:disabled){background:#241e55;border-color:var(--gold,#e9c46a)}.xsmc:disabled{opacity:.35;cursor:not-allowed}
+.xsmc>img{height:3.6rem;width:auto}
+.xsmn{position:absolute;top:.2rem;right:.3rem;background:#ffd23f;color:#201600;font-weight:800;border-radius:99px;padding:0 .4rem;font-size:.85rem}
+.xsmt{position:absolute;left:.25rem;bottom:.15rem;display:flex;align-items:center;font-size:.8rem;font-weight:700;color:#ffe08a}.xsmt img{height:1.3rem;width:auto;margin-right:.1rem}
+.xsmf{display:flex;align-items:center;gap:.5rem;margin-top:.7rem;font-size:.9rem}.xsmf span{flex:1;color:#cfc8ee}.xsmf span.bad{color:#ff8a80}.xsmf span.good{color:#8ee6a0}
+.xsmf button{height:2rem;padding:0 .9rem;border-radius:.6rem;border:.06rem solid rgba(233,196,106,.35);background:rgba(255,255,255,.07);color:var(--gold,#e9c46a);font:inherit;font-size:.9rem;cursor:pointer}.xsmf button:disabled{opacity:.35;cursor:default}.xsmf button.pri{background:var(--gold,#e9c46a);color:#201400;font-weight:700}
 .xsgear,.xsx{position:absolute;top:1.4vh;width:5vh;height:5vh;border-radius:50%;border:0;background:#ffffff14;color:#fff9;font-size:2.6vh;cursor:pointer}
 .xsgear{left:1.4vh}.xsx{right:11rem}
 .xsspk{position:absolute;top:1.56rem;right:7.4rem;height:2.06rem;padding:0 .9rem;border-radius:.6rem;display:inline-flex;align-items:center;font-size:.85rem;font-weight:600;letter-spacing:.04em;color:var(--gold,#e9c46a);background:rgba(255,255,255,.07);border:.06rem solid rgba(233,196,106,.35);cursor:pointer;z-index:90;transition:background .2s}.xsspk:hover{background:rgba(233,196,106,.22)}.xsspk span{pointer-events:none}.xsspk select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
@@ -2070,7 +2086,7 @@ function xsSeat(i){const L=S.sc[i]||[];if(spIdx()<0){setSpk(String(i));return}if
 var XSAT=0;
 function xsDone(){return S.f.every((x,i)=>(S.sc[i]||[]).length===SCN(S.f.length))}
 function xsPick(c){if(!S.sT.open)return;const t=stTurn();if(t===undefined||t<0)return;pickSC(t,c);
- if(TH.sv!=='classic'&&xsDone()){clearTimeout(XSAT);XSAT=setTimeout(()=>{try{const m=$('stm');if(S.sT.open&&m&&m.style.display==='flex'&&xsDone())stStart()}catch(e){}},1200)}}
+ if(TH.sv!=='classic'&&xsDone()){clearTimeout(XSAT);XSAT=setTimeout(()=>{try{const m=$('stm');if(S.sT.open&&m&&m.style.display==='flex'&&xsDone()){const n0=UH.length;stStart();while(UH.length>n0)UH.pop();updUndo()}}catch(e){}},1200)}}
 function openStrat(){return TH.sv==='classic'?openStratClassic():openStrat3d()}
 function thSv(v){TH.sv=v;thSave();thPickR();try{const m=$('stm');if(m&&m.style.display==='flex')openStrat()}catch(e){}}
 function openStratClassic(){let m=$('stm');if(!m){m=document.createElement('div');m.id='stm';m.className='mo';document.body.appendChild(m)}m.classList.remove('xstb','xsout');
@@ -2088,19 +2104,35 @@ function openStratClassic(){let m=$('stm');if(!m){m=document.createElement('div'
  <div class="stg">${o.map((i,k)=>{const x=S.f[i],L=S.sc[i]||[],g=tg(L);return `<div class="str ${i===cur?'cur':''}" style="--fc:${pcol(i)}"><b>${k+1}. ${esc(F[x][0])}</b><span class="stc">${L.length}/${need}</span><div class="stb">${STRATEGY_CARDS.map(([nm,col],c)=>{const mine=L.includes(c);return `<span class="scw"><button class="scb ${mine?'on':''}" style="--sc:${col}" ${tk(c)&&!mine?'disabled':''} onclick="pickSC(${i},${c},this)"><img class="scn" src="${SC_SM[c]}" alt="${c+1}" draggable="false"> ${nm}</button></span>`}).join('')}</div></div>`}).join('')}</div></div><aside class="stobj">${stObj()}</aside></div>
  <div class="act">${live?`${rdN()>1?'<button onclick="stCancel()">← Back to Agenda</button>':''}<button class="go" ${done?'':'disabled'} onclick="stStart()">Start Action Phase</button>`:''}</div></div>`;
  m.style.display='flex'}
+function xsAlign(){try{const t=document.getElementById('tlt'),e=document.getElementById('xsspk1')||document.querySelector('.xsspk');if(!t||!e)return;const r=t.getBoundingClientRect();if(!r.width)return;const e1=document.getElementById('xsspk1')||e,q=e.getBoundingClientRect(),k=(e.offsetHeight?q.height/e.offsetHeight:1)||1,pr=e.offsetParent?e.offsetParent.getBoundingClientRect():{right:innerWidth};e.style.top=(r.top/k)+'px';e.style.height=(r.height/k)+'px';e.style.right=((pr.right-r.left+r.height*.25)/k)+'px';const mb=document.getElementById('xsmib');if(mb){const sr=e.getBoundingClientRect();mb.style.top=(r.top/k)+'px';mb.style.height=(r.height/k)+'px';mb.style.right=((pr.right-sr.left+r.height*.25)/k)+'px'}}catch(x){}}
+addEventListener('resize',()=>{xsAlign();setTimeout(xsAlign,200)});
+setInterval(()=>{const m=document.getElementById('stm');if(m&&m.style.display==='flex')xsAlign()},400);
+var XM={log:[]};
+function xmN(){return XM.log.length}function xmD(){return new Set(XM.log).size}
+function xmOpen(){XM.log=[];let w=document.getElementById('xsmiw');if(!w){w=document.createElement('div');w.id='xsmiw';w.className='xsmiw';w.onclick=e=>{if(e.target===w)xmClose()};document.body.appendChild(w)}w.style.display='flex';xmR()}
+function xmClose(){const w=document.getElementById('xsmiw');if(w)w.style.display='none'}
+function xmAdd(c){if(xmN()>=5||S.sc.some(l=>l&&l.includes(c)))return;try{pushUndo()}catch(e){}S.tgb[c]=(S.tgb[c]||0)+1;XM.log.push(c);xmR();openStrat()}
+function xmUndo(){if(!XM.log.length)return;const c=XM.log.pop();S.tgb[c]=Math.max(0,(S.tgb[c]||0)-1);xmR();openStrat()}
+function xmR(){const w=document.getElementById('xsmiw');if(!w)return;const n=xmN(),d=xmD(),ok=n===5&&d>=3,cnt={};XM.log.forEach(c=>cnt[c]=(cnt[c]||0)+1);
+ w.innerHTML=`<div class="xsmib2"><div class="xsmh2"><b>Manipulate Investments</b><button onclick="xmClose()" aria-label="Close">✕</button></div>
+ <p>Place 5 trade goods on strategy cards of your choice. Use at least 3 different cards.</p>
+ <div class="xsmrow">${STRATEGY_CARDS.map((x,c)=>{const tk=S.sc.some(l=>l&&l.includes(c));return `<button type="button" class="xsmc${tk?' off':''}" ${tk||n>=5?'disabled':''} onclick="xmAdd(${c})" title="${esc(x[0])}"><img src="${SC_SM[c]}" alt="${c+1}" draggable="false">${cnt[c]?`<span class="xsmn">+${cnt[c]}</span>`:''}${(S.tgb[c]||0)>0&&!tk?`<span class="xsmt"><img src="${TGI}" alt="">${S.tgb[c]}</span>`:''}</button>`}).join('')}</div>
+ <div class="xsmf"><span class="${n===5&&d<3?'bad':ok?'good':''}">${n}/5 placed · ${d}/3 different cards${n===5&&d<3?' – needs at least 3':''}</span><button onclick="xmUndo()" ${n?'':'disabled'}>Undo</button><button class="pri" onclick="xmClose()">Done</button></div></div>`}
+var XSSTARS='';
+function xsStars(){if(XSSTARS)return XSSTARS;const L=[[110,1.2,'#fff'],[70,1.8,'#dfe8ff'],[28,2.6,'#fff']];XSSTARS=L.map(([n,sz,col])=>{let sh=[];for(let k=0;k<n;k++){sh.push((Math.random()*100).toFixed(1)+'vw '+(Math.random()*100).toFixed(1)+'vh 0 '+(Math.random()*sz*.5).toFixed(1)+'px '+(Math.random()<.2?'#ffd9a8':Math.random()<.3?'#a8c8ff':col))}return `<i style="width:${sz}px;height:${sz}px;box-shadow:${sh.join(',')}"></i>`}).join('');return XSSTARS}
 function openStrat3d(){let m=$('stm');if(!m){m=document.createElement('div');m.id='stm';m.className='mo';document.body.appendChild(m)}
  const n=S.f.length,need=SCN(n),t=S.sT,live=t.open,o=stOrder(stD()),cur=live?stTurn():-1,sp=spIdx(),done=S.f.every((x,i)=>(S.sc[i]||[]).length===need);
  const owner=c=>S.sc.findIndex(l=>l&&l.includes(c)),tgv=c=>live?S.tgb[c]:S.tgt[c];
  const rem=STRATEGY_CARDS.map((x,c)=>c),k=rem.length,step=k>5?7.4:8.6;
  const seats=o.map((i,q)=>{const L=(S.sc[i]||[]).slice().sort((p,r)=>p-r);return `<button type="button" class="xsq ${i===cur?'cur':''}" style="--fc:${pcol(i)}" onclick="xsSeat(${i})" title="${esc(F[S.f[i]][0])}">${flgP(i,'')}</button>`}).join('');
- const cards=rem.map((c,q)=>{const a=((q-(k-1)/2)*step).toFixed(2),p=owner(c);return `<button type="button" class="xsc ${live&&p<0?'':'ro'}${p>=0?' xsg':''}" style="--a:${a}deg;--sc:${STRATEGY_CARDS[c][1]};--z:${q+1}" aria-label="${c+1} ${esc(STRATEGY_CARDS[c][0])}" ${live&&p<0?`onclick="xsPick(${c})"`:''}><img src="${SC_IMG[c]}" alt="${c+1} ${esc(STRATEGY_CARDS[c][0])}" draggable="false">${tgv(c)?`<span class="xst">${tgv(c)} TG</span>`:''}${p>=0?`<span class="xso" style="--fc:${pcol(p)}">${flgP(p,'')}</span>`:''}</button>`}).join('');
+ const cards=rem.map((c,q)=>{const a=((q-(k-1)/2)*step).toFixed(2),p=owner(c);return `<button type="button" class="xsc ${live&&p<0?'':'ro'}${p>=0?' xsg':''}" style="--a:${a}deg;--sc:${STRATEGY_CARDS[c][1]};--z:${q+1}" aria-label="${c+1} ${esc(STRATEGY_CARDS[c][0])}" ${live&&p<0?`onclick="xsPick(${c})"`:''}><img src="${SC_IMG[c]}" alt="${c+1} ${esc(STRATEGY_CARDS[c][0])}" draggable="false">${live&&p<0&&(S.tgb[c]||0)>0?`<span class="xstg">${Array.from({length:Math.min(S.tgb[c],12)},()=>`<img src="${TGI}" alt="" draggable="false">`).join('')}</span>`:(!live&&p<0&&tgv(c)?`<span class="xst">${tgv(c)} TG</span>`:'')}${p>=0?`<span class="xso" style="--fc:${pcol(p)}">${flgP(p,'')}</span>`:''}</button>`}).join('');
  const hint=live?(sp<0?'<div class="xsh">Tap the speaker</div>':''):'';
- m.innerHTML=`<div class="xsf"><div class="xsstar"></div><div class="xssh"></div><div class="xstop">${seats}</div>${hint}<div class="xsfan" style="--n:${k}">${cards}</div>
- ${live?`<label class="xsspk" title="Speaker"><span>Speaker</span><select aria-label="Speaker" onchange="setSpk(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>`<option value="${i}" ${sp===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`).join('')}</select></label>`:''}<button class="xsgear" onclick="xsMenu()" aria-label="Menu">⚙</button>${live?'':'<button class="xsx" onclick="closeStrat()" aria-label="Close">✕</button>'}
+ m.innerHTML=`<div class="xsf"><div class="xsstar">${xsStars()}</div><div class="xssh"></div><div class="xstop">${seats}</div>${hint}<div class="xsfan" style="--n:${k}">${cards}</div>
+ ${live?`<button type="button" id="xsmib" class="xsspk xsmib" onclick="xmOpen()">Manipulate Investments</button><label class="xsspk" id="xsspk1" title="Speaker"><span>Speaker</span><select aria-label="Speaker" onchange="setSpk(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>`<option value="${i}" ${sp===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`).join('')}</select></label>`:''}<button class="xsgear" onclick="xsMenu()" aria-label="Menu">⚙</button>${live?'':'<button class="xsx" onclick="closeStrat()" aria-label="Close">✕</button>'}
  <div class="xsmenu" id="xsmenu"><div class="xsmh"><b>Strategy Phase</b>${live?`<span class="timer">⏱ <b id="sttm">${fmtH(stMs())}</b></span><button onclick="stTog()">${t.run?'⏸ Pause':'▶ Resume'}</button>`:''}</div>
  <label>Speaker <select onchange="setSpk(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>`<option value="${i}" ${sp===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`).join('')}</select></label>
  ${live&&rdN()>1?'<button onclick="stCancel()">← Back to Agenda</button>':''}<div class="xsmo">${stObj()}</div></div></div>`;
- {const mo=BGFX.mode==='map'&&!!String(TH.ms||'').trim();m.classList.toggle('xstb',mo);m.classList.toggle('xsout',mo&&live&&done)}m.style.display='flex'}
+ {const mo=BGFX.mode==='map'&&!!String(TH.ms||'').trim();m.classList.toggle('xstb',mo);m.classList.toggle('xsout',mo&&live&&done)}m.style.display='flex';xsAlign();setTimeout(xsAlign,150)}
 /* ===== MANIPULATE INVESTMENTS ===== */
 var MI=[0,0,0,0,0,0,0,0];
 const miSum=()=>MI.reduce((a,b)=>a+b,0),miCards=()=>MI.filter(x=>x>0).length;
@@ -2980,8 +3012,8 @@ zoomSet(ZM);
 /* ===== THEME (background + box colours) ===== */
 const THBG=[['Deep space','#0a0818','#6a3fc055','#1b8fa04a'],['Midnight blue','#070d1a','#2f5d9a44','#1b6a7a3a'],['Graphite','#101114','#5a5f6a30','#3a3f4a30'],['Forest','#08120e','#2f6a4a40','#1b5a6a30'],['Ember','#140a0e','#7a3a4a40','#5a4a2a30'],['Plain dark','#0c0c10','#00000000','#00000000'],['Drifting stars','#070614','#00000000','#00000000','stars'],['Nebula','#080616','#00000000','#00000000','nebula'],['Mecatol hex map','#070812','#00000000','#00000000','hex'],['Aurora','#050a14','#00000000','#00000000','aurora'],['Galaxy','#06050f','#00000000','#00000000','galaxy'],['Hyperspace','#04040c','#00000000','#00000000','warp'],['Wormhole','#07040f','#00000000','#00000000','wormhole'],['Planet horizon','#04050d','#00000000','#00000000','horizon'],['Tile map','#05060f','#00000000','#00000000','map']];
 const THBX=[['Indigo','#161330','#211d44','#3a3566','#2c2850'],['Slate','#151b24','#202a37','#3a4656','#2b3544'],['Graphite','#181818','#262626','#444444','#333333'],['Forest','#12201a','#1b3027','#35564a','#284037'],['Plum','#1d1426','#2a1d37','#514063','#3b2e4a'],['Ember','#241416','#351f22','#63403f','#4a2f2f'],['Teal','#11201f','#1a3130','#336462','#264847']];
-var TH={bg:0,bx:0,st:0,an:0,ms:'',fx:{},sp:1,cm:'rand',sk:1,vt:1,op:100,tf:1};
-try{const o=JSON.parse(localStorage.getItem('ti4Theme')||'{}');TH.bg=+o.bg||0;TH.bx=+o.bx||0;TH.st=+o.st?1:0;TH.an=+o.an?1:0;TH.ms=String(o.ms||'').slice(0,600);TH.fx=(o.fx&&typeof o.fx==='object')?o.fx:{};TH.sp=(o.sp===0||o.sp===2)?o.sp:1;TH.cm=o.cm==='follow'?'follow':'rand';TH.sk=o.sk===0?0:1;TH.sv=o.sv==='classic'?'classic':'3d';TH.op=Math.max(30,Math.min(100,Math.round(+o.op)||100));TH.tf=o.tf===0?0:1;localStorage.removeItem('ti4ThemeImg')}catch(e){}
+var TH={bg:0,bx:0,st:0,an:0,ms:'',fx:{},sp:1,cm:'follow',sk:1,vt:1,op:100,tf:1};
+try{const o=JSON.parse(localStorage.getItem('ti4Theme')||'{}');TH.bg=+o.bg||0;TH.bx=+o.bx||0;TH.st=+o.st?1:0;TH.an=+o.an?1:0;TH.ms=String(o.ms||'').slice(0,600);TH.fx=(o.fx&&typeof o.fx==='object')?o.fx:{};TH.sp=(o.sp===0||o.sp===2)?o.sp:1;TH.cm=o.cm==='rand'?'rand':'follow';TH.sk=o.sk===0?0:1;TH.sv=o.sv==='classic'?'classic':'3d';TH.op=Math.max(30,Math.min(100,Math.round(+o.op)||100));TH.tf=o.tf===0?0:1;localStorage.removeItem('ti4ThemeImg')}catch(e){}
 function thApply(){document.documentElement.classList.toggle('noanim',!!TH.an||(typeof BGRM!=='undefined'&&BGRM));const st=document.documentElement.style,b=THBG[TH.bg]||THBG[0],x=THBX[TH.bx]||THBX[0];
  st.setProperty('--ink',b[1]);st.setProperty('--g1',b[2]);st.setProperty('--g2',b[3]);
  bgfxSet(b[4]||'stars');document.documentElement.classList.toggle('opq',TH.op<100);const al=(c,a)=>a>=100?c:'rgba('+parseInt(c.slice(1,3),16)+','+parseInt(c.slice(3,5),16)+','+parseInt(c.slice(5,7),16)+','+(a/100).toFixed(2)+')';st.setProperty('--ps',x[1]);st.setProperty('--p2s',x[2]);st.setProperty('--p',al(x[1],TH.op));st.setProperty('--p2',al(x[2],TH.op));st.setProperty('--bd',x[3]);st.setProperty('--bd2',x[4])}
@@ -3027,7 +3059,7 @@ function thFx(k){if(k!=='travel'&&fxOn('travel'))return;TH.fx=TH.fx||{};TH.fx[k]
 /* the map animation menu (opened from Appearance): speed and every animation on/off */
 function mapFxR(){const m=document.getElementById('mfxm');if(!m||m.style.display==='none')return;const sc=(m.querySelector('.mb')||{}).scrollTop||0;
  m.innerHTML=`<div class="mb" style="max-width:34rem"><div class="mh"><h3>Camera</h3><button onclick="mapFxClose()">✕ Close</button></div>
- <div class="thg">${[['rand','Random movement'],['follow','Turn follow']].map(q=>`<button class="ghost tho${(TH.cm||'rand')===q[0]?' on':''}" onclick="thCam('${q[0]}')">${q[1]}</button>`).join('')}</div>
+ <div class="thg">${[['rand','Random movement'],['follow','Turn follow']].map(q=>`<button class="ghost tho${(TH.cm||'follow')===q[0]?' on':''}" onclick="thCam('${q[0]}')">${q[1]}</button>`).join('')}</div>
  <div class="thg" style="margin-top:.4rem">${MAPSPD.map((q,i)=>`<button class="ghost tho${(TH.sp==null?1:TH.sp)===i?' on':''}" onclick="thSpd(${i})">${q[0]}</button>`).join('')}</div>
  ${MAPFXL.map(([k,l])=>{const lk=k!=='travel'&&fxOn('travel'),on=!lk&&fxOn(k);return `<button class="ghost thst${on?' on':''}"${lk?' disabled title="Off while Map travel is on"':''} onclick="thFx('${k}')" aria-pressed="${on?'true':'false'}" style="margin-top:.4rem${lk?';opacity:.4;cursor:not-allowed':''}"><span>${k==='card'?'🃏 ':'🗺 '}${l}</span><span class="trks"><i></i></span></button>`}).join('')}</div>`;
  const b=m.querySelector('.mb');if(b)b.scrollTop=sc}
