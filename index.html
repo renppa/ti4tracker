@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.58</title>
+<title>TIT 2.60</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -2106,7 +2106,7 @@ function openStratClassic(){let m=$('stm');if(!m){m=document.createElement('div'
  m.style.display='flex'}
 function xsAlign(){try{const t=document.getElementById('tlt'),e=document.getElementById('xsspk1')||document.querySelector('.xsspk');if(!t||!e)return;const r=t.getBoundingClientRect();if(!r.width)return;const e1=document.getElementById('xsspk1')||e,q=e.getBoundingClientRect(),k=(e.offsetHeight?q.height/e.offsetHeight:1)||1,pr=e.offsetParent?e.offsetParent.getBoundingClientRect():{right:innerWidth};e.style.top=(r.top/k)+'px';e.style.height=(r.height/k)+'px';e.style.right=((pr.right-r.left+r.height*.25)/k)+'px';const mb=document.getElementById('xsmib');if(mb){const sr=e.getBoundingClientRect();mb.style.top=(r.top/k)+'px';mb.style.height=(r.height/k)+'px';mb.style.right=((pr.right-sr.left+r.height*.25)/k)+'px'}}catch(x){}}
 addEventListener('resize',()=>{xsAlign();setTimeout(xsAlign,200)});
-setInterval(()=>{const m=document.getElementById('stm');if(m&&m.style.display==='flex')xsAlign()},400);
+setInterval(()=>{const m=document.getElementById('stm');if(m&&m.style.display==='flex')xsAlign();xsRes()},400);
 var XM={log:[]};
 function xmN(){return XM.log.length}function xmD(){return new Set(XM.log).size}
 function xmOpen(){XM.log=[];let w=document.getElementById('xsmiw');if(!w){w=document.createElement('div');w.id='xsmiw';w.className='xsmiw';w.onclick=e=>{if(e.target===w)xmClose()};document.body.appendChild(w)}w.style.display='flex';xmR()}
@@ -2128,11 +2128,11 @@ function openStrat3d(){let m=$('stm');if(!m){m=document.createElement('div');m.i
  const cards=rem.map((c,q)=>{const a=((q-(k-1)/2)*step).toFixed(2),p=owner(c);return `<button type="button" class="xsc ${live&&p<0?'':'ro'}${p>=0?' xsg':''}" style="--a:${a}deg;--sc:${STRATEGY_CARDS[c][1]};--z:${q+1}" aria-label="${c+1} ${esc(STRATEGY_CARDS[c][0])}" ${live&&p<0?`onclick="xsPick(${c})"`:''}><span class="xsw"><img src="${SC_IMG[c]}" alt="${c+1} ${esc(STRATEGY_CARDS[c][0])}" draggable="false">${live&&p<0&&(S.tgb[c]||0)>0?`<span class="xstg">${Array.from({length:Math.min(S.tgb[c],12)},()=>`<img src="${TGI}" alt="" draggable="false">`).join('')}</span>`:(!live&&p<0&&tgv(c)?`<span class="xst">${tgv(c)} TG</span>`:'')}${p>=0?`<span class="xso" style="--fc:${pcol(p)}">${flgP(p,'')}</span>`:''}</span></button>`}).join('');
  const hint=live?(sp<0?'<div class="xsh">Tap the speaker</div>':''):'';
  m.innerHTML=`<div class="xsf"><div class="xsstar">${xsStars()}</div><div class="xssh"></div><div class="xstop">${seats}</div>${hint}<div class="xsfan" style="--n:${k}">${cards}</div>
- ${live?`<button type="button" id="xsmib" class="xsspk xsmib" onclick="xmOpen()">Manipulate Investments</button><label class="xsspk" id="xsspk1" title="Speaker"><span>Speaker</span><select aria-label="Speaker" onchange="setSpk(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>`<option value="${i}" ${sp===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`).join('')}</select></label>`:''}<button class="xsgear" onclick="xsMenu()" aria-label="Menu">⚙</button>${live?'':'<button class="xsx" onclick="closeStrat()" aria-label="Close">✕</button>'}
+ ${live?`<button type="button" id="xsmib" class="xsspk xsmib" onclick="xmOpen()">Manipulate Investments</button><label class="xsspk" id="xsspk1" title="Speaker"><span>Speaker</span><select aria-label="Speaker" onchange="setSpk(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>`<option value="${i}" ${sp===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`).join('')}</select></label>`:''}${live?'':'<button class="xsx" onclick="closeStrat()" aria-label="Close">✕</button>'}
  <div class="xsmenu" id="xsmenu"><div class="xsmh"><b>Strategy Phase</b>${live?`<span class="timer">⏱ <b id="sttm">${fmtH(stMs())}</b></span><button onclick="stTog()">${t.run?'⏸ Pause':'▶ Resume'}</button>`:''}</div>
  <label>Speaker <select onchange="setSpk(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>`<option value="${i}" ${sp===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`).join('')}</select></label>
  ${live&&rdN()>1?'<button onclick="stCancel()">← Back to Agenda</button>':''}<div class="xsmo">${stObj()}</div></div></div>`;
- {const mo=BGFX.mode==='map'&&!!String(TH.ms||'').trim();m.classList.toggle('xstb',mo);m.classList.toggle('xsout',mo&&live&&done)}m.style.display='flex';xsAlign();setTimeout(xsAlign,150)}
+ {const mo=BGFX.mode==='map'&&!!String(TH.ms||'').trim();m.classList.toggle('xstb',mo);m.classList.toggle('xsout',mo&&live&&done)}m.style.display='flex';xsRes();xsAlign();setTimeout(xsAlign,150)}
 /* ===== MANIPULATE INVESTMENTS ===== */
 var MI=[0,0,0,0,0,0,0,0];
 const miSum=()=>MI.reduce((a,b)=>a+b,0),miCards=()=>MI.filter(x=>x>0).length;
@@ -3072,7 +3072,9 @@ const BGRM=(()=>{try{return window.matchMedia('(prefers-reduced-motion: reduce)'
 function bgStill(){return BGRM||!!TH.st}
 function bgfxSeed(){BGFX.gx=Array.from({length:BGFX.mode==='galaxy'?1700:0},()=>{const r=Math.pow(Math.random(),.8);return{arm:Math.floor(Math.random()*3),r,j:(Math.random()-.5)*.9*(.25+r),w:2e-5/(.25+r),b:.4+Math.random()*.6,s:1+Math.random()*1.4}});
  const n=Math.max(40,Math.round(BGFX.w*BGFX.h/(BGFX.mode==='stars'?7000:BGFX.mode==='warp'?9000:16000)));BGFX.st=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),z:.2+Math.random()*.8,p:Math.random()*6.28}))}
-function bgfxSize(){const c=BGFX.cv;if(!c)return;const d=Math.min(window.devicePixelRatio||1,innerWidth<720?(BGFX.mode==='map'?1.25:1):(BGFX.mode==='map'?2:1.5)),w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;c.width=Math.round(w*d);c.height=Math.round(h*d);BGFX.w=c.width;BGFX.h=c.height;BGFX.d=d;bgfxSeed();if(bgStill())bgfxDraw(0)}
+function xsHi(){try{const m=document.getElementById('stm');return !!(m&&m.classList.contains('xstb')&&m.style.display==='flex')}catch(e){return false}}
+function xsRes(){const h=xsHi();if(BGFX.xh!==h){BGFX.xh=h;if(BGFX.cv&&BGFX.mode==='map')bgfxSize()}}
+function bgfxSize(){const c=BGFX.cv;if(!c)return;let d=Math.min(window.devicePixelRatio||1,innerWidth<720?(BGFX.mode==='map'?1.25:1):(BGFX.mode==='map'?2:1.5));const w=c.clientWidth||innerWidth,h=c.clientHeight||innerHeight;if(BGFX.mode==='map'&&xsHi())d=Math.max(d,Math.min(2.2,3840/w));c.width=Math.round(w*d);c.height=Math.round(h*d);BGFX.w=c.width;BGFX.h=c.height;BGFX.d=d;bgfxSeed();if(bgStill())bgfxDraw(0)}
 function bgfxStars(t,k){const x=BGFX.cx,w=BGFX.w,h=BGFX.h,d=BGFX.d;for(const s of BGFX.st){const px=((s.x+t*s.z*1.1e-5)%1)*w,py=((s.y+t*s.z*.5e-5)%1)*h,a=Math.min(1,k*(.4+.6*s.z)*(.7+.3*Math.sin(t*.0007+s.p)));x.fillStyle='rgba(215,222,255,'+a.toFixed(3)+')';x.beginPath();x.arc(px,py,(.7+1.5*s.z)*d,0,6.283);x.fill()}}
 var BGSH=[],BGNX=0;
 function bgfxShoot(t,gap,rnd,k){if(bgStill())return;const w=BGFX.w,h=BGFX.h,d=BGFX.d,x=BGFX.cx;
