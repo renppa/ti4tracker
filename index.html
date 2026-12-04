@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.25</title>
+<title>TIT 2.26</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1164,6 +1164,9 @@ body.bgmap .rdbar{min-width:7.5rem}
 
 .mapsvc{margin-top:.6rem}.mapsvh{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--m);margin-bottom:.3rem}
 .mapsvn{font-size:.9rem;color:var(--m)}.mapsvs{width:100%;max-width:100%}
+
+.thop{display:flex;align-items:center;gap:.9rem;margin:.2rem 0 .8rem}.thop label{color:var(--m);white-space:nowrap}.thop input{flex:1;min-width:0;accent-color:var(--gold)}.thop b{min-width:3.4rem;text-align:right}
+html.opq .mb,html.opq .vrb,html.opq .logbox,html.opq select,html.opq textarea{background:var(--ps)!important}html.opq option,html.opq .tlt,html.opq .hsel{background:var(--p2s)!important}
 /* ===== PHONE OPTIMISATION (TIT 2.06) ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a,select,label,.tile,.sbr{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -2912,11 +2915,11 @@ zoomSet(ZM);
 /* ===== THEME (background + box colours) ===== */
 const THBG=[['Deep space','#0a0818','#6a3fc055','#1b8fa04a'],['Midnight blue','#070d1a','#2f5d9a44','#1b6a7a3a'],['Graphite','#101114','#5a5f6a30','#3a3f4a30'],['Forest','#08120e','#2f6a4a40','#1b5a6a30'],['Ember','#140a0e','#7a3a4a40','#5a4a2a30'],['Plain dark','#0c0c10','#00000000','#00000000'],['Drifting stars','#070614','#00000000','#00000000','stars'],['Nebula','#080616','#00000000','#00000000','nebula'],['Mecatol hex map','#070812','#00000000','#00000000','hex'],['Aurora','#050a14','#00000000','#00000000','aurora'],['Galaxy','#06050f','#00000000','#00000000','galaxy'],['Hyperspace','#04040c','#00000000','#00000000','warp'],['Wormhole','#07040f','#00000000','#00000000','wormhole'],['Planet horizon','#04050d','#00000000','#00000000','horizon'],['Tile map','#05060f','#00000000','#00000000','map']];
 const THBX=[['Indigo','#161330','#211d44','#3a3566','#2c2850'],['Slate','#151b24','#202a37','#3a4656','#2b3544'],['Graphite','#181818','#262626','#444444','#333333'],['Forest','#12201a','#1b3027','#35564a','#284037'],['Plum','#1d1426','#2a1d37','#514063','#3b2e4a'],['Ember','#241416','#351f22','#63403f','#4a2f2f'],['Teal','#11201f','#1a3130','#336462','#264847']];
-var TH={bg:0,bx:0,st:0,an:0,ms:'',fx:{},sp:1,cm:'rand',sk:1,vt:1};
-try{const o=JSON.parse(localStorage.getItem('ti4Theme')||'{}');TH.bg=+o.bg||0;TH.bx=+o.bx||0;TH.st=+o.st?1:0;TH.an=+o.an?1:0;TH.ms=String(o.ms||'').slice(0,600);TH.fx=(o.fx&&typeof o.fx==='object')?o.fx:{};TH.sp=(o.sp===0||o.sp===2)?o.sp:1;TH.cm=o.cm==='follow'?'follow':'rand';TH.sk=o.sk===0?0:1;localStorage.removeItem('ti4ThemeImg')}catch(e){}
+var TH={bg:0,bx:0,st:0,an:0,ms:'',fx:{},sp:1,cm:'rand',sk:1,vt:1,op:100};
+try{const o=JSON.parse(localStorage.getItem('ti4Theme')||'{}');TH.bg=+o.bg||0;TH.bx=+o.bx||0;TH.st=+o.st?1:0;TH.an=+o.an?1:0;TH.ms=String(o.ms||'').slice(0,600);TH.fx=(o.fx&&typeof o.fx==='object')?o.fx:{};TH.sp=(o.sp===0||o.sp===2)?o.sp:1;TH.cm=o.cm==='follow'?'follow':'rand';TH.sk=o.sk===0?0:1;TH.op=Math.max(30,Math.min(100,Math.round(+o.op)||100));localStorage.removeItem('ti4ThemeImg')}catch(e){}
 function thApply(){document.documentElement.classList.toggle('noanim',!!TH.an||(typeof BGRM!=='undefined'&&BGRM));const st=document.documentElement.style,b=THBG[TH.bg]||THBG[0],x=THBX[TH.bx]||THBX[0];
  st.setProperty('--ink',b[1]);st.setProperty('--g1',b[2]);st.setProperty('--g2',b[3]);
- bgfxSet(b[4]||'stars');st.setProperty('--p',x[1]);st.setProperty('--p2',x[2]);st.setProperty('--bd',x[3]);st.setProperty('--bd2',x[4])}
+ bgfxSet(b[4]||'stars');document.documentElement.classList.toggle('opq',TH.op<100);const al=(c,a)=>a>=100?c:'rgba('+parseInt(c.slice(1,3),16)+','+parseInt(c.slice(3,5),16)+','+parseInt(c.slice(5,7),16)+','+(a/100).toFixed(2)+')';st.setProperty('--ps',x[1]);st.setProperty('--p2s',x[2]);st.setProperty('--p',al(x[1],TH.op));st.setProperty('--p2',al(x[2],TH.op));st.setProperty('--bd',x[3]);st.setProperty('--bd2',x[4])}
 function thCycle(k){const L=k==='bg'?THBG:THBX;TH[k]=(TH[k]+1)%L.length;thApply();try{localStorage.setItem('ti4Theme',JSON.stringify(TH))}catch(e){}toastMsg((k==='bg'?'Background: ':'Boxes: ')+L[TH[k]][0])}
 
 function thSave(){try{localStorage.setItem('ti4Theme',JSON.stringify(TH))}catch(e){}}
@@ -2935,9 +2938,10 @@ function thPickR(){const m=$('thm');if(!m)return;loadGF();
  <div id="mfxsec"${mapHas()?'':' hidden'}><button class="ghost thst" onclick="mapFxOpen()" style="margin-top:.5rem"><span>🗺 Camera</span><span>›</span></button></div>
  <h4 class="tht">Background</h4><div class="thg">${THBG.map((b,i)=>opt(i)).join('')}</div>
  <div class="mapbox"><label class="mapl" for="mapin">Map string${mapLocked()?' (set at the start of the game only)':''}</label><textarea id="mapin" rows="3" spellcheck="false" autocomplete="off"${mapLocked()?' readonly title="The map string can only be set at the start of the game"':''} placeholder="Tile numbers from the inner ring to the outer ring, clockwise from the top. Tile 112 is always in the centre." oninput="mapType(this.value)">${esc(TH.ms||'')}</textarea>${mapLocked()?'':'<button type="button" class="mapx" title="Clear the numbers" aria-label="Clear the numbers" onclick="mapClear()">✕</button>'}<div class="maps" id="mapst"></div><div class="mapsvc" id="mapsv"></div></div>
- <h4 class="tht" id="thBxH">Boxes</h4><div class="thg">${THBX.map((b,i)=>bopt(i)).join('')}</div>
+ <h4 class="tht" id="thBxH">Boxes</h4><div class="thop"><label for="thop">Box opacity</label><input type="range" id="thop" min="30" max="100" step="5" value="${TH.op}" oninput="thOp(this.value)" aria-label="Box opacity"><b id="thopv">${TH.op}%</b></div><div class="thg">${THBX.map((b,i)=>bopt(i)).join('')}</div>
  <h4 class="tht">Font</h4><div class="thg">${FONTS.map((f,i)=>fopt(i)).join('')}</div></div>`;
  const mb=m.querySelector('.mb');mb.scrollTop=sc0;mapStat()}
+function thOp(v){TH.op=Math.max(30,Math.min(100,Math.round(+v)||100));thApply();thSave();const l=$('thopv');if(l)l.textContent=TH.op+'%'}
 function thBxSel(i){TH.bx=i;thApply();thSave();thPickR()}
 function thPick(tab){THTAB=tab==='bx'?'bx':'bg';let m=$('thm');if(!m){m=document.createElement('div');m.id='thm';m.className='mo';m.style.zIndex=100;m.style.background='rgba(5,5,15,.35)';m.onclick=e=>{if(e.target===m)thPickClose()};document.body.appendChild(m)}thPickR();m.style.display='flex';const mb=m.querySelector('.mb');if(THTAB==='bx'){const h=$('thBxH');if(h)mb.scrollTop=h.offsetTop-mb.offsetTop-8}else mb.scrollTop=0}
 function thPickClose(){const m=$('thm');if(m)m.style.display='none'}
