@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.31</title>
+<title>TIT 2.32</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3292,23 +3292,27 @@ function mapTfWarm(){try{const t=new Set(MAPL.map(n=>MAPAN[n]).filter(Boolean)),
  const run=()=>{const f=q.shift();if(f){try{f()}catch(e){}setTimeout(run,35)}};setTimeout(run,300)}catch(e){}}
 function mapTfInit(n,ty){const r=mapTfRnd(n),o={};
  if(/a/.test(ty)){o.rk=[];for(let k=0;k<15;k++)o.rk.push({r:.2+.62*Math.sqrt(r()),a:r()*6.283,w:(r()<.5?-1:1)*(.00003+.00005*r()),sz:.02+.05*r()*r()+.013,rt:r()*6.283,rw:(r()-.5)*.0005,sp:Math.floor(r()*6)});o.du=[];for(let k=0;k<22;k++)o.du.push({r:.15+.7*r(),a:r()*6.283,w:(r()<.5?-1:1)*(.00003+.00004*r()),s:.006+.008*r(),ph:r()*6.283})}
- if(/[ns]/.test(ty)){o.r0=r()*6.283;o.f=[r()<.5?1:-1,r()<.5?1:-1];o.z=[1.15+.25*r(),1.1+.25*r()];o.of=[(r()-.5)*.25,(r()-.5)*.25,(r()-.5)*.25,(r()-.5)*.25,(r()-.5)*.25,(r()-.5)*.25];o.ph=r()*6.283;o.s2=[];for(let k=0;k<16;k++)o.s2.push({x:(r()-.5)*1.6,y:(r()-.5)*1.6,ph:r()*6.283,sp:.0006+.0014*r(),s:.5+1.3*r()*r(),c:r()<.3?0:r()<.55?1:2});o.cg=[0,1].map(()=>({r:.1+.32*r(),a:r()*6.283,w:(r()<.5?-1:1)*(.00002+.00003*r())}));o.st=[];for(let k=0;k<12;k++)o.st.push({x:(r()-.5)*1.5,y:(r()-.5)*1.5,ph:r()*6.283,sp:.0008+.0016*r()})}
+ if(/[ns]/.test(ty)){o.r0=r()*6.283;o.f=[r()<.5?1:-1,r()<.5?1:-1];o.z=[1.15+.25*r(),1.1+.25*r()];o.of=[(r()-.5)*.25,(r()-.5)*.25,(r()-.5)*.25,(r()-.5)*.25,(r()-.5)*.25,(r()-.5)*.25];o.ph=r()*6.283;o.pr=[];for(let k=0;k<44;k++)o.pr.push({x:(r()-.5)*1.7,y:(r()-.5)*1.7,ph:r()*6.283,sp:.0007+.0022*r(),s:.5+r(),h:r()*360});o.s2=[];for(let k=0;k<16;k++)o.s2.push({x:(r()-.5)*1.6,y:(r()-.5)*1.6,ph:r()*6.283,sp:.0006+.0014*r(),s:.5+1.3*r()*r(),c:r()<.3?0:r()<.55?1:2});o.cg=[0,1].map(()=>({r:.1+.32*r(),a:r()*6.283,w:(r()<.5?-1:1)*(.00002+.00003*r())}));o.st=[];for(let k=0;k<12;k++)o.st.push({x:(r()-.5)*1.5,y:(r()-.5)*1.5,ph:r()*6.283,sp:.0008+.0016*r()})}
  if(/u/.test(ty)){o.r0=r()*6.283;o.f=[r()<.5?1:-1,r()<.5?1:-1];o.sp=[];for(let k=0;k<16;k++)o.sp.push({a:r()*6.283,ph:r(),sp:.00018+.0003*r(),s:.8+.7*r(),sw:(r()-.5)*.8})}
  if(/[rw]/.test(ty))o.r0=r()*6.283;
  MAPTF[n]=o;return o}
 const MAPNP={42:'X',92:'X',56:'Y',68:'Y'};
 function mapNebTex(set){const P=set==='Y'?[[[70,25,140],[190,85,250],[255,165,110]],[[40,30,120],[150,80,230],[255,130,170]],[[90,20,100],[230,90,200],[130,200,255]]]:[[[150,25,80],[255,105,160],[120,190,255]],[[100,20,90],[240,100,190],[170,150,255]],[[170,60,40],[255,150,100],[110,200,255]]];
  return[mapTxNeb('nb'+set+'1',P[0],41),mapTxNeb('nb'+set+'2',P[1],42),mapTxNeb('nb'+set+'3',P[2],43),mapTxDust('nbD',44)]}
-function mapNebFx(x,n,px,py,RR,tv,o){const set=MAPNP[n]||'X',T=mapNebTex(set),al=(n===56||n===68?.42:.5);
+function mapNebFx(x,n,px,py,RR,tv,o){const set=MAPNP[n]||'X',T=mapNebTex(set),al=(n===56||n===68?.14:.18);
  x.save();
  /* dust lanes first: they absorb a little light */
- x.globalAlpha=.34;x.save();x.translate(px+o.of[4]*RR,py+o.of[5]*RR);x.rotate(o.r0*.7+tv*.00001);x.scale(o.f[0],1);const hd=RR*1.1;x.drawImage(T[3],-hd,-hd,2*hd,2*hd);x.restore();
  x.globalCompositeOperation='screen';
  /* three emission layers; the third cross-fades so the gas slowly changes shape */
  const m=.5+.5*Math.sin(tv*.00018+o.ph);
  [[0,1,.000014,al],[1,-1,.00001,al*.85],[2,1,.000008,al*.7*(.25+.75*m)]].forEach(([l,dir,w,a])=>{const h=RR*o.z[l%2]*.98;x.save();x.translate(px+o.of[(l%2)*2]*RR,py+o.of[(l%2)*2+1]*RR);x.rotate(o.r0+dir*(tv*w)+l*1.9);x.scale(o.f[l%2],1);x.globalAlpha=a*(.85+.15*Math.sin(tv*.0005+l*2.3));x.drawImage(T[l],-h,-h,2*h,2*h);x.restore()});
  /* glowing cores */
- for(const c of o.cg){const a=c.a+c.w*tv,cx=px+Math.cos(a)*c.r*RR,cy=py+Math.sin(a)*c.r*RR,rad=RR*.3,g=x.createRadialGradient(cx,cy,0,cx,cy,rad);g.addColorStop(0,'rgba(255,225,235,.05)');g.addColorStop(1,'rgba(255,200,230,0)');x.fillStyle=g;x.fillRect(cx-rad,cy-rad,2*rad,2*rad)}
+ for(const c of o.cg){const a=c.a+c.w*tv,cx=px+Math.cos(a)*c.r*RR,cy=py+Math.sin(a)*c.r*RR,rad=RR*.3,g=x.createRadialGradient(cx,cy,0,cx,cy,rad);g.addColorStop(0,'rgba(255,225,235,.03)');g.addColorStop(1,'rgba(255,200,230,0)');x.fillStyle=g;x.fillRect(cx-rad,cy-rad,2*rad,2*rad)}
+ /* pearly sheen: a soft iridescent band that slowly sweeps across the tile, and fine glittering sparkles */
+  {const a=o.ph+tv*.00006,dx=Math.cos(a)*RR,dy=Math.sin(a)*RR,sw=((tv*.00004+o.ph*.3)%1)*1.6-.3,g=x.createLinearGradient(px-dx,py-dy,px+dx,py+dy),h=(tv*.012+o.ph*57)%360,al2=n===56||n===68?.07:.1;
+   [-.35,-.17,0,.17,.35].forEach((d,i)=>{const t=sw+d;if(t>=0&&t<=1)g.addColorStop(t,'hsla('+((h+i*48)%360).toFixed(0)+',80%,78%,'+(al2*(1-Math.abs(d)*2.2)).toFixed(3)+')')});
+   g.addColorStop(0,'hsla(0,0%,100%,0)');g.addColorStop(1,'hsla(0,0%,100%,0)');x.fillStyle=g;x.fillRect(px-RR,py-RR,2*RR,2*RR)}
+ for(const t of o.pr){const q=Math.max(0,Math.sin(tv*t.sp+t.ph));if(q<.15)continue;const sx=px+t.x*RR*.85,sy=py+t.y*RR*.85,sz=Math.max(.7,RR*.0055*t.s);x.fillStyle='hsl('+((t.h+tv*.02)%360).toFixed(0)+',85%,86%)';x.globalAlpha=q*q*.9;x.beginPath();x.arc(sx,sy,sz,0,6.283);x.fill()}
  /* embedded stars with glints */
  const SC=['rgb(190,215,255)','rgb(255,245,235)','rgb(255,215,170)'];
  for(const t of o.s2){const q=.55+.45*Math.sin(tv*t.sp+t.ph),sx=px+t.x*RR*.85,sy=py+t.y*RR*.85,sz=Math.max(.8,RR*.007*t.s);x.fillStyle=SC[t.c];x.strokeStyle=SC[t.c];x.globalAlpha=q*.85;x.beginPath();x.arc(sx,sy,sz,0,6.283);x.fill();
