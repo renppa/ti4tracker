@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.79</title>
+<title>TIT 2.80</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3657,6 +3657,9 @@ const SCTX=[["Gain 3 command tokens; Spend influence to gain more tokens (3:1)",
 /* Current turn: each strategy card of the active player with its primary and secondary text (Turn Tracker v13, Thunder's Edge standard mode) */
 function ttpTx(i){const L=((S.sc&&S.sc[i])||[]).slice().sort((a,b)=>a-b),cs=S.cs||{};if(!L.length)return'';
  return '<div class="tttx">'+L.map(c=>{const t=SCTX[c]||['',''],g=!!cs[c];return '<div class="tttc'+(g?' ttpg':'')+'" style="--sc:'+(g?'#8a8a96':STRATEGY_CARDS[c][1])+'"><div class="ttth">'+ttpIc(c)+'<b>'+esc(STRATEGY_CARDS[c][0])+'</b>'+(cs[c]===2?'<b class="ttpp2">PASSED</b>':'')+'</div><div class="tttp">'+esc(t[0])+'</div><i></i><div class="ttts">'+esc(t[1])+'</div></div>'}).join('')+'</div>'}
+function ttObjBox(i){const L=(S.obj||[]).filter(o=>!o.lk&&!o.s.includes(i)&&poG(o.k));if(!L.length)return'';
+ return '<div class="ttob">'+L.map(o=>{const q=poG(o.k),sec=q[3]&&/^Secret/i.test(q[3]),ic=sec?STGI.s:STGI[q[1]==1?1:2];return '<div class="ttol"><img src="'+ic+'" alt="" draggable="false"><span><b>'+esc(q[0])+'</b>'+esc(q[2])+'</span></div>'}).join('')+'</div>'}
+function ttTx2(i){const t=ttpTx(i)||'<div class="tttx"></div>',b=ttObjBox(i);return b?t.replace(/<\/div>$/,b+'</div>'):t}
 function ttpSc(i,io){const L=((S.sc&&S.sc[i])||[]).slice().sort((a,b)=>a-b),cs=S.cs||{};if(!L.length)return'';return '<div class="ttps">'+L.map(c=>'<span'+(cs[c]?' class="ttpg"':'')+' title="'+esc(STRATEGY_CARDS[c][0])+'" style="color:'+(cs[c]?'#8a8a96':STRATEGY_CARDS[c][1])+'">'+ttpIc(c)+(io?'':esc(STRATEGY_CARDS[c][0]))+(cs[c]===2?'<b class="ttpp2">PASSED</b>':'')+'</span>').join(' / ')+'</div>'}
 function dsToggle(){return '<button type="button" class="trk dsb'+(S.ds?' on':'')+'" aria-pressed="'+(S.ds?'true':'false')+'" onclick="S.ds=!S.ds;go()"><span class="trkt"><b>Include DS factions</b><small>Discordant Stars factions are listed below the normal ones</small></span><span class="trks"><i></i></span></button>'}
 function techPanelClick(e){if(S.techEdit||(e&&e.target&&e.target.closest&&e.target.closest('.tph,button,select')))return;S.techEdit=true;renderAction()}
@@ -3676,7 +3679,7 @@ function ocCard(o,n){if(ocHasImg(o.k)&&TH.oc!=='boxes')return ocCardImg(o,n);con
 function ttNextId(){if(!S||S.ta<0)return -1;const o=tmOrder();if(!o.length)return -1;const k=o.indexOf(S.ta);for(let j=1;j<=o.length;j++){const q=o[(k+j+o.length)%o.length];if(q!==S.ta&&!tmPassed(q))return q}return -1}
 function ttPt(i){const x=S.f[i];if(!(x>=0&&F[x]))return'';const k=F[x][1],p=FPORT[k];return p?';--pt:url('+p+')':''}
 function ttPanel(){if(!S||!S.trk||S.stat||S.view!=='action'||(S.sco&&!S.stat))return'';const i=S.ta;if(!(i>=0&&S.f[i]>=0))return'';const nm=nmGet(i),nx=ttNextId(),ok=nx>=0&&S.f[nx]>=0;
- const cur='<div class="ttlc" id="ttPn" title="Click to pause / resume this player\'s clock" onclick="tmToggle()" style="--fc:'+pcol(i)+ttPt(i)+'"><div class="ttbg"></div><div class="ttlh"><span>Current turn · '+tnN()+'</span><span class="ttla">'+((S.tga&&S.tga.n>0)?'<span>Longest turn <b>'+tcFmt(Math.max(S.tga.mx,curTurnMs()))+'</b></span><span>Avg turn <b>'+tcFmt(S.tga.ms/S.tga.n)+'</b></span>':'')+'<span>Round <b class="clkc" data-tmr="'+i+'">'+clkH(fmtH(rdTotMs(i)))+'</b></span></span></div><div class="ttlb"><div class="ttfr">'+flgP(i,'')+'</div><div class="ttln1"><b>'+esc(fvName(i))+'</b>'+(nm?'<small>'+esc(nm)+'</small>':'')+'</div>'+ttpTx(i)+'<b id="ttPT" class="ttlt clkc'+(S.tmp?' gpz':'')+'">'+clkH(tcFmt(curTurnMs()))+'</b></div></div>';
+ const cur='<div class="ttlc" id="ttPn" title="Click to pause / resume this player\'s clock" onclick="tmToggle()" style="--fc:'+pcol(i)+ttPt(i)+'"><div class="ttbg"></div><div class="ttlh"><span class="ttlhl"><span class="ttlhn"><b>'+esc(fvName(i))+'</b>'+(nm?'<small>'+esc(nm)+'</small>':'')+'</span><span>Current turn · '+tnN()+'</span></span><span class="ttla">'+((S.tga&&S.tga.n>0)?'<span>Longest turn <b>'+tcFmt(Math.max(S.tga.mx,curTurnMs()))+'</b></span><span>Avg turn <b>'+tcFmt(S.tga.ms/S.tga.n)+'</b></span>':'')+'<span>Round <b class="clkc" data-tmr="'+i+'">'+clkH(fmtH(rdTotMs(i)))+'</b></span></span></div><div class="ttlb"><div class="ttfr">'+flgP(i,'')+'</div>'+ttTx2(i)+'<b id="ttPT" class="ttlt clkc'+(S.tmp?' gpz':'')+'">'+clkH(tcFmt(curTurnMs()))+'</b></div></div>';
  const nxt='<div class="ttlx" role="button" tabindex="0" title="Next turn" onclick="ttNextBtn()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();ttNextBtn()}"'+(ok?' style="--fc:'+pcol(nx)+ttPt(nx)+'"':'')+'><div class="ttbg"></div><div class="ttlh"><span>Next turn</span><span>→</span></div><div class="ttlb">'+(ok?'<div class="ttfr">'+flgP(nx,'')+'</div><div class="ttln1"><b>'+esc(fvName(nx))+'</b></div>'+ttpSc(nx,1):'<div class="ttln1"><b>–</b></div>')+'</div></div>';
  return '<div class="ttl">'+cur+nxt+'</div>'}
 function rdTotMs(i){tmArr();return Math.max(0,tmNow(i)-((S.tmr0&&S.tmr0[i])||0))}
@@ -3903,6 +3906,13 @@ function stObj(){const O=(S.obj||[]).filter(o=>poG(o.k));
 .oc.ocI.lk .ocy{visibility:hidden}
 body:has(#stm[style*="flex"]) .oc.ocI .ocx,body:has(#stm[style*="flex"]) .oc.ocI .ocy{visibility:hidden!important;pointer-events:none!important}
 
+.ttl .ttlhl{display:flex;align-items:baseline;gap:1.1rem;min-width:0}
+.ttl .ttlhn{display:flex;align-items:baseline;gap:.5rem;text-transform:none;letter-spacing:.02em}
+.ttl .ttlhn b{font-size:1.15rem;color:var(--fc);text-shadow:0 .1rem .4rem #000}.ttl .ttlhn small{font-size:.8rem;color:#ddd}
+.ttl .tttx{align-items:center}
+.ttl .ttob{flex:1 1 0;min-width:16rem;max-width:44rem;display:flex;flex-direction:column;gap:.3rem;padding:.55rem .8rem;background:#0007;border:.1rem solid #ffffff30;border-radius:.7rem}
+.ttl .ttol{display:flex;align-items:flex-start;gap:.5rem;font-size:.92rem;line-height:1.2;color:#cfcfdc;font-weight:500;text-shadow:0 .1rem .3rem #000}
+.ttl .ttol img{height:1.5rem;width:auto;flex:none;margin-top:-.05rem}.ttl .ttol b{color:#fff;font-weight:800;margin-right:.35rem}
 .vttop .objs{flex-direction:column!important}.vttop .objs .og{flex:0 0 auto!important}
 .vttop .objs{align-self:stretch}
 .vttop .vptr{margin:auto}
