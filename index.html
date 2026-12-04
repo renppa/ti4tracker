@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.57</title>
+<title>TIT 2.58</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1109,12 +1109,12 @@ body:has(#stm.xstb:not(.xsout)[style*="flex"]) #bgfx{transform-origin:50% 78%;tr
 .xsh{z-index:70;position:absolute;top:12.5vh;left:50%;transform:translateX(-50%);font-weight:800;font-size:2.6vh;color:var(--fc,#f0c864);text-shadow:0 0 1vh #000;white-space:nowrap}
 .xsfan{position:absolute;left:0;right:0;top:30vh;height:var(--ch);--ch:min(62vh,calc(100vw*.62))}
 .xsc{position:absolute;left:50%;bottom:0;height:var(--ch);width:calc(var(--ch)*.8016);padding:0;border:0;background:none;cursor:pointer;border-radius:1.4vh;transform-origin:50% calc(var(--ch)*3.4);transform:translateX(-50%) rotate(var(--a));transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .2s;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
-.xsc img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:transform .22s}.xsc:hover>img,.xsc:focus-visible>img{transform:scale(1.2)}
+.xsc .xsw>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.xsc .xsw{display:block;position:relative;width:100%;height:100%;transition:transform .22s;transform-origin:50% 50%}.xsc:hover>.xsw,.xsc:focus-visible>.xsw{transform:scale(1.2)}
 .xsc:hover,.xsc:focus-visible{transform:translateX(-50%) rotate(var(--a)) translateY(-4vh);z-index:60!important;filter:drop-shadow(0 2vh 2.4vh #000d);outline:none}
 .xsc{z-index:var(--z)}.xsc.ro{cursor:default}
-.xsc.xsg>img{filter:grayscale(1) brightness(.72)}
+.xsc.xsg .xsw>img{filter:grayscale(1) brightness(.72)}
 .xsc.xsg:hover,.xsc.xsg:focus-visible{transform:translateX(-50%) rotate(var(--a));z-index:var(--z)!important;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
-.xsc.xsg:hover>img,.xsc.xsg:focus-visible>img{transform:none}
+.xsc.xsg:hover>.xsw,.xsc.xsg:focus-visible>.xsw{transform:none}
 .xsc .xst{position:absolute;top:.8vh;left:.8vh;background:#ffd23f;color:#201600;font-weight:800;border-radius:99px;padding:.2vh 1vh;font-size:2vh}
 .xsc .xstg{position:absolute;left:4%;bottom:3%;display:flex;align-items:center;pointer-events:none}.xsc .xstg img{height:5.4vh;width:auto;margin-right:-2.3vh;filter:drop-shadow(0 .3vh .4vh #000b)}
 .xsc .xso{position:absolute;left:5%;bottom:4%;display:flex}.xsc .xso .flg{height:6.4vh;width:auto;max-width:7vh;object-fit:contain}
@@ -2125,7 +2125,7 @@ function openStrat3d(){let m=$('stm');if(!m){m=document.createElement('div');m.i
  const owner=c=>S.sc.findIndex(l=>l&&l.includes(c)),tgv=c=>live?S.tgb[c]:S.tgt[c];
  const rem=STRATEGY_CARDS.map((x,c)=>c),k=rem.length,step=k>5?7.4:8.6;
  const seats=o.map((i,q)=>{const L=(S.sc[i]||[]).slice().sort((p,r)=>p-r);return `<button type="button" class="xsq ${i===cur?'cur':''}" style="--fc:${pcol(i)}" onclick="xsSeat(${i})" title="${esc(F[S.f[i]][0])}">${flgP(i,'')}</button>`}).join('');
- const cards=rem.map((c,q)=>{const a=((q-(k-1)/2)*step).toFixed(2),p=owner(c);return `<button type="button" class="xsc ${live&&p<0?'':'ro'}${p>=0?' xsg':''}" style="--a:${a}deg;--sc:${STRATEGY_CARDS[c][1]};--z:${q+1}" aria-label="${c+1} ${esc(STRATEGY_CARDS[c][0])}" ${live&&p<0?`onclick="xsPick(${c})"`:''}><img src="${SC_IMG[c]}" alt="${c+1} ${esc(STRATEGY_CARDS[c][0])}" draggable="false">${live&&p<0&&(S.tgb[c]||0)>0?`<span class="xstg">${Array.from({length:Math.min(S.tgb[c],12)},()=>`<img src="${TGI}" alt="" draggable="false">`).join('')}</span>`:(!live&&p<0&&tgv(c)?`<span class="xst">${tgv(c)} TG</span>`:'')}${p>=0?`<span class="xso" style="--fc:${pcol(p)}">${flgP(p,'')}</span>`:''}</button>`}).join('');
+ const cards=rem.map((c,q)=>{const a=((q-(k-1)/2)*step).toFixed(2),p=owner(c);return `<button type="button" class="xsc ${live&&p<0?'':'ro'}${p>=0?' xsg':''}" style="--a:${a}deg;--sc:${STRATEGY_CARDS[c][1]};--z:${q+1}" aria-label="${c+1} ${esc(STRATEGY_CARDS[c][0])}" ${live&&p<0?`onclick="xsPick(${c})"`:''}><span class="xsw"><img src="${SC_IMG[c]}" alt="${c+1} ${esc(STRATEGY_CARDS[c][0])}" draggable="false">${live&&p<0&&(S.tgb[c]||0)>0?`<span class="xstg">${Array.from({length:Math.min(S.tgb[c],12)},()=>`<img src="${TGI}" alt="" draggable="false">`).join('')}</span>`:(!live&&p<0&&tgv(c)?`<span class="xst">${tgv(c)} TG</span>`:'')}${p>=0?`<span class="xso" style="--fc:${pcol(p)}">${flgP(p,'')}</span>`:''}</span></button>`}).join('');
  const hint=live?(sp<0?'<div class="xsh">Tap the speaker</div>':''):'';
  m.innerHTML=`<div class="xsf"><div class="xsstar">${xsStars()}</div><div class="xssh"></div><div class="xstop">${seats}</div>${hint}<div class="xsfan" style="--n:${k}">${cards}</div>
  ${live?`<button type="button" id="xsmib" class="xsspk xsmib" onclick="xmOpen()">Manipulate Investments</button><label class="xsspk" id="xsspk1" title="Speaker"><span>Speaker</span><select aria-label="Speaker" onchange="setSpk(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>`<option value="${i}" ${sp===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`).join('')}</select></label>`:''}<button class="xsgear" onclick="xsMenu()" aria-label="Menu">⚙</button>${live?'':'<button class="xsx" onclick="closeStrat()" aria-label="Close">✕</button>'}
