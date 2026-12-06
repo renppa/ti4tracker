@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.97</title>
+<title>TIT 2.99</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1214,7 +1214,7 @@ body.bgmap .rdbar{min-width:7.5rem}
 
 /* ===== VP score track with faction tokens (TIT 2.10) ===== */
 .sxr{display:flex;flex-direction:column;gap:.3rem;margin:.5rem 0;color:var(--fc)}.sxc{display:flex;flex-wrap:wrap;gap:.3rem}.sxb{border:.14rem solid var(--cc);background:transparent;color:var(--cc);padding:.3rem .6rem;border-radius:.6rem;font-weight:700;cursor:pointer}.sxb.on{background:var(--cc);color:#111}.sxb:disabled{opacity:.3;cursor:not-allowed}
-.scrow{display:flex;justify-content:center;align-items:flex-start;gap:.7rem;margin:.8rem auto;width:100%}.scrow img{flex:0 1 11%;min-width:0;max-width:12.5rem;height:auto;aspect-ratio:1/1.25;object-fit:contain;display:block;border-radius:.4rem;box-shadow:0 0 .8rem color-mix(in srgb,var(--cc) 40%,transparent);transition:filter .3s}.scrow img.pd{filter:grayscale(1) brightness(.4);box-shadow:none}
+.scrow{display:flex;justify-content:center;align-items:flex-start;gap:.7rem;margin:.8rem auto;width:100%}.scrow img{flex:0 1 11%;min-width:0;max-width:12.5rem;height:auto;aspect-ratio:1/1.25;object-fit:contain;display:block;transition:filter .3s}.scrow img.pd{filter:grayscale(1) brightness(.4)}
 .throw{display:flex;align-items:center;gap:.7rem;margin-top:.45rem}.throw>span{flex:0 0 8.6rem;color:var(--m,#b8b0d8);font-size:.95rem}.throw .seg{display:flex;flex:1;gap:.4rem}.throw .seg .tho{flex:1;text-align:center;justify-content:center}
 .vptr{position:relative;z-index:0;isolation:isolate;width:48%;margin:1.2rem auto;user-select:none}
 @media(max-width:720px){.vptr{width:100%}}
@@ -2090,7 +2090,7 @@ function scTog(c,e){
  if(S.view!=='action'||S.stat||!S.sc||!S.f.length||(S.sT&&S.sT.open))return;if([...document.querySelectorAll('.mo,.smo')].some(m=>getComputedStyle(m).display!=='none'))return;
  const L=S.sc.find(l=>l&&l.includes(c));if(!L)return;S.cs=S.cs||{};const cur=S.cs[c]||0,oth=L.filter(x=>x!==c);
  /* a player with two strategy cards can only PASS once both are played: until then it just toggles crossed-out */
- S.cs[c]=cur===0?1:cur===1?((oth.length&&(oth.some(x=>!S.cs[x])||oth.some(x=>S.cs[x]===2)))?0:2):0;if(cur===0&&S.cs[c]===1){scShow(c);try{mapFxCard(c)}catch(e){}try{scAnnounce(c)}catch(e){}}if(e)e.preventDefault();renderAction()}
+ S.cs[c]=cur===0?1:cur===1?((oth.length&&(oth.some(x=>!S.cs[x])||oth.some(x=>S.cs[x]===2)))?0:2):0;if(cur===0&&S.cs[c]===1){try{mapFxCard(c)}catch(e){}try{scAnnounce(c)}catch(e){}}if(e)e.preventDefault();renderAction()}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!/^[1-8]$/.test(e.key))return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;scTog(+e.key-1,e)});
 const stMs=()=>S.sT.acc+(S.sT.run?Date.now()-S.sT.t0:0);
 function stFreeze(){const t=S.sT;if(t.run){t.acc+=Date.now()-t.t0;t.run=false}}
