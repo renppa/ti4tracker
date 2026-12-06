@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 2.99</title>
+<title>TIT 3.03</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1216,6 +1216,8 @@ body.bgmap .rdbar{min-width:7.5rem}
 .sxr{display:flex;flex-direction:column;gap:.3rem;margin:.5rem 0;color:var(--fc)}.sxc{display:flex;flex-wrap:wrap;gap:.3rem}.sxb{border:.14rem solid var(--cc);background:transparent;color:var(--cc);padding:.3rem .6rem;border-radius:.6rem;font-weight:700;cursor:pointer}.sxb.on{background:var(--cc);color:#111}.sxb:disabled{opacity:.3;cursor:not-allowed}
 .scrow{display:flex;justify-content:center;align-items:flex-start;gap:.7rem;margin:.8rem auto;width:100%}.scrow img{flex:0 1 11%;min-width:0;max-width:12.5rem;height:auto;aspect-ratio:1/1.25;object-fit:contain;display:block;transition:filter .3s}.scrow img.pd{filter:grayscale(1) brightness(.4)}
 .throw{display:flex;align-items:center;gap:.7rem;margin-top:.45rem}.throw>span{flex:0 0 8.6rem;color:var(--m,#b8b0d8);font-size:.95rem}.throw .seg{display:flex;flex:1;gap:.4rem}.throw .seg .tho{flex:1;text-align:center;justify-content:center}
+.fvhk.on{border-color:var(--gold);color:var(--gold)}button.hk.fvhk{color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.tools .pvtopb{margin-right:.5rem}.tools .pvtopb::after{content:none!important}.tools .pvtopb svg{display:none}.fvhk{margin-left:auto}.spkin{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--gold);margin-left:0;padding:.5rem .9rem;border:.12rem solid var(--bd);border-radius:.8rem;background:rgba(255,255,255,.04);align-self:center}.spkin select{width:auto;min-width:12rem;border:0;background:transparent;color:var(--tx,#fff);font-weight:700;padding:.1rem .3rem;cursor:pointer}.spkin select option{background:#1a1640;color:#fff}
 .vptr{position:relative;z-index:0;isolation:isolate;width:48%;margin:1.2rem auto;user-select:none}
 @media(max-width:720px){.vptr{width:100%}}
 @media(min-width:721px) and (max-width:1100px){.vptr{width:70%}}
@@ -1364,9 +1366,10 @@ const NOV=(v,i)=>!!(S.asn&&S.asn[i])||v.riders.length>0&&(!XX(i)||v.riders.some(
 const COLORS=[['Red','#e63946'],['Blue','#2e7bff'],['Green','#2ecc71'],['Yellow','#ffd23f'],['Purple','#9b59ff'],['Orange','#ff8a1f'],['Pink','#ff6fb5'],['Black','#3a3a3a']];
 const pcol=i=>(S.pc&&S.pc[i])||(S.f[i]>=0?F[S.f[i]][2]:'var(--bd)');
 function voteOrder(){const n=S.f.length;let o=S.f.map((x,i)=>i).filter(i=>S.f[i]>=0);const k=spIdx();
- if(k>=0){o=[];for(let j=1;j<=n;j++){const i=S.hack?((k-j)%n+n)%n:(k+j)%n;if(S.f[i]>=0)o.push(i)}}
+ if(k>=0){o=[];for(let j=1;j<=n;j++){const i=(k+j)%n;if(S.f[i]>=0)o.push(i)}}
  const ar=o.find(i=>F[S.f[i]][0]==='The Argent Flight');if(ar!==undefined)o=[ar,...o.filter(i=>i!==ar)];
- const ed=o.find(i=>F[S.f[i]][0]==='The Edyn Mandate'&&((S.tech&&S.tech[i])||[]).includes('Encrypted Trade Hub'));if(ed!==undefined)o=[...o.filter(i=>i!==ed),ed];return o}
+ const ed=o.find(i=>F[S.f[i]][0]==='The Edyn Mandate'&&((S.tech&&S.tech[i])||[]).includes('Encrypted Trade Hub'));if(ed!==undefined)o=[...o.filter(i=>i!==ed),ed];const hk=hackI();if(hk>=0&&o.includes(hk))o=[...o.filter(i=>i!==hk),hk];return o}
+function hackI(){return(typeof S.hack==='number'&&S.f[S.hack]>=0)?S.hack:-1}
 let TOL,TOT=0;
 function trkNote(){if(TOL===undefined){TOL=S.ta;TOT=0}else if(TOL!==S.ta){TOL=S.ta;TOT=Date.now()}}
 function turnOrder(){
@@ -1386,14 +1389,18 @@ window.addEventListener('resize',()=>{try{toCenter()}catch(e){}});
 function updDots(){try{ttDraw()}catch(e){}if(S.step<3){$('dots').innerHTML='';return}if(S.view==='action'){$('dots').innerHTML=turnOrder();try{ttNextTouch()}catch(e){}try{toCenter();requestAnimationFrame(()=>{try{toCenter()}catch(e){}});setTimeout(()=>{try{toCenter()}catch(e){}},400);setTimeout(()=>{try{toCenter()}catch(e){}},1800)}catch(e){}return}const o=voteOrder();
  let h='';
  $('dots').innerHTML=h}
-function spkVoteRow(){return `<div class="spkrow"><label for="spk4">Speaker</label><select id="spk4" onchange="setVoteSpeaker(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>x>=0?`<option value="${i}" ${spIdx()===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`:'').join('')}</select>${vdOn()?'':agInfoItems()}</div>`}
+function spkSel(){return `<label class="spkin" for="spk4">Speaker<select id="spk4" onchange="setVoteSpeaker(this.value)"><option value="">Choose speaker…</option>${S.f.map((x,i)=>x>=0?`<option value="${i}" ${spIdx()===i?'selected':''}>${i+1}. ${esc(F[x][0])}</option>`:'').join('')}</select></label>`}
+function spkVoteRow(){return `<div class="spkrow">${vdOn()?'':agInfoItems()}</div>`}
 function asnTog(i){pushUndo();S.asn=S.asn||{};if(S.asn[i])delete S.asn[i];else{S.asn[i]=true;const v=S.v[i];if(v){v.c=null;v.votes=0;v.pi=false}}rv();renderFV()}
 function setVoteSpeaker(v){S.sp=v;updDots();renderFV();rv();updateRiderInfo()}
-function setHack(c){S.hack=c;updDots();renderFV();if($('vb'))rv()}
-function renderFV(){const b=$('fv');if(!b)return;const o=voteOrder();if(!o.length||spIdx()<0){b.innerHTML='';return}
+function setHack(c){pushUndo();S.hack=(c===''||c==null||c===false)?false:+c;hkClose();updDots();renderFV();if($('vb'))rv()}
+function hkClose(){const m=$('hkm');if(m)m.style.display='none'}
+function hkOpen(){let m=$('hkm');if(!m){m=document.createElement('div');m.id='hkm';m.className='mo';m.onclick=e=>{if(e.target===m)hkClose()};document.body.appendChild(m)}
+ const cur=hackI();m.innerHTML=`<div class="mb" style="max-width:30rem"><div class="mh"><h3>Hack Election</h3><button onclick="hkClose()">✕ Close</button></div><p class="stn">During this agenda, you vote last. Choose the faction that votes last.</p><div class="rndl">${S.f.map((x,i)=>x>=0?`<button class="rndc ${cur===i?'on':''}" style="--fc:${pcol(i)}" onclick="setHack(${i})">${cur===i?'● ':''}${esc(fvShort(i))}</button>`:'').join('')}</div><div class="act">${cur>=0?'<button class="ghost" onclick="setHack(false)">Clear Hack Election</button>':''}<button class="go" onclick="hkClose()">Close</button></div></div>`;m.style.display='flex'}
+function renderFV(){const b=$('fv');if(!b)return;const o=voteOrder();if(!o.length||spIdx()<0){b.innerHTML=spkSel();return}
  const f=o[0],ar=F[S.f[f]][0]==='The Argent Flight';
- const sub=ar?'The Argent Flight always votes first.':S.hack?'Hack Election: voting starts from the speaker’s right and goes counterclockwise.':'Voting starts from the player to the speaker’s left; the speaker votes last.';
- b.innerHTML=`<div><div class="fvl">Votes first</div><div class="fvn" style="--fc:${pcol(f)}">${flgP(f,'fl-lg')}${esc(fvName(f))}</div></div><div class="fvr"><div class="fvs">${sub}</div><div class="fvo">${o.map((i,k)=>`<span class="fvp" style="--fc:${pcol(i)}">${flgP(i,'fl-sm')}${esc(fvShort(i))}${i===spIdx()?' · Speaker':''}</span>`).join('<em>→</em>')}</div></div><label class="hk fvhk"><input type="checkbox" ${S.hack?'checked':''} onchange="setHack(this.checked)"> Hack Election</label>`}
+ const sub=ar?'The Argent Flight always votes first.':hackI()>=0?'Hack Election: '+esc(fvName(hackI()))+' votes last.':'Voting starts from the player to the speaker’s left; the speaker votes last.';
+ b.innerHTML=`<div><div class="fvl">Votes first</div><div class="fvn" style="--fc:${pcol(f)}">${flgP(f,'fl-lg')}${esc(fvName(f))}</div></div><div class="fvr"><div class="fvs">${sub}</div><div class="fvo">${o.map((i,k)=>`<span class="fvp" style="--fc:${pcol(i)}">${flgP(i,'fl-sm')}${esc(fvShort(i))}${i===spIdx()?' · Speaker':''}</span>`).join('<em>→</em>')}</div></div><button type="button" class="hk fvhk${hackI()>=0?' on':''}" onclick="hkOpen()">Hack Election${hackI()>=0?' · '+esc(fvShort(hackI())):''}</button>${spkSel()}`}
 function addT(){S.hack=false;if(S.ag&&S.t0){S.tt=(S.tt||0)+Math.max(0,(S.te||Date.now())-S.t0);S.t0=0}}
 const REC={Arborec:'Green90,Blue10|Green|Black,Yellow,Green',Argent:'Orange|Orange|Green,Blue',Letnev:'Red80,Black20|Black|Red,Blue',Saar:'Green50,Yellow25,Orange25|Orange|Yellow',Keleres:'Yellow40,Orange40,Purple40,Blue20|Purple,Blue|Yellow,Orange',Muaat:'Red50,Orange50|Red|Orange,Red',Hacan:'Orange70,Yellow30|Yellow|Yellow',Empyrean:'Purple|Purple|Red,Pink',Sol:'Yellow60,Blue40|Blue|Yellow,Blue',Creuss:'Blue|Blue|Black,Blue,Purple',L1Z1X:'Black70,Red30|Blue|Red',Mahact:'Yellow|Yellow|Purple',Mentak:'Orange50,Black50|Orange,Yellow|Yellow,Orange',Naalu:'Green|Orange,Yellow|Green,Yellow','Naaz-Rokha':'Green|Green|Yellow',Nekro:'Red|Red|Red,Black',Nomad:'Blue50,Purple50|Blue|Purple,Blue',Sardakk:'Black70,Red30|Black,Red|Red',Ul:'Pink|Pink|Pink','Jol-Nar':'Blue|Blue,Purple|Blue',Cabal:'Red60,Black40|Red|Red,Pink',Winnu:'Orange60,Yellow40|Purple|Yellow,Orange',Xxcha:'Green,Blue|Blue,Green|Green',Yin:'Purple90,Yellow10|Black|Purple,Yellow',Yssaril:'Green65,Yellow65,Red25,Black10|Yellow,Green|Green',Crimson:'Red90,Black10|Red|Blue,Black',Deepwrought:'Blue60,Green40|Blue|Green,Yellow',Firmament:'Purple50,Black30,Blue20|Blue,Black|Red,Purple','Last Bastion':'Blue50,Yellow30,Green20|Blue|Yellow,Green','Ral Nel':'Green50,Red30,Black20|Green|Yellow,Red'};
 const REC_L=['Recommended','Alternative','Possible'];
@@ -1781,7 +1788,7 @@ function gpToggle(){
 function apPause(){const a=S.ap;if(a.run){a.acc+=Date.now()-a.t0;a.run=false;a.state='paused'}syncClock();renderAction()}
 const custTaken=()=>!!(S.hold&&S.hold[2]!=null);
 function backToAction(){if(!S.stat)return;pushUndo();S.stat=false;syncClock();renderAction()}
-function statusStart(){if(S.scar===true){statusStart2();return}scqOpen()}
+function statusStart(){statusStart2()}
 function scqOpen(){soModal('scq',`<div class="mb" style="max-width:28rem"><div class="mh"><h3>Entropic Scar</h3></div><p class="stn" style="margin:.2rem 0 1.2rem;font-size:1.15rem">Is the Entropic Scar in the game?</p><div style="display:flex;gap:.6rem;justify-content:flex-end"><button class="ghost" onclick="scqAns(false)">No</button><button class="go" onclick="scqAns(true)">Yes</button></div></div>`)}
 function scqAns(v){S.scar=v;const m=$('scq');if(m)m.style.display='none';statusStart2()}
 function statusStart2(){S.gp=false;S.gpap=false;S.gpst=false;if(S.sc&&S.f.length&&S.f.every((x,i)=>(S.sc[i]||[]).length&&S.sc[i].every(c=>S.cs&&S.cs[c]===2)))S.cs={};const a=S.ap;if(a.run){a.acc+=Date.now()-a.t0;a.run=false}if(a.state==='running')a.state='paused';S.stat=true;syncClock();renderAction()}
@@ -2442,7 +2449,7 @@ function actionDetail(n,a,before){
  if(n==='pickSC'){const cards=(S.sc?.[i]||[]).map(c=>`${c+1} ${STRATEGY_CARDS[c]?.[0]||''}`);return `${logPlayer(i)} strategy cards: ${cards.length?cards.join(', '):'none selected'}.`}
  if(n==='execOrder')return 'Opened an agenda resolution using Executive Order.';
  if(n==='setXA')return `${logPlayer(i)} extra action / Rider selection ${a[1]?'enabled':'cleared'}.`;
- if(n==='setHack')return `Hack / variant mode ${a[0]?'enabled':'disabled'}.`;
+ if(n==='setHack')return a[0]===false||a[0]===''?'Hack Election cleared.':'Hack Election: a faction votes last.';
  if(n==='statusStart')return 'Started the Status Phase tracker.';
  if(n==='statusGo')return 'Advanced the Status Phase tracker.';
  if(n==='apStart')return 'Started or resumed the Action Phase timer.';
@@ -2462,7 +2469,7 @@ function goalRow(){return `<div class="goalrow"><span>Victory point goal</span>$
 
 /* ===== VP HISTORY, WIN, SUMMARY ===== */
 let WT;
-function hideOv(){['sum','vpm','stm','dm','srm','abm','acm','tbm','lwm','elm','scm','sxm','gsm'].forEach(id=>{const e=$(id);if(e)e.style.display='none'})}
+function hideOv(){['sum','vpm','stm','dm','srm','abm','acm','tbm','lwm','elm','scm','sxm','gsm','hkm'].forEach(id=>{const e=$(id);if(e)e.style.display='none'})}
 function snap(p,delta,label){if(!S.hist.length)S.hist.push({t:0,tot:S.f.map(()=>0),p:null,d:0,txt:'Game start'});
  const tot=S.f.map((x,i)=>vpOf(i).t);S.hist.push({t:gtNow(),tot,p,d:delta,txt:label});
  if(S.won!=null&&Math.max(...tot)<S.goal)S.won=null;
@@ -2949,7 +2956,10 @@ function agTally(){const es=S.ag&&mode(S.ag)==='res';
 function esAdd(){if((S.esTot||0)>=4)return;pushUndo();S.esTot=(S.esTot||0)+1;S.ags=(S.ags||0)+1;go()}
 function agSkip(){pushUndo();agTally();addT();S.used.add(S.ag.n);S.step=3;S.q='';go();pvAfter()}
 function pvAfter(){return;if(!S.pv||!S.abd)return;const more=vdOn()?(S.vd.ph.st==='active'&&S.vd.ph.kind!=='exec'&&S.vd.ph.resolved<vdReq()):((S.agr||0)<2+(S.ags||0));if(more)pvOpen('after')}
-function pvEditBtn(){return S.abd?`<span class="pvg"><button class="ghost pveb" onclick="agSoOpen()">Score Agenda Phase SO</button><button class="ghost pveb" onclick="pvOpen(S.pv?'edit':'start')">✎ Influence</button></span>`:''}
+function pvEditBtn(){return S.abd?'<span class="pvsrc" hidden></span>':''}
+function pvTopSync(){try{const t=document.getElementById('tools');if(!t)return;t.querySelectorAll('.pvtopb').forEach(e=>e.remove());const app=document.getElementById('app');if(!app||!app.querySelector('.pvsrc')||!S||!S.abd)return;const a=t.querySelector('.tlt');if(!a)return;
+ a.insertAdjacentHTML('beforebegin','<button class="ghost tlt pvtopb" onclick="agSoOpen()">Score Agenda Phase SO</button><button class="ghost tlt pvtopb" onclick="pvOpen(S.pv?\'edit\':\'start\')">✎ Influence</button>')}catch(e){}}
+try{new MutationObserver(pvTopSync).observe(document.getElementById('app'),{childList:true,subtree:true})}catch(e){}
 var AGSO={n:null,i:null};
 function agSoList(){const by=soScored().by;return SECRET_OBJECTIVES.filter(n=>SO_INFO[n]&&SO_INFO[n][0]==='G').map(n=>({n,by:by[n]||null}))}
 function agSoOpen(){AGSO={n:null,i:null};agSoDraw()}
@@ -2978,7 +2988,7 @@ function pvOpen(kind){let m=$('pvm');if(!m){m=document.createElement('div');m.id
 function pvStep(i,d){const e=document.querySelector('#pvm .pvin[data-i="'+i+'"]');if(e)e.value=Math.max(0,(parseInt(e.value,10)||0)+d)}
 function pvBtn(){return S.abd?`<div style="margin:.2rem 0 1rem"><button class="ghost" onclick="pvOpen(S.pv?'edit':'start')">✎ Edit planet influence (${S.pv?'max / left':'not set'})</button></div>`:''}
 function pvReset(){(S.pvMax||[]).forEach((n,i)=>{const e=document.querySelector('#pvm .pvin[data-i="'+i+'"]');if(e&&n!=null)e.value=n})}
-function pvClose(){const m=$('pvm');if(m)m.style.display='none';if(ABSPEND){ABSPEND=false;absOpen()}}
+function pvClose(){const m=$('pvm');if(m)m.style.display='none';if(ABSPEND){ABSPEND=false}}
 function pvSave(){const st=S.pvKind==='start',a=S.f.map(()=>null);document.querySelectorAll('#pvm .pvin').forEach(x=>{const n=x.value.trim();a[+x.dataset.i]=n===''?0:Math.max(0,parseInt(n,10)||0)});S.pv=a;if(st)S.pvMax=a.slice();if(Array.isArray(S.v))S.v.forEach((v,i)=>{if(a[i]!=null&&v.votes>a[i])v.votes=a[i]});pvClose();if(S.view==='agenda'&&S.step===4&&Array.isArray(S.v)&&$('vb')){rv()}}
 function helpOpen(){let m=$('hlm');if(!m){m=document.createElement('div');m.id='hlm';m.className='mo';m.style.zIndex=100;m.onclick=e=>{if(e.target===m)helpClose()};document.body.appendChild(m)}
  m.innerHTML=`<div class="mb" style="max-width:36rem"><div class="mh"><h3>Help</h3><button onclick="helpClose()">✕ Close</button></div><ul class="hlp">
@@ -3885,7 +3895,7 @@ const EMP=()=>S.f.findIndex(x=>x>=0&&F[x][0]==='The Empyrean');
 function bpBonus(i){if(S.bp==null||S.bp!==i)return 0;const e=EMP();if(e<0||e===i)return 0;const v=S.v[i],w=S.v[e];
  if(!v||!w||NOV(v,i)||!voted(v)||v.c===ABS||NOV(w,e)||!voted(w)||w.c===ABS||v.c!==w.c)return 0;
  if(v.votes+piBonus(i)+arBonus(i)<1||w.votes+piBonus(e)+arBonus(e)<1)return 0;return 4}
-function bpBtn(i){const e=EMP();if(e<0||e===i)return '';const own=S.bp===i,other=S.bp!=null&&!own,b=bpBonus(i);
+function bpBtn(i){const e=EMP();if(e<0||e===i)return '';const own=S.bp===i,other=S.bp!=null&&!own,b=bpBonus(i);if(other)return '';
  return `<button type="button" class="psb${own?' on':''}" ${other?`disabled title="Blood Pact is held by ${esc(F[S.f[S.bp]][1])}"`:`title="Action: place faceup in your play area. Return it to the Empyrean player when you activate a system with their units."`} onclick="togBP(${i})">Blood Pact${own?` <b>${b?'+ 4':'held'}</b>`:''}</button>`}
 function togBP(i){S.bp=S.bp===i?null:i;rv()}
 function psBtn(i){const p=psPen(i);return `<button type="button" class="psb${p?' on':''}" onclick="psOpen(${i})">Political Secret${p?` <b>+ ${p}</b>`:''}</button>`}
