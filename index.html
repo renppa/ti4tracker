@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.06</title>
+<title>TIT 3.07</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -2007,7 +2007,7 @@ function renderAction(){try{updDots()}catch(e){}try{scobUpd()}catch(e){}
   h+='</div>'+vpTrHtml('top')+'</section></div>';
  if(S.stat)h+=secStrip()+statusBox();
  h+=S.sco&&!S.stat?vpPanel():`<div class="tpanel tpclk${S.techEdit?' ed':''}"${S.techEdit?'':' title="Click to edit techs"'} onclick="techPanelClick(event)"><div class="tcs one${S.f.length>=5?' dense':''}" style="--n:${S.f.length}">${S.f.map((x,i)=>{const L=techSorted(i);return `<div class="tc" style="--fc:${pcol(i)}"><div class="tch"><b>${esc(fvName(i))}</b><span class="tui">${techIcons(i,L)}</span></div><div class="tcl">${techCols(i,L.filter(t=>!uuKey(t)))}</div>${S.techEdit?`<select onchange="addTech(${i},this.value)">${techOpts(i)}</select>`:''}</div>`}).join('')}</div>${S.techEdit?'<div class="tph" style="justify-content:flex-end;margin:.7rem 0 0"><button class="go" onclick="event.stopPropagation();S.techEdit=false;renderAction()">✓ Done</button></div>':''}</div>`;
- h+=ttPanel()+scRowHtml()+vpTrHtml('bottom');const pool=g=>{const L=PO.map((q,k)=>[q,k]).filter(([q,k])=>q[1]===g);return L.length?L.map(([q,k])=>{const on=S.obj.some(o=>o.k===k);return `<button class="pob${on?' sel':''}" aria-pressed="${on?'true':'false'}" title="${esc(q[2])}${on?' – selected, click to remove':''}" onclick="${on?'rmObj':'addObj'}(${k})">${esc(q[0])}</button>`}).join(''):'<span style="color:var(--m)">All added</span>'};
+ h+=ttPanel()+scRowHtml()+vpTrHtml('bottom');const pool=g=>{const L=PO.map((q,k)=>[q,k]).filter(([q,k])=>q[1]===g).sort((a,b)=>a[0][0].localeCompare(b[0][0],'en',{sensitivity:'base'}));return L.length?L.map(([q,k])=>{const on=S.obj.some(o=>o.k===k);return `<button class="pob${on?' sel':''}" aria-pressed="${on?'true':'false'}" title="${esc(q[2])}${on?' – selected, click to remove':''}" onclick="${on?'rmObj':'addObj'}(${k})">${esc(q[0])}</button>`}).join(''):'<span style="color:var(--m)">All added</span>'};
  const secPool=()=>{const L=SECRET_OBJECTIVES.map((n,i)=>[n,i]).filter(([n])=>{const j=(S.xo||[]).findIndex(x=>x.n===n);return !(j>=0&&S.obj.some(o=>o.k===1000+j))});return L.length?L.map(([n,i])=>`<button class="pob" title="${esc((typeof SO_INFO!=='undefined'&&SO_INFO[n]&&SO_INFO[n][1])||'')}" onclick="addSec(${i})">${esc(n)}</button>`).join(''):'<span style="color:var(--m)">All added</span>'};
  if(S.stat||S.sco)h+=`<div class="pool"><div class="pg"><div class="pgl">Stage I · 1 VP</div><div class="pgb">${pool(1)}</div></div><div class="pg"><div class="pgl">Stage II · 2 VP</div><div class="pgb">${pool(2)}</div></div><div class="pg"><div class="pgl">Secret · 1 VP</div><div class="pgb">${secPool()}</div></div></div>`;
  const tz=$('toolz');if(tz)tz.innerHTML=toolsHtml();
@@ -2237,7 +2237,7 @@ function soOpen(keep){const m0=$('som'),sc=keep&&m0&&m0.querySelector('.sol')?m0
  <div class="sofoot"><span>Tap a card to cross it out – saved only on this device.</span>${Object.keys(SOMK).length?'<button onclick="soClear()">Clear marks</button>':''}</div>
  ${scored.length?`<details class="sosc"><summary>Already scored (${scored.length})</summary>${scored.map(n=>`<div class="sos"><b>${esc(n)}</b><span>${by[n].map(p=>esc(fvKey(S.f[p],F[S.f[p]][1]))).join(', ')}</span><small>${esc(SO_INFO[n][1])}</small></div>`).join('')}</details>`:''}</div>`);
  const l=$('som').querySelector('.sol');if(l&&sc)l.scrollTop=sc}
-function poOpen(){const rev=new Set((S.obj||[]).map(o=>o.k)),grp=v=>PO.map((o,k)=>({o,k})).filter(x=>x.o[1]===v&&!rev.has(x.k)),g1=grp(1),g2=grp(2),
+function poOpen(){const rev=new Set((S.obj||[]).map(o=>o.k)),grp=v=>PO.map((o,k)=>({o,k})).filter(x=>x.o[1]===v&&!rev.has(x.k)).sort((a,b)=>a.o[0].localeCompare(b.o[0],'en',{sensitivity:'base'})),g1=grp(1),g2=grp(2),
  sec=(t,a)=>`<h4 class="pot">${t} <i>${a.length}</i></h4>${a.map(x=>`<div class="por"><b>${esc(x.o[0])}</b><small>${esc(x.o[2])}</small></div>`).join('')||'<p class="sonote">All revealed.</p>'}`;
  soModal('pom',`<div class="mb"><div class="mh"><h3>Public objectives not yet revealed</h3><button onclick="poClose()">✕ Close</button></div>
  <p class="sonote">These public objectives have not been revealed yet, so any of them could still come up.</p>
