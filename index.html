@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.03</title>
+<title>TIT 3.05</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -2097,7 +2097,7 @@ function scTog(c,e){
  if(S.view!=='action'||S.stat||!S.sc||!S.f.length||(S.sT&&S.sT.open))return;if([...document.querySelectorAll('.mo,.smo')].some(m=>getComputedStyle(m).display!=='none'))return;
  const L=S.sc.find(l=>l&&l.includes(c));if(!L)return;S.cs=S.cs||{};const cur=S.cs[c]||0,oth=L.filter(x=>x!==c);
  /* a player with two strategy cards can only PASS once both are played: until then it just toggles crossed-out */
- S.cs[c]=cur===0?1:cur===1?((oth.length&&(oth.some(x=>!S.cs[x])||oth.some(x=>S.cs[x]===2)))?0:2):0;if(cur===0&&S.cs[c]===1){try{mapFxCard(c)}catch(e){}try{scAnnounce(c)}catch(e){}}if(e)e.preventDefault();renderAction()}
+ S.cs[c]=cur===0?1:cur===1?((oth.length&&(oth.some(x=>!S.cs[x])||oth.some(x=>S.cs[x]===2)))?0:2):0;if(cur===0&&S.cs[c]===1){try{mapFxCard(c)}catch(e){}try{scAnnounce(c)}catch(e){}}if(e)e.preventDefault();const own=S.sc.findIndex(l=>l&&l.includes(c));if(S.cs[c]===2&&own>=0&&own===S.ta&&tmPassed(own)){renderAction();try{ttNext()}catch(x){}return}renderAction()}
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||!/^[1-8]$/.test(e.key))return;const t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;scTog(+e.key-1,e)});
 const stMs=()=>S.sT.acc+(S.sT.run?Date.now()-S.sT.t0:0);
 function stFreeze(){const t=S.sT;if(t.run){t.acc+=Date.now()-t.t0;t.run=false}}
@@ -3688,7 +3688,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')scHide()});
 /* ===== TURN TRACKER ===== */
 function tmArr(){const n=S.f.length;S.tm=Array.isArray(S.tm)?S.tm:[];while(S.tm.length<n)S.tm.push(0);if(S.tm.length>n)S.tm.length=n;return S.tm}
 function tmOrder(){return S.f.map((x,i)=>i).filter(i=>S.f[i]>=0&&((S.sc&&S.sc[i])||[]).length).sort((a,b)=>scMin(a)-scMin(b)||a-b)}
-function tmPassed(i){const L=(S.sc&&S.sc[i])||[],cs=S.cs||{};return L.length>0&&L.every(c=>cs[c]===2)}
+function tmPassed(i){const L=(S.sc&&S.sc[i])||[],cs=S.cs||{};return L.length>0&&L.some(c=>cs[c]===2)}
 function tmBank(){if(!S||S.tmt0==null)return;const now=Date.now();if(S.ta>=0){tmArr();S.tm[S.ta]=(S.tm[S.ta]||0)+now-S.tmt0}S.tmt0=now}
 function tmNow(i){tmArr();return (S.tm[i]||0)+(S.tmt0!=null&&S.ta===i?Date.now()-S.tmt0:0)}
 function ptIsOpen(){const m=document.getElementById('ptm');return !!m&&m.style.display==='flex'}
@@ -3853,7 +3853,10 @@ function ttVScore(v){const n=v.name||'';let sc=0;if(/natural|neural/i.test(n))sc
 function ttVoice(){const L=ttVoices();if(!L.length)return null;let sel=null;try{sel=localStorage.getItem(ttVKey())}catch(e){}const m=sel&&L.find(v=>v.name===sel);if(m)return m;return L.slice().sort((a,b)=>ttVScore(b)-ttVScore(a))[0]}
 const TT_FI={Red:'Punaisen',Blue:'Sinisen',Green:'Vihreän',Yellow:'Keltaisen',Purple:'Violetin',Orange:'Oranssin',Pink:'Pinkin',Black:'Mustan'};
 function ttPhrase(i){if(ttBy()==='faction'){const n=ttFacSay(i);return "It's "+n+(/s$/i.test(n)?"'":"'s")+' turn.'}const c=(S.pc&&S.pc[i])||'',f=COLORS.find(x=>x[1].toLowerCase()===String(c).toLowerCase());if(ttLang()==='fi')return f?TT_FI[f[0]]+' vuoro.':'Vuorossa '+(nmGet(i)||fvShort(i))+'.';return "It's "+ttColName(i)+"'s turn."}
-function ttSpeak(i,force){try{if(!force&&!ttVoiceOn())return;if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;const say=()=>{const u=new SpeechSynthesisUtterance(ttPhrase(i));const v=ttVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=ttEff()==='fi'?'fi-FI':'en-US';u.rate=.92;u.pitch=ttBy()==='faction'?.95:1;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)};if(!force&&ttPref()!=='off')setTimeout(say,500);else say()}catch(e){}}
+var TTMP3={};
+function ttMp3Key(i){try{return String(ttFacSay(i)||'').toLowerCase().replace(/[^a-z0-9]/g,'')}catch(e){return ''}}
+function ttSpeakTts(i){try{if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;const u=new SpeechSynthesisUtterance(ttPhrase(i));const v=ttVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=ttEff()==='fi'?'fi-FI':'en-US';u.rate=.92;u.pitch=ttBy()==='faction'?.95:1;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function ttSpeak(i,force){try{if(!force&&!ttVoiceOn())return;const go=()=>{const k=ttBy()==='faction'?ttMp3Key(i):'';if(k&&!TTMP3[k]){let done=false;const fb=()=>{if(done)return;done=true;TTMP3[k]=1;ttSpeakTts(i)};try{try{speechSynthesis.cancel()}catch(e){}const a=new Audio('sounds/'+k+'.mp3');a.volume=1;a.onerror=fb;const pr=a.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}return}ttSpeakTts(i)};if(!force&&ttPref()!=='off')setTimeout(go,500);else go()}catch(e){}}
 function taBy(v){try{localStorage.setItem('tiTurnBy',v)}catch(e){}taDraw();ttSpeak(S.ta>=0?S.ta:0,true)}
 function taLang(l){try{localStorage.setItem('tiTurnLang',l)}catch(e){}taDraw();ttSpeak(S.ta>=0?S.ta:0,true)}
 function taVoiceSel(v){try{if(v)localStorage.setItem(ttVKey(),v);else localStorage.removeItem(ttVKey())}catch(e){}taDraw();ttSpeak(S.ta>=0?S.ta:0,true)}
