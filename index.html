@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.19</title>
+<title>TIT 3.20</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3406,8 +3406,7 @@ function mapDrawShips2(x,R,sec){const mode='warp';const tn=performance.now(),ss=
     const a=w*2.8*k,b=w*1.1*k,wd=w*.05*k;ln(c[0]-hx*a,c[1]-hy*a,c[0]+hx*a,c[1]+hy*a,wd,'rgba(255,255,255,0)','rgba(255,255,255,0)');x.save();const g2=x.createLinearGradient(c[0]-hx*a,c[1]-hy*a,c[0]+hx*a,c[1]+hy*a);g2.addColorStop(0,'rgba(180,215,255,0)');g2.addColorStop(.5,'rgba(235,245,255,'+(.8*k).toFixed(2)+')');g2.addColorStop(1,'rgba(180,215,255,0)');x.strokeStyle=g2;x.lineWidth=Math.max(1,wd);x.beginPath();x.moveTo(c[0]-hx*a,c[1]-hy*a);x.lineTo(c[0]+hx*a,c[1]+hy*a);x.stroke();
     const g3=x.createLinearGradient(c[0]-nx*b,c[1]-ny*b,c[0]+nx*b,c[1]+ny*b);g3.addColorStop(0,'rgba(180,215,255,0)');g3.addColorStop(.5,'rgba(235,245,255,'+(.6*k).toFixed(2)+')');g3.addColorStop(1,'rgba(180,215,255,0)');x.strokeStyle=g3;x.beginPath();x.moveTo(c[0]-nx*b,c[1]-ny*b);x.lineTo(c[0]+nx*b,c[1]+ny*b);x.stroke();x.restore()};
    fl(s.dIn,t>=Te?(t-Te)/.6:0);fl(s.dOut,t>=tOut?(t-tOut)/.6:0);
-   /* engine glow while cruising, energy charge before the jump */
-   if(t>=Te&&t<tOut+.1){const ek=cl((t-Te)/.3),bx=p[0]-hx*w*.5,by=p[1]-hy*w*.5,er=w*(.34+.06*Math.sin(tn/80+s.sx*7)),g=x.createRadialGradient(bx,by,0,bx,by,er);g.addColorStop(0,'rgba(190,225,255,'+(.75*ek).toFixed(2)+')');g.addColorStop(.5,'rgba(100,160,255,'+(.3*ek).toFixed(2)+')');g.addColorStop(1,'rgba(80,120,255,0)');x.fillStyle=g;x.beginPath();x.arc(bx,by,er,0,6.2832);x.fill()}
+   /* energy charge before the jump */
    if(t>=tOut-.6&&t<tOut){const c=(t-(tOut-.6))/.6,rr=w*(.6+.6*c),g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],rr);g.addColorStop(0,'rgba(200,230,255,'+(.55*c).toFixed(2)+')');g.addColorStop(1,'rgba(90,140,255,0)');x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],rr,0,6.2832);x.fill();x.strokeStyle='rgba(170,210,255,'+(.7*c).toFixed(2)+')';x.lineWidth=Math.max(1,w*.05);x.beginPath();x.arc(p[0],p[1],w*(2.2-1.7*c),0,6.2832);x.stroke()}
    /* light-speed streak: soft glow, bright core and thin speed lines */
    if(v>.5){const L=Math.min(Dw*1.5,v*.17)*R,tx=p[0]-hx*L,ty=p[1]-hy*L;
