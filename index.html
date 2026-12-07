@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.11</title>
+<title>TIT 3.12</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1122,9 +1122,9 @@ body:has(#stm.xstb[style*="flex"]) main,body:has(#stm.xstb[style*="flex"]) .logm
 @keyframes xsp{50%{box-shadow:0 0 0 .5vh var(--fc),0 0 4.6vh 1.4vh var(--fc)}}
 .xsh{z-index:70;position:absolute;top:12.5vh;left:50%;transform:translateX(-50%);font-weight:800;font-size:2.6vh;color:var(--fc,#f0c864);text-shadow:0 0 1vh #000;white-space:nowrap}
 .xsfan{position:absolute;left:0;right:0;top:20vh;height:var(--ch);--ch:min(62vh,calc(100vw*.62))}
-.xsc{position:absolute;left:50%;bottom:0;height:var(--ch);width:calc(var(--ch)*.8016);padding:0;border:0;background:none;cursor:pointer;border-radius:1.4vh;transform-origin:50% calc(var(--ch)*3.4);transform:translateX(-50%) rotate(var(--a));transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .2s;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
-.xsc .xsw>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.xsc .xsw{display:block;position:relative;width:100%;height:100%;transition:transform .22s;transform-origin:50% 50%}.xsc:hover>.xsw,.xsc:focus-visible>.xsw{transform:scale(1.2)}
-.xsc:hover,.xsc:focus-visible{transform:translateX(-50%) rotate(var(--a)) translateY(-4vh);z-index:60!important;filter:drop-shadow(0 2vh 2.4vh #000d);outline:none}
+.xsc{position:absolute;left:50%;bottom:0;height:var(--ch);width:calc(var(--ch)*.8016);padding:0;border:0;background:none;cursor:pointer;border-radius:1.4vh;transform-origin:50% calc(var(--ch)*3.4);transform:translateX(-50%) rotate(var(--a));transition:none;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
+.xsc .xsw>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.xsc .xsw{display:block;position:relative;width:100%;height:100%;transition:transform .32s cubic-bezier(.22,.9,.3,1);will-change:transform;transform-origin:50% 50%}.xsc:hover>.xsw,.xsc:focus-visible>.xsw{transform:translateY(-4vh) scale(1.2)}
+.xsc:hover,.xsc:focus-visible{z-index:60!important;outline:none}
 .xsc{z-index:var(--z)}.xsc.ro{cursor:default}
 .xsc.xsg .xsw>img{filter:grayscale(1) brightness(.72)}
 .xsc.xsg:hover,.xsc.xsg:focus-visible{transform:translateX(-50%) rotate(var(--a));z-index:var(--z)!important;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
