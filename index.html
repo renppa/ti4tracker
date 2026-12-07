@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.22</title>
+<title>TIT 3.23</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -2992,16 +2992,31 @@ function pvReset(){(S.pvMax||[]).forEach((n,i)=>{const e=document.querySelector(
 function pvClose(){const m=$('pvm');if(m)m.style.display='none';if(ABSPEND){ABSPEND=false}}
 function pvSave(){const st=S.pvKind==='start',a=S.f.map(()=>null);document.querySelectorAll('#pvm .pvin').forEach(x=>{const n=x.value.trim();a[+x.dataset.i]=n===''?0:Math.max(0,parseInt(n,10)||0)});S.pv=a;if(st)S.pvMax=a.slice();if(Array.isArray(S.v))S.v.forEach((v,i)=>{if(a[i]!=null&&v.votes>a[i])v.votes=a[i]});pvClose();if(S.view==='agenda'&&S.step===4&&Array.isArray(S.v)&&$('vb')){rv()}}
 function helpOpen(){let m=$('hlm');if(!m){m=document.createElement('div');m.id='hlm';m.className='mo';m.style.zIndex=100;m.onclick=e=>{if(e.target===m)helpClose()};document.body.appendChild(m)}
- m.innerHTML=`<div class="mb" style="max-width:36rem"><div class="mh"><h3>Help</h3><button onclick="helpClose()">✕ Close</button></div><ul class="hlp">
-<li><b>Simple mode:</b> skips Strategy and Agenda; Status ends with <b>Next Round</b>.</li>
-<li><b>Turn tracker:</b> <b>Insert</b> / <b>Numpad 0</b> = next turn. <b>Delete</b> / <b>Numpad ,</b> marks the active player’s card. Click Turn to edit; times in <b>Playtime</b>.</li>
-<li><b>Strategy cards:</b> keys <b>1–8</b>: once = played, twice = passed, third = clear. Red Tape: <b>2</b> shows Bureaucracy.</li>
-<li><b>Techs:</b> click the tech box to edit, <b>Done</b> to finish.</li>
-<li><b>Agenda:</b> needs the Custodians Token. Set influence first; votes are subtracted automatically.</li>
-${esOn()?'<li><b>Emergency Session:</b> press its button each time (max 4); adds one agenda.</li>':''}
-<li><b>Setup:</b> <b>Red Tape variant</b> on the player count screen; <b>Include DS factions</b> when choosing factions.</li>
-<li><b>Tools:</b> Randomizer, Eliminate, Undo, Log, Leaderboard, Appearance, Secrets, Upcoming, Zoom. ↶ Undo reverts the last change.</li>
-<li>The game autosaves in this browser.</li>
+ m.innerHTML=`<div class="mb" style="max-width:36rem"><div class="mh"><h3>Help</h3><button onclick="helpClose()">✕ Close</button></div><h4 style="margin:.2rem 0 .3rem;text-align:left">Turn tracker</h4><ul class="hlp" style="text-align:left">
+<li><b>Start:</b> press <b>Turn tracker</b> in the Action phase (<b>Turn tracker off</b> stops it). A round runs Strategy → Action → Status (→ Agenda when it is in play) → next round.</li>
+<li><b>Strategy phase:</b> the speaker picks first and the picking order follows the table. In the 3D view press <b>1–8</b> to take that card, or click it. The round starts automatically when everyone has picked.</li>
+<li><b>Action phase:</b> the top bar shows the <b>current</b> and <b>next</b> turn with a clock for the active player. Each player’s strategy cards are listed below (played ones turn grey).</li>
+<li><b>Playing and passing:</b> mark a card <b>played</b> once, <b>passed</b> twice, third time clears it. A passed player is skipped; when the <b>last player passes</b> the game moves straight to the Status phase.</li>
+<li><b>Turn order and times:</b> <b>Next</b> (or the hotkey) hands the turn on. Click the Turn box to edit it. Per-player times are in <b>Playtime</b>; <b>Numpad Enter</b> pauses all clocks.</li>
+<li><b>Turn audio</b> setting: a sound or the faction’s own voice announces each turn. <b>Thematic Announce</b> also reads the round, the phase and the strategy card that was played.</li>
+<li><b>Undo</b> reverts the last change, including passes and turn changes.</li>
+</ul>
+<h4 style="margin:.6rem 0 .3rem;text-align:left">Tile map</h4><ul class="hlp" style="text-align:left">
+<li><b>Set up:</b> <b>Tools → Appearance</b>, paste the <b>Map string</b>. List the 36 ring tiles from the inner ring to the outer ring, each ring starting at the top and going clockwise. Tile <b>112</b> (Mecatol Rex) is always in the centre. The map can be changed at any time; earlier map strings are remembered under the box.</li>
+<li><b>Home systems:</b> write <b>0</b> for a home system. It is filled in automatically from the chosen factions, clockwise from the top. A tile number can be followed by <b>A/B</b> (side) and a rotation digit <b>0–5</b>.</li>
+<li><b>Camera:</b> <b>Turn follow</b> flies to the active player’s home system during the Action phase; <b>Random movement</b> drifts around the map. Effects on the tiles (asteroids, nebulae, rifts) can be turned off.</li>
+<li><b>What the map shows:</b> home systems of players who have passed are dimmed until the round ends; eliminated players’ home systems stay dark. In the Strategy phase the map becomes a 3D table with the strategy cards above and the public objectives below them.</li>
+<li><b>Fracture</b> tiles are added with the <b>Fracture</b> button under Score Points.</li>
+</ul>
+<h4 style="margin:.6rem 0 .3rem;text-align:left">Hotkeys</h4><ul class="hlp" style="text-align:left">
+<li><b>Insert</b> / <b>Numpad 0</b> – next turn (Action phase, tracker on)</li>
+<li><b>Delete</b> / <b>Numpad ,</b> – mark the active player’s next strategy card (played, then passed)</li>
+<li><b>1–8</b> – strategy cards in order (Leadership … Imperial): played → passed → clear. In the Strategy phase: pick that card</li>
+<li><b>Numpad Enter</b> – pause / resume the clocks</li>
+<li><b>Numpad 9</b> – Randomizer (random player)</li>
+<li><b>Backspace</b> – Undo</li>
+<li><b>Numpad +</b> / <b>Numpad −</b> – zoom the page in / out</li>
+<li><b>Esc</b> – close the open window</li>
 </ul></div>`;m.style.display='flex'}
 function helpClose(){const m=$('hlm');if(m)m.style.display='none'}
 /* ===== SETUP TECHNOLOGIES (factions that choose starting technology) ===== */
