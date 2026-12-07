@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.21</title>
+<title>TIT 3.22</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3897,7 +3897,7 @@ function thmCard(c){if(!thmOn()||!THM_SC[c])return false;thmSay([THM_SC[c]],true
 var TTMP3={};
 function ttMp3Key(i){try{return String(ttFacSay(i)||'').toLowerCase().replace(/[^a-z0-9]/g,'')}catch(e){return ''}}
 function ttSpeakTts(i){try{if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;const u=new SpeechSynthesisUtterance(ttPhrase(i));const v=ttVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=ttEff()==='fi'?'fi-FI':'en-US';u.rate=.92;u.pitch=ttBy()==='faction'?.95:1;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function ttSpeak(i,force){try{if(!force&&!ttVoiceOn())return;const go=()=>{const k=ttBy()==='faction'?ttMp3Key(i):'';if(k&&!TTMP3[k]){let done=false;const fb=()=>{if(done)return;done=true;TTMP3[k]=1;ttSpeakTts(i)};try{try{speechSynthesis.cancel()}catch(e){}const a=new Audio('sounds/'+k+'.mp3');a.volume=1;a.onerror=fb;const pr=a.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){fb()}return}ttSpeakTts(i)};if(!force&&ttPref()!=='off')setTimeout(go,500);else go()}catch(e){}}
+function ttSpeak(i,force){try{if(!force&&!ttVoiceOn())return;const go=()=>{const k=ttBy()==='faction'?ttMp3Key(i):'';if(k&&!TTMP3[k]){let done=false;const fb=(soft)=>{if(done)return;done=true;if(soft!==true)TTMP3[k]=1;ttSpeakTts(i)};try{try{speechSynthesis.cancel()}catch(e){}const a=new Audio('sounds/'+k+'.mp3');a.volume=1;a.onerror=()=>fb();const pr=a.play();if(pr&&pr.catch)pr.catch(e=>{const n=e&&e.name;if(n==='NotAllowedError'||n==='AbortError')fb(true);else fb()})}catch(e){fb()}return}ttSpeakTts(i)};if(!force&&ttPref()!=='off')setTimeout(go,500);else go()}catch(e){}}
 function taBy(v){try{localStorage.setItem('tiTurnBy',v)}catch(e){}taDraw();ttSpeak(S.ta>=0?S.ta:0,true)}
 function taLang(l){try{localStorage.setItem('tiTurnLang',l)}catch(e){}taDraw();ttSpeak(S.ta>=0?S.ta:0,true)}
 function taVoiceSel(v){try{if(v)localStorage.setItem(ttVKey(),v);else localStorage.removeItem(ttVKey())}catch(e){}taDraw();ttSpeak(S.ta>=0?S.ta:0,true)}
