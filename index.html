@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.20</title>
+<title>TIT 3.21</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -3400,15 +3400,12 @@ function mapDrawShips2(x,R,sec){const mode='warp';const tn=performance.now(),ss=
    const p=at(d),fast=Math.min(1,v/6),al=t<Te?.3+.7*(1-(1-t/Te)):1-ss((t-Te-Tc-Te*.75)/(Te*.25));
    const hx=s.vx,hy=s.vy,nx=-hy,ny=hx,tOut=Te+Tc,ln=(x0,y0,x1,y1,wd,c0,c1)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,c0);g.addColorStop(1,c1);x.strokeStyle=g;x.lineWidth=Math.max(1,wd);x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke()};
    x.save();x.globalCompositeOperation='lighter';x.lineCap='round';
-   /* flash, shock ring and lens cross where the ship drops out / jumps in */
-   const fl=(d0,u)=>{if(u<=0||u>=1)return;const c=at(d0),k=1-u,rr=w*(1.1+.6*u),g=x.createRadialGradient(c[0],c[1],0,c[0],c[1],rr);g.addColorStop(0,'rgba(240,248,255,'+(.9*k).toFixed(2)+')');g.addColorStop(.3,'rgba(140,185,255,'+(.45*k).toFixed(2)+')');g.addColorStop(1,'rgba(80,120,255,0)');x.fillStyle=g;x.beginPath();x.arc(c[0],c[1],rr,0,6.2832);x.fill();
-    x.strokeStyle='rgba(170,210,255,'+(.8*k).toFixed(2)+')';x.lineWidth=Math.max(1,w*.07*k);x.beginPath();x.arc(c[0],c[1],w*(.3+2.4*u),0,6.2832);x.stroke();
+   /* lens cross where the ship drops out / jumps in */
+   const fl=(d0,u)=>{if(u<=0||u>=1)return;const c=at(d0),k=1-u;
     const a=w*2.8*k,b=w*1.1*k,wd=w*.05*k;ln(c[0]-hx*a,c[1]-hy*a,c[0]+hx*a,c[1]+hy*a,wd,'rgba(255,255,255,0)','rgba(255,255,255,0)');x.save();const g2=x.createLinearGradient(c[0]-hx*a,c[1]-hy*a,c[0]+hx*a,c[1]+hy*a);g2.addColorStop(0,'rgba(180,215,255,0)');g2.addColorStop(.5,'rgba(235,245,255,'+(.8*k).toFixed(2)+')');g2.addColorStop(1,'rgba(180,215,255,0)');x.strokeStyle=g2;x.lineWidth=Math.max(1,wd);x.beginPath();x.moveTo(c[0]-hx*a,c[1]-hy*a);x.lineTo(c[0]+hx*a,c[1]+hy*a);x.stroke();
     const g3=x.createLinearGradient(c[0]-nx*b,c[1]-ny*b,c[0]+nx*b,c[1]+ny*b);g3.addColorStop(0,'rgba(180,215,255,0)');g3.addColorStop(.5,'rgba(235,245,255,'+(.6*k).toFixed(2)+')');g3.addColorStop(1,'rgba(180,215,255,0)');x.strokeStyle=g3;x.beginPath();x.moveTo(c[0]-nx*b,c[1]-ny*b);x.lineTo(c[0]+nx*b,c[1]+ny*b);x.stroke();x.restore()};
    fl(s.dIn,t>=Te?(t-Te)/.6:0);fl(s.dOut,t>=tOut?(t-tOut)/.6:0);
-   /* energy charge before the jump */
-   if(t>=tOut-.6&&t<tOut){const c=(t-(tOut-.6))/.6,rr=w*(.6+.6*c),g=x.createRadialGradient(p[0],p[1],0,p[0],p[1],rr);g.addColorStop(0,'rgba(200,230,255,'+(.55*c).toFixed(2)+')');g.addColorStop(1,'rgba(90,140,255,0)');x.fillStyle=g;x.beginPath();x.arc(p[0],p[1],rr,0,6.2832);x.fill();x.strokeStyle='rgba(170,210,255,'+(.7*c).toFixed(2)+')';x.lineWidth=Math.max(1,w*.05);x.beginPath();x.arc(p[0],p[1],w*(2.2-1.7*c),0,6.2832);x.stroke()}
-   /* light-speed streak: soft glow, bright core and thin speed lines */
+      /* light-speed streak: soft glow, bright core and thin speed lines */
    if(v>.5){const L=Math.min(Dw*1.5,v*.17)*R,tx=p[0]-hx*L,ty=p[1]-hy*L;
     ln(p[0],p[1],tx,ty,w*.6*fast,'rgba(70,120,255,'+(.22*fast).toFixed(2)+')','rgba(70,120,255,0)');
     ln(p[0],p[1],tx,ty,w*.26*fast,'rgba(140,195,255,'+(.55*fast).toFixed(2)+')','rgba(110,160,255,0)');
