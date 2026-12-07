@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.07</title>
+<title>TIT 3.11</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1097,7 +1097,7 @@ button:not(:disabled):active{scale:.96}
 #stm.xstb .xsoi .oc.ocI{--th:min(7vh,calc(20vh / var(--n)));position:relative;display:block;padding:0!important;background:none!important;border:0!important;width:auto;height:25vh}
 #stm.xstb .xsoi .ocim{height:25vh;width:auto;box-shadow:0 .8vh 1.6vh #000d}
 #stm.xstb .xsoi .ocx,#stm.xstb .xsoi .lkb{display:none!important}
-#stm.xstb .xsoi{animation:xsoc 5s ease-in-out infinite}
+#stm.xstb .xsoi{animation:none}
 #stm.xstb .xsoi:nth-child(2){animation-delay:-1.7s}#stm.xstb .xsoi:nth-child(3){animation-delay:-3.3s}#stm.xstb .xsoi:nth-child(4){animation-delay:-.8s}#stm.xstb .xsoi:nth-child(5){animation-delay:-2.5s}
 @keyframes xsoc{0%,100%{transform:translateY(0)}50%{transform:translateY(-.7vh)}}
 #stm.xstb .xsoi .oc.ocI{transform:translateZ(0);will-change:transform}
@@ -1121,7 +1121,7 @@ body:has(#stm.xstb[style*="flex"]) main,body:has(#stm.xstb[style*="flex"]) .logm
 .xsq.cur{opacity:1;transform:scale(1.3);z-index:3;margin:0 .8vh}
 @keyframes xsp{50%{box-shadow:0 0 0 .5vh var(--fc),0 0 4.6vh 1.4vh var(--fc)}}
 .xsh{z-index:70;position:absolute;top:12.5vh;left:50%;transform:translateX(-50%);font-weight:800;font-size:2.6vh;color:var(--fc,#f0c864);text-shadow:0 0 1vh #000;white-space:nowrap}
-.xsfan{position:absolute;left:0;right:0;top:30vh;height:var(--ch);--ch:min(62vh,calc(100vw*.62))}
+.xsfan{position:absolute;left:0;right:0;top:20vh;height:var(--ch);--ch:min(62vh,calc(100vw*.62))}
 .xsc{position:absolute;left:50%;bottom:0;height:var(--ch);width:calc(var(--ch)*.8016);padding:0;border:0;background:none;cursor:pointer;border-radius:1.4vh;transform-origin:50% calc(var(--ch)*3.4);transform:translateX(-50%) rotate(var(--a));transition:transform .22s cubic-bezier(.2,.8,.3,1),filter .2s;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
 .xsc .xsw>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.xsc .xsw{display:block;position:relative;width:100%;height:100%;transition:transform .22s;transform-origin:50% 50%}.xsc:hover>.xsw,.xsc:focus-visible>.xsw{transform:scale(1.2)}
 .xsc:hover,.xsc:focus-visible{transform:translateX(-50%) rotate(var(--a)) translateY(-4vh);z-index:60!important;filter:drop-shadow(0 2vh 2.4vh #000d);outline:none}
@@ -1791,7 +1791,7 @@ function backToAction(){if(!S.stat)return;pushUndo();S.stat=false;syncClock();re
 function statusStart(){statusStart2()}
 function scqOpen(){soModal('scq',`<div class="mb" style="max-width:28rem"><div class="mh"><h3>Entropic Scar</h3></div><p class="stn" style="margin:.2rem 0 1.2rem;font-size:1.15rem">Is the Entropic Scar in the game?</p><div style="display:flex;gap:.6rem;justify-content:flex-end"><button class="ghost" onclick="scqAns(false)">No</button><button class="go" onclick="scqAns(true)">Yes</button></div></div>`)}
 function scqAns(v){S.scar=v;const m=$('scq');if(m)m.style.display='none';statusStart2()}
-function statusStart2(){S.gp=false;S.gpap=false;S.gpst=false;if(S.sc&&S.f.length&&S.f.every((x,i)=>(S.sc[i]||[]).length&&S.sc[i].every(c=>S.cs&&S.cs[c]===2)))S.cs={};const a=S.ap;if(a.run){a.acc+=Date.now()-a.t0;a.run=false}if(a.state==='running')a.state='paused';S.stat=true;syncClock();renderAction();try{thmPhase('status')}catch(e){}}
+function statusStart2(){try{if(S.sT&&S.sT.open)stClose();clearTimeout(XSAT);XSAT_ON=false;const sm=$('stm');if(sm){sm.style.display='none';sm.classList.remove('xsout')}}catch(e){}S.gp=false;S.gpap=false;S.gpst=false;if(S.sc&&S.f.length&&S.f.every((x,i)=>(S.sc[i]||[]).length&&S.sc[i].every(c=>S.cs&&S.cs[c]===2)))S.cs={};const a=S.ap;if(a.run){a.acc+=Date.now()-a.t0;a.run=false}if(a.state==='running')a.state='paused';S.stat=true;syncClock();renderAction();try{thmPhase('status')}catch(e){}}
 function statusGo(){if(S.simple){apFinish();S.stat=false;S.sco=false;apBegin();syncClock();renderAction();return}
  if(custTaken()){apFinish();S.stat=false;S.step=3;S.view='agenda';go();absStart();try{thmPhase('agenda')}catch(e){}}
  else{apFinish();S.stat=false;S.step=3;newStrategy()}}
@@ -2103,7 +2103,7 @@ const stMs=()=>S.sT.acc+(S.sT.run?Date.now()-S.sT.t0:0);
 function stFreeze(){const t=S.sT;if(t.run){t.acc+=Date.now()-t.t0;t.run=false}}
 function newStrategy(first){S.rd=first?1:rdN()+1;if(!first){S.rtn=S.rtn||{};S.rtn[S.rd-1]=tnN()}logAction('Round '+S.rd+' started');S.tn=1;try{setTimeout(()=>thmPhase('strategy'),300)}catch(e){}S.ssec={};S.pv=null;S.piUsed={};S.agr=0;S.ags=0;S.cs={};S.stat=false;S.sco=false;S.abd=false;S.dlast=null;S.sc=S.f.map(()=>[]);S.sT={run:true,t0:Date.now(),acc:0,open:true};S.view='action';go();openStrat();stratNotes()}
 function toStrategy(){if(S.step!==3)return;newStrategy()}
-function stClose(){XSAT_ON=false;stFreeze();S.sT.open=false;syncClock();const m=$('stm');if(m)m.style.display='none'}
+function stClose(){XSAT_ON=false;stFreeze();S.sT.open=false;syncClock();const m=$('stm');if(m)m.style.display='none';try{xsRes()}catch(e){}}
 function stStart(){if(vdOn()&&S.vd.ph.st==='done')S.vd.ph={st:'idle',kind:'agenda'};S.sh=S.sh||[];const firstSt=S.sh.length===0;{const o=stOrder(S.dord);S.sh.push([(S.sc[o[0]]||[])[0],(S.sc[o[1]]||[])[0]].filter(x=>x!==undefined))}S.dlast=S.dord;S.dord=null;for(let c=0;c<8;c++){const t=S.sc.some(l=>l&&l.includes(c));S.tgt[c]=t?S.tgb[c]:0;S.tgb[c]=t?0:S.tgb[c]+1}stClose();apBegin();pexApply();syncClock();renderAction();try{thmPhase('action')}catch(e){}if(!firstSt)qdAsk()}
 function stCancel(){stClose();S.step=3;S.view='agenda';go()}
 function stTog(){const t=S.sT;if(t.run)stFreeze();else{t.t0=Date.now();t.run=true}syncClock();openStrat()}
@@ -3639,8 +3639,8 @@ if(b&&!b.closest('.zm')&&['fontb','undob'].indexOf(b.id)<0)t.classList.remove('o
   document.querySelectorAll('.scx').forEach(e=>{if(!r.scx.has(e.textContent))e.animate([{opacity:1},{opacity:.55}],{duration:350})})}
  function fade(el){if(on()&&el)try{el.animate([{opacity:0,transform:'translateY(.5rem)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'})}catch(e){}}
  const ra=window.renderAction,go0=window.go;let lastA=null,lastG=null;
- if(typeof ra==='function')window.renderAction=function(){const r=snap(),k='a'+(S.stat?1:0);const ch=lastA!==null&&lastA!==k&&lastG==='action';lastA=k;const out=ra.apply(this,arguments);play(r);if(ch)fade(document.getElementById('app'));return out};
- if(typeof go0==='function')window.go=function(){const k=S.step+':'+S.view;const ch=k!==lastG;lastG=S.view==='action'?'action':k;if(S.view!=='action')lastA=null;const out=go0.apply(this,arguments);if(ch)fade(document.getElementById('app'));return out};
+ if(typeof ra==='function')window.renderAction=function(){const r=snap(),k='a'+(S.stat?1:0);const ch=lastA!==null&&lastA!==k&&lastG==='action';lastA=k;const out=ra.apply(this,arguments);try{const sm=document.getElementById('stm');if(sm&&sm.style.display==='flex'&&!(S.sT&&S.sT.open)){sm.style.display='none';sm.classList.remove('xsout');XSAT_ON=false}xsRes()}catch(e){}play(r);if(ch)fade(document.getElementById('app'));return out};
+ if(typeof go0==='function')window.go=function(){const k=S.step+':'+S.view;const ch=k!==lastG;lastG=S.view==='action'?'action':k;if(S.view!=='action')lastA=null;const out=go0.apply(this,arguments);try{const sm=document.getElementById('stm');if(sm&&sm.style.display==='flex'&&!(S.sT&&S.sT.open)){sm.style.display='none';sm.classList.remove('xsout');XSAT_ON=false}xsRes()}catch(e){}if(ch)fade(document.getElementById('app'));return out};
 })();
 </script>
 <script>
