@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.14</title>
+<title>TIT 3.15</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1124,7 +1124,7 @@ body:has(#stm.xstb[style*="flex"]) main,body:has(#stm.xstb[style*="flex"]) .logm
 .xsh{z-index:70;position:absolute;top:12.5vh;left:50%;transform:translateX(-50%);font-weight:800;font-size:2.6vh;color:var(--fc,#f0c864);text-shadow:0 0 1vh #000;white-space:nowrap}
 .xsfan{position:absolute;left:0;right:0;top:20vh;height:var(--ch);--ch:min(62vh,calc(100vw*.62))}
 .xsc{position:absolute;left:50%;bottom:0;height:var(--ch);width:calc(var(--ch)*.8016);padding:0;border:0;background:none;cursor:pointer;border-radius:1.4vh;transform-origin:50% calc(var(--ch)*3.4);transform:translateX(-50%) rotate(var(--a));transition:none;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
-.xsc .xsw>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.xsc .xsw{display:block;position:relative;width:100%;height:100%;transition:transform .34s cubic-bezier(.25,.85,.3,1) .06s;will-change:transform;transform-origin:50% 50%}.xsc.xh>.xsw,.xsc:focus-visible>.xsw{transform:translateY(-4vh) scale(1.2);transition-delay:0s}
+.xsc .xsw>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.xsc .xsw{pointer-events:none;display:block;position:relative;width:100%;height:100%;transition:transform .34s cubic-bezier(.25,.85,.3,1) .06s;will-change:transform;transform-origin:50% 50%}.xsc.xh>.xsw,.xsc:focus-visible>.xsw{transform:translateY(-4vh) scale(1.2);transition-delay:0s}
 .xsc.xh,.xsc:focus-visible{z-index:60!important;outline:none}
 .xsc{z-index:var(--z)}.xsc.ro{cursor:default}
 .xsc.xsg .xsw>img{filter:grayscale(1) brightness(.72)}
@@ -3956,7 +3956,7 @@ function stObj(){const O=(S.obj||[]).filter(o=>poG(o.k));
 
 /* strategy card hover: JS-driven so zoom never sticks */
 (function(){let cur=null;function set(c){if(c===cur)return;if(cur)cur.classList.remove('xh');cur=c;if(c)c.classList.add('xh')}
-function at(x,y){const m=document.getElementById('stm');if(!m||m.style.display!=='flex'){set(null);return}const e=document.elementFromPoint(x,y),c=e&&e.closest?e.closest('.xsc'):null;set(c&&!c.classList.contains('ro')||c?c:null)}
+function at(x,y){const m=document.getElementById('stm');if(!m||m.style.display!=='flex'){set(null);return}let c=null,zb=-1;for(const e of document.elementsFromPoint(x,y)){const k=e.closest?e.closest('.xsc'):null;if(!k)continue;const z=parseInt(k.style.getPropertyValue('--z'))||0;if(z>zb){zb=z;c=k}}set(c)}
 let lx=-1,ly=-1;addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;at(lx,ly)},{passive:true});
 document.addEventListener('pointerleave',()=>{lx=-1;set(null)});addEventListener('blur',()=>set(null));
 setInterval(()=>{if(lx>=0)at(lx,ly);else set(null)},120)})();
