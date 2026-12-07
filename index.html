@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TIT 3.13</title>
+<title>TIT 3.14</title>
 
 <style>
 :root{--fb:"Segoe UI",system-ui,Roboto,sans-serif;--fs:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--ink:#0a0818;--p:#161330;--p2:#211d44;--bd:#3a3566;--bd2:#2c2850;--g1:#6a3fc055;--g2:#1b8fa04a;--dim:.7;--t:#f1ecdf;--m:#9d98bd;--gold:#e9c46a;--for:#4fd8c4;--ag:#ff7b6b;--ab:#8f8bb0}
@@ -1105,7 +1105,7 @@ button:not(:disabled):active{scale:.96}
 #stm.xstb .xsoi .ocy .cpb{transition:none!important}
 #stm.xstb .xsoi .oc.ocI .ocy{width:100%;height:100%;visibility:visible!important;pointer-events:none!important}
 #stm.xstb .xsfan{animation:xsfl 4.6s ease-in-out infinite}
-#stm.xstb .xsfan:has(.xsc:hover){animation-play-state:paused}
+#stm.xstb .xsfan:has(.xsc.xh){animation-play-state:paused}
 #stm.xstb .xsfan,#stm.xstb .xsoi{will-change:transform;backface-visibility:hidden}#stm.xstb .xsc{will-change:transform,filter;backface-visibility:hidden;-webkit-font-smoothing:antialiased}#stm .xsc .xstg,#stm .xsc .xso,#stm .xsc .xst{transform:translateZ(0);backface-visibility:hidden}#stm.xstb .xsc .xstg img{filter:none}
 @keyframes xsfl{50%{transform:translateY(-1.3vh)}}
 @keyframes xssb{50%{transform:translateX(-50%) scale(.92);opacity:.72}}
@@ -1124,12 +1124,12 @@ body:has(#stm.xstb[style*="flex"]) main,body:has(#stm.xstb[style*="flex"]) .logm
 .xsh{z-index:70;position:absolute;top:12.5vh;left:50%;transform:translateX(-50%);font-weight:800;font-size:2.6vh;color:var(--fc,#f0c864);text-shadow:0 0 1vh #000;white-space:nowrap}
 .xsfan{position:absolute;left:0;right:0;top:20vh;height:var(--ch);--ch:min(62vh,calc(100vw*.62))}
 .xsc{position:absolute;left:50%;bottom:0;height:var(--ch);width:calc(var(--ch)*.8016);padding:0;border:0;background:none;cursor:pointer;border-radius:1.4vh;transform-origin:50% calc(var(--ch)*3.4);transform:translateX(-50%) rotate(var(--a));transition:none;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
-.xsc .xsw>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.xsc .xsw{display:block;position:relative;width:100%;height:100%;transition:transform .34s cubic-bezier(.25,.85,.3,1) .06s;will-change:transform;transform-origin:50% 50%}.xsc:hover>.xsw,.xsc:focus-visible>.xsw{transform:translateY(-4vh) scale(1.2);transition-delay:0s}
-.xsc:hover,.xsc:focus-visible{z-index:60!important;outline:none}
+.xsc .xsw>img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}.xsc .xsw{display:block;position:relative;width:100%;height:100%;transition:transform .34s cubic-bezier(.25,.85,.3,1) .06s;will-change:transform;transform-origin:50% 50%}.xsc.xh>.xsw,.xsc:focus-visible>.xsw{transform:translateY(-4vh) scale(1.2);transition-delay:0s}
+.xsc.xh,.xsc:focus-visible{z-index:60!important;outline:none}
 .xsc{z-index:var(--z)}.xsc.ro{cursor:default}
 .xsc.xsg .xsw>img{filter:grayscale(1) brightness(.72)}
-.xsc.xsg:hover,.xsc.xsg:focus-visible{transform:translateX(-50%) rotate(var(--a));z-index:var(--z)!important;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
-.xsc.xsg:hover>.xsw,.xsc.xsg:focus-visible>.xsw{transform:none}
+.xsc.xsg.xh,.xsc.xsg:focus-visible{transform:translateX(-50%) rotate(var(--a));z-index:var(--z)!important;filter:drop-shadow(0 1.2vh 1.6vh #000c)}
+.xsc.xsg.xh>.xsw,.xsc.xsg:focus-visible>.xsw{transform:none}
 .xsc .xst{position:absolute;top:.8vh;left:.8vh;background:#ffd23f;color:#201600;font-weight:800;border-radius:99px;padding:.2vh 1vh;font-size:2vh}
 .xsc .xstg{position:absolute;left:4%;bottom:3%;display:flex;align-items:center;pointer-events:none}.xsc .xstg img{height:5.4vh;width:auto;margin-right:-2.3vh;filter:drop-shadow(0 .3vh .4vh #000b)}
 .xsc .xso{position:absolute;left:5%;bottom:4%;display:flex}.xsc .xso .flg{height:6.4vh;width:auto;max-width:7vh;object-fit:contain}
@@ -3953,6 +3953,13 @@ function xsOcFloat(){try{if(TH.oc==='boxes')return '';const O=(S.obj||[]).filter
  return '<div class="xsoc">'+O.map(o=>`<div class="xsoi">${ocCardImg(o,n)}</div>`).join('')+'</div>'}catch(e){return ''}}
 function stObj(){const O=(S.obj||[]).filter(o=>poG(o.k));
  return '<div class="stoh">Public objectives</div>'+(O.length?O.map(o=>{const q=poG(o.k);return `<div class="sto s${q[1]}"><div class="ston">${esc(q[0])}</div><div class="stox">${esc(q[2]||'')}</div><div class="stof">${S.f.map((x,i)=>x>=0?`<span class="${o.s&&o.s.includes(i)?'on':'dm'}" title="${esc(fvName(i))}${o.s&&o.s.includes(i)?' – scored':''}">${flgP(i,'fl-sm')}</span>`:'').join('')}</div></div>`}).join(''):'<div class="stox">No public objectives yet.</div>')}
+
+/* strategy card hover: JS-driven so zoom never sticks */
+(function(){let cur=null;function set(c){if(c===cur)return;if(cur)cur.classList.remove('xh');cur=c;if(c)c.classList.add('xh')}
+function at(x,y){const m=document.getElementById('stm');if(!m||m.style.display!=='flex'){set(null);return}const e=document.elementFromPoint(x,y),c=e&&e.closest?e.closest('.xsc'):null;set(c&&!c.classList.contains('ro')||c?c:null)}
+let lx=-1,ly=-1;addEventListener('pointermove',e=>{lx=e.clientX;ly=e.clientY;at(lx,ly)},{passive:true});
+document.addEventListener('pointerleave',()=>{lx=-1;set(null)});addEventListener('blur',()=>set(null));
+setInterval(()=>{if(lx>=0)at(lx,ly);else set(null)},120)})();
 </script>
 <style>
 /* ---- Action phase tech panel: 2 columns per faction, 2 tech colours in each column ---- */
